@@ -1,5 +1,5 @@
-// Business interior (step 4.5): the Secondhand clothes shop, the inside of maps/exteriors/biz_secondhand.inc.
-stock Map_BizSecondhandInterior()
+// Business interior (step 4.5): the clothes shop, the inside of maps/exteriors/biz_fashion.inc.
+stock Map_BizFashionInterior()
 {
     new STREAMER_TAG_OBJECT:o;
     o = Map_Interior(11714, 1529.669922, 1561.581909, 11.185233, 0.000000, 0.000000, 90.000000);
@@ -345,7 +345,7 @@ stock Map_BizSecondhandInterior()
     SetDynamicObjectMaterial(o, 0, 19962, "samproadsigns", "materialtext1", 0);
     o = Map_Interior(2263, 1530.037231, 1573.586670, 11.152153, -9.999971, -0.000068, -165.000076);
     SetDynamicObjectMaterial(o, 1, 18646, "matcolours", "grey-90-percent", 0);
-    SetDynamicObjectMaterialText(o, 0, "SECOND\n{FFFFFF}HAND", 140, "Arial", 100, 1, 0xFF00D13F, 0xFF111111, 1);
+    SetDynamicObjectMaterialText(o, 0, "NOVA\n{FFFFFF}MODA", 140, "Arial", 100, 1, 0xFF00D13F, 0xFF111111, 1);
     Map_Interior(2371, 1535.049805, 1572.264038, 9.925237, 0.000000, 0.000015, 0.000000);
     Map_Interior(2371, 1524.237793, 1572.264038, 9.925237, 0.000000, 0.000007, 0.000000);
     o = Map_Interior(957, 1518.390625, 1562.998169, 13.360239, 0.000000, 0.000038, 0.000000);
@@ -405,7 +405,7 @@ stock Map_BizSecondhandInterior()
     SetDynamicObjectMaterial(o, 1, 1716, "cj_seating", "CJ_SHINYWOOD", 0);
     SetDynamicObjectMaterial(o, 0, 19962, "samproadsigns", "materialtext1", 0);
     o = Map_Interior(7666, 1529.719238, 1574.934692, 12.397174, 60.112583, -79.926811, 171.244415);
-    SetDynamicObjectMaterialText(o, 0, "SECONDHAND", 140, "Arial", 55, 1, 0xFFFFFFFF, 0, 1);
+    SetDynamicObjectMaterialText(o, 0, "NOVA MODA", 140, "Arial", 55, 1, 0xFFFFFFFF, 0, 1);
     o = Map_Interior(3078, 1538.718262, 1570.895020, 13.385237, -0.000000, 179.999985, -179.999893);
     SetDynamicObjectMaterial(o, 0, 19063, "xmasorbs", "sphere", 0x60000000);
     o = Map_Interior(3003, 1529.692261, 1575.008179, 11.835254, 0.000000, 0.000015, 0.000000);
@@ -530,7 +530,7 @@ stock Map_BizSecondhandInterior()
     Map_Interior(2381, 1520.211426, 1572.844116, 10.575230, -0.000038, 0.000000, -89.999855);
     o = Map_Interior(2263, 1529.286499, 1576.495483, 11.152153, -9.999967, -0.000053, 14.999870);
     SetDynamicObjectMaterial(o, 1, 18646, "matcolours", "grey-90-percent", 0);
-    SetDynamicObjectMaterialText(o, 0, "SECOND\n{FFFFFF}HAND", 140, "Arial", 100, 1, 0xFF00D13F, 0xFF111111, 1);
+    SetDynamicObjectMaterialText(o, 0, "NOVA\n{FFFFFF}MODA", 140, "Arial", 100, 1, 0xFF00D13F, 0xFF111111, 1);
     o = Map_Interior(18980, 1536.122925, 1574.592285, 13.900238, 89.999992, 96.774048, -96.773964);
     SetDynamicObjectMaterial(o, 0, 19853, "mihouse1", "brownwall1", 0xFFAAAAAA);
     o = Map_Interior(18980, 1523.232056, 1574.592285, 13.900238, 89.999992, 193.368500, -13.368522);

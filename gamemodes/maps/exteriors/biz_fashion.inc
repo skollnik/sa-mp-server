@@ -1,5 +1,5 @@
-// Business exterior (step 4.5): the Secondhand clothes shop front in Downtown, on the Zip building; its inside is maps/interiors/biz_secondhand.inc.
-stock Map_BizSecondhand()
+// Business exterior (step 4.5): a clothes shop front in Downtown, on the Zip building; its inside is maps/interiors/biz_fashion.inc.
+stock Map_BizFashion()
 {
     new STREAMER_TAG_OBJECT:o;
     o = Map_Exterior(984, 1472.014404, -1136.519531, 23.657194, 0.000000, 0.000000, 0.000000);
@@ -49,7 +49,7 @@ stock Map_BizSecondhand()
     o = Map_Exterior(3003, 1456.810425, -1136.873657, 27.383162, 0.000040, 0.000067, 39.999962);
     SetDynamicObjectMaterial(o, 0, 10765, "airportgnd_sfse", "black64", 0);
     o = Map_Exterior(7666, 1456.878296, -1136.912720, 27.045080, 60.112522, -79.926949, -148.755264);
-    SetDynamicObjectMaterialText(o, 0, "SECONDHAND", 140, "Arial", 55, 1, 0xFFFFFFFF, 0, 1);
+    SetDynamicObjectMaterialText(o, 0, "NOVA MODA", 140, "Arial", 55, 1, 0xFFFFFFFF, 0, 1);
     o = Map_Exterior(19843, 1456.782227, -1136.845093, 27.333153, 44.999908, 90.000099, -49.999924);
     SetDynamicObjectMaterial(o, 0, 19130, "matarrows", "green", 0);
     o = Map_Exterior(19843, 1456.765747, -1136.826172, 27.333151, 44.999908, 90.000099, -49.999924);

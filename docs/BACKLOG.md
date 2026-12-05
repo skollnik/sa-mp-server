@@ -205,7 +205,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | Presvlačenje iz `/inv` radi i pored mesta „odeca“, koje je postavljeno napolju (1521, -1710): da li ostaje tako, da li se mesto pomera unutra ili se kesa oblači samo kod kuće (18.11.2026.) |
 | Da li je „trafika“ naša prodavnica 24/7 ili posebno mesto (kockice i novčić su sada u 24/7) |
 | Da li VIP dobija više nameštaja po kući (sada samo admin `/setmesta namestaj`) (19.11.2026.) |
-| Izbor spoljnih mapa i enterijera za firme: ubačeni kandidati (aksesoari kod Unity-ja, McDonald's u Vinewood-u, SEVEN 24 kod Unity-ja i u Commerce-u, Balkan Caffe i GTA enterijeri odeće, hrane i Alhambra); nakon izbora vlasnika neizabrani se brišu (24.11.2026.) |
+| Izbor enterijera za Cafe Central (Marco's Bistro ili Jay's Diner) i postavljanje enterijera postojećim firmama (`/izmenifirmu`); mape koje fale: vidi DECISIONS 242 (05.12.2026.) |
 | Rupa na mestu starog butika kod auto pijace (1686, -1186): u kodu nema uklanjanja tamo; čeka proveru vlasnika posle potpunog gašenja igre (24.11.2026.) |
 
 ### Može bilo kada
@@ -315,6 +315,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 23.11.2026. | Porez: oduzimanje kad dug pređe 1%; ulaznica samo za klub; vraćeni butik, market, dve picerije i prva benzinska sa uklanjanjem GTA objekata; izbačeni Tempo, Billa, Konzum i Eko |
 | 23.11.2026. | Izbačeni market, obe picerije i prva benzinska (pod treperi zbog same mape); nova benzinska OMV u Temple-u |
 | 23.11.2026. | Benzinske kao u igri; butik zamenjen prodavnicom SECONDHAND sa njenim enterijerom; izbor enterijera po firmi (`/izmenifirmu`) |
+| 05.12.2026. | Izbačeni aksesoari, SEVEN 24 i Balkan Caffe; SECONDHAND postao NOVA MODA; enterijeri McDonald's-a i picerije po referentnom modu, dva enterijera za kafić |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -542,7 +543,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | Changing clothes from `/inv` also works by the "odeca" point, which is placed outside (1521, -1710): keep it, move the point inside, or wear a bag only at home (2026-11-18) |
 | Is the "kiosk" our 24/7 shop or a separate place (dice and coin are now at the 24/7) |
 | Should VIP get more furniture per house (now only admin `/setmesta namestaj`) (2026-11-19) |
-| Picking business exteriors and interiors: candidates added (accessories by Unity, McDonald's in Vinewood, SEVEN 24 by Unity and in Commerce, Balkan Caffe and the game's clothes, food and Alhambra interiors); after the owner's pick the rest are deleted (2026-11-24) |
+| Picking the Cafe Central interior (Marco's Bistro or Jay's Diner) and setting the interiors of existing businesses (`/izmenifirmu`); missing maps: see DECISIONS 242 (2026-12-05) |
 | A hole where the old boutique by the car market stood (1686, -1186): the code removes nothing there; waiting for the owner's check after fully closing the game (2026-11-24) |
 
 ### Any time
@@ -652,6 +653,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-11-23 | Tax: taken once the debt passes 1%; the entry fee for the club only; the boutique, market, two pizzerias and the first gas station are back with the GTA objects removed; Tempo, Billa, Konzum and Eko dropped |
 | 2026-11-23 | The market, both pizzerias and the first gas station dropped (the floor flickers because of the map itself); the new gas station is the OMV in Temple |
 | 2026-11-23 | Gas stations as in the game; the boutique replaced with the SECONDHAND shop and its interior; picking an interior per business (`/izmenifirmu`) |
+| 2026-12-05 | Accessories, SEVEN 24 and Balkan Caffe dropped; SECONDHAND became NOVA MODA; McDonald's and pizzeria interiors as in the reference mod, two interiors for the cafe |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

@@ -40,12 +40,9 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
 #include "maps/exteriors/hospital_exterior.inc"
 #include "maps/exteriors/driving_school_elcorona.inc"
 #include "maps/exteriors/biz_cafe.inc"
-#include "maps/exteriors/biz_secondhand.inc"
+#include "maps/exteriors/biz_fashion.inc"
 #include "maps/exteriors/biz_market_e.inc"
 #include "maps/exteriors/biz_pizza_c.inc"
-#include "maps/exteriors/biz_accessories.inc"
-#include "maps/exteriors/biz_seven_unity.inc"
-#include "maps/exteriors/biz_seven_commerce.inc"
 #include "maps/exteriors/biz_mcdonalds.inc"
 
 #include "maps/interiors/cityhall_a.inc"
@@ -54,9 +51,7 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
 #include "maps/interiors/bank.inc"
 #include "maps/interiors/hospital.inc"
 #include "maps/interiors/driving_school_elcorona.inc"
-#include "maps/interiors/biz_secondhand.inc"
-#include "maps/interiors/biz_accessories.inc"
-#include "maps/interiors/biz_balkan_caffe.inc"
+#include "maps/interiors/biz_fashion.inc"
 
 stock Maps_Init()
 {
@@ -71,12 +66,9 @@ stock Maps_Init()
 
     Map_HospitalExterior();
     Map_BizCafe();
-    Map_BizSecondhand();
+    Map_BizFashion();
     Map_BizMarketE();
     Map_BizPizzaC();
-    Map_BizAccessories();
-    Map_BizSevenUnity();
-    Map_BizSevenCommerce();
     Map_BizMcDonalds();
 
     Map_CityHallInteriorA();
@@ -85,9 +77,7 @@ stock Maps_Init()
     Map_BankInterior();
     Map_HospitalInterior();
     Map_DrivingSchoolElCoronaInterior();
-    Map_BizSecondhandInterior();
-    Map_BizAccessoriesInterior();
-    Map_BizBalkanCaffeInterior();
+    Map_BizFashionInterior();
 
     printf("[MAPS] %d objects created.", CountDynamicObjects());
 }
