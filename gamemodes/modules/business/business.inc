@@ -39,6 +39,8 @@ stock Biz_Init()
         "`x` FLOAT NOT NULL, `y` FLOAT NOT NULL, `z` FLOAT NOT NULL, `a` FLOAT NOT NULL," \
         "`locked` TINYINT(1) NOT NULL DEFAULT 0, `till` INT NOT NULL DEFAULT 0," \
         "`percent` INT NOT NULL DEFAULT 100, `fee` INT NOT NULL DEFAULT 0, `tax_debt` INT NOT NULL DEFAULT 0, `interior` INT NOT NULL DEFAULT -1," \
+        "`exit_set` TINYINT(1) NOT NULL DEFAULT 0, `exit_x` FLOAT NOT NULL DEFAULT 0, `exit_y` FLOAT NOT NULL DEFAULT 0," \
+        "`exit_z` FLOAT NOT NULL DEFAULT 0, `exit_a` FLOAT NOT NULL DEFAULT 0," \
         "INDEX `business_owner` (`owner_id`)" \
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     mysql_tquery(g_SQL,
@@ -52,6 +54,10 @@ stock Biz_Init()
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     mysql_tquery(g_SQL, "ALTER TABLE `businesses` DROP COLUMN IF EXISTS `stock`");
     mysql_tquery(g_SQL, "ALTER TABLE `businesses` ADD COLUMN IF NOT EXISTS `interior` INT NOT NULL DEFAULT -1");
+    mysql_tquery(g_SQL,
+        "ALTER TABLE `businesses` ADD COLUMN IF NOT EXISTS `exit_set` TINYINT(1) NOT NULL DEFAULT 0," \
+        "ADD COLUMN IF NOT EXISTS `exit_x` FLOAT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `exit_y` FLOAT NOT NULL DEFAULT 0," \
+        "ADD COLUMN IF NOT EXISTS `exit_z` FLOAT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `exit_a` FLOAT NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL,
         "CREATE TABLE IF NOT EXISTS `business_stock` (" \
         "`business_id` INT UNSIGNED NOT NULL, `product` TINYINT UNSIGNED NOT NULL, `amount` INT NOT NULL DEFAULT 0," \
@@ -72,7 +78,7 @@ stock Biz_OnPlayerConnect(playerid)
 forward OnBusinessesLoaded();
 public OnBusinessesLoaded()
 {
-    new rows = cache_num_rows(), type, locked;
+    new rows = cache_num_rows(), type, locked, exit_set;
     for (new row = 0; row < rows && row < MAX_BUSINESSES; row++)
     {
         g_Biz[row][bUsed] = true;
@@ -92,12 +98,18 @@ public OnBusinessesLoaded()
         cache_get_value_name_int(row, "fee", g_Biz[row][bFee]);
         cache_get_value_name_int(row, "tax_debt", g_Biz[row][bTaxDebt]);
         cache_get_value_name_int(row, "interior", g_Biz[row][bInterior]);
-        if (g_Biz[row][bInterior] >= sizeof(g_BizInteriors))
+        if (g_Biz[row][bInterior] >= sizeof(g_BizInteriors) || g_Biz[row][bInterior] < BIZ_INTERIOR_NONE)
         {
             g_Biz[row][bInterior] = -1;
         }
         g_Biz[row][bType] = (type >= 0 && type < _:E_BIZ_TYPE) ? (E_BIZ_TYPE:type) : BIZ_247;
         g_Biz[row][bLocked] = locked != 0;
+        cache_get_value_name_int(row, "exit_set", exit_set);
+        g_Biz[row][bExitSet] = exit_set != 0;
+        cache_get_value_name_float(row, "exit_x", g_Biz[row][bExitX]);
+        cache_get_value_name_float(row, "exit_y", g_Biz[row][bExitY]);
+        cache_get_value_name_float(row, "exit_z", g_Biz[row][bExitZ]);
+        cache_get_value_name_float(row, "exit_a", g_Biz[row][bExitA]);
         Biz_Refresh(row);
     }
     printf("[BUSINESSES] %d businesses loaded.", min(rows, MAX_BUSINESSES));
@@ -148,7 +160,20 @@ static stock Biz_InteriorIndex(slot)
 
 stock bool:Biz_HasInterior(slot)
 {
-    return g_BizTypes[g_Biz[slot][bType]][btInterior] != -1;
+    return g_Biz[slot][bInterior] != BIZ_INTERIOR_NONE && g_BizTypes[g_Biz[slot][bType]][btInterior] != -1;
+}
+
+// A club charges at its door, so a club with no inside charges nothing.
+static stock bool:Biz_TakesFee(slot)
+{
+    return g_BizTypes[g_Biz[slot][bType]][btHasFee] && Biz_HasInterior(slot);
+}
+
+// A business with no inside must stay clear of the state's shop points, or its menu and prices would stand in for theirs.
+static stock bool:Biz_IsNearStateShop(Float:x, Float:y, Float:z)
+{
+    new Float:radius = BIZ_WALKIN_RADIUS + BIZ_WALKIN_HEIGHT;
+    return Point_CountNear(POINT_SHOP, x, y, z, radius) > 0 || Point_CountNear(POINT_CLOTHES, x, y, z, radius) > 0;
 }
 
 static stock Biz_GameInterior(slot)
@@ -158,6 +183,14 @@ static stock Biz_GameInterior(slot)
 
 static stock Biz_ExitPos(slot, &Float:x, &Float:y, &Float:z, &Float:angle)
 {
+    if (g_Biz[slot][bExitSet])
+    {
+        x = g_Biz[slot][bExitX];
+        y = g_Biz[slot][bExitY];
+        z = g_Biz[slot][bExitZ];
+        angle = g_Biz[slot][bExitA];
+        return;
+    }
     new index = Biz_InteriorIndex(slot);
     x = g_BizInteriors[index][biX];
     y = g_BizInteriors[index][biY];
@@ -331,7 +364,7 @@ static stock Biz_PriceLine(slot, dest[], size = sizeof(dest))
     {
         format(dest, size, "Gorivo: $%.2f po litru\n", float(FUEL_PRICE_PER_LITRE * Biz_PercentOf(slot)) / 100.0);
     }
-    else if (g_BizTypes[g_Biz[slot][bType]][btHasFee] && g_Biz[slot][bOwnerDbId] != 0 && g_Biz[slot][bFee] > 0)
+    else if (Biz_TakesFee(slot) && g_Biz[slot][bOwnerDbId] != 0 && g_Biz[slot][bFee] > 0)
     {
         format(dest, size, "Ulaz: $%d\n", g_Biz[slot][bFee]);
     }
@@ -346,6 +379,10 @@ stock Biz_Refresh(slot)
     if (type == BIZ_GAS)
     {
         strcopy(use, "/gorivo kod pumpe");
+    }
+    else if (!Biz_HasInterior(slot))
+    {
+        format(use, sizeof(use), "/kupi ovde (do %.0f m)", BIZ_WALKIN_RADIUS);
     }
     else
     {
@@ -379,13 +416,15 @@ stock Biz_Refresh(slot)
 
 stock Biz_Save(slot)
 {
-    new query[640];
+    new query[800];
     mysql_format(g_SQL, query, sizeof(query),
         "UPDATE `businesses` SET `owner_id` = %d, `owner_name` = '%e', `type` = %d, `name` = '%e', `price` = %d, `x` = %f, `y` = %f, `z` = %f, `a` = %f, " \
-        "`locked` = %d, `till` = %d, `percent` = %d, `fee` = %d, `tax_debt` = %d, `interior` = %d WHERE `id` = %d",
+        "`locked` = %d, `till` = %d, `percent` = %d, `fee` = %d, `tax_debt` = %d, `interior` = %d, " \
+        "`exit_set` = %d, `exit_x` = %f, `exit_y` = %f, `exit_z` = %f, `exit_a` = %f WHERE `id` = %d",
         g_Biz[slot][bOwnerDbId], g_Biz[slot][bOwnerName], _:g_Biz[slot][bType], g_Biz[slot][bName], g_Biz[slot][bPrice],
         g_Biz[slot][bX], g_Biz[slot][bY], g_Biz[slot][bZ], g_Biz[slot][bA], g_Biz[slot][bLocked] ? 1 : 0, g_Biz[slot][bTill],
-        g_Biz[slot][bPercent], g_Biz[slot][bFee], g_Biz[slot][bTaxDebt], g_Biz[slot][bInterior], g_Biz[slot][bDbId]);
+        g_Biz[slot][bPercent], g_Biz[slot][bFee], g_Biz[slot][bTaxDebt], g_Biz[slot][bInterior],
+        g_Biz[slot][bExitSet] ? 1 : 0, g_Biz[slot][bExitX], g_Biz[slot][bExitY], g_Biz[slot][bExitZ], g_Biz[slot][bExitA], g_Biz[slot][bDbId]);
     mysql_tquery(g_SQL, query);
 }
 
@@ -471,14 +510,34 @@ static stock Biz_FindOutside(playerid, Float:radius = BIZ_USE_RADIUS)
     return -1;
 }
 
+// Inside a business, or among the customers of one with no inside.
 stock Biz_FindInside(playerid)
 {
     new world = GetPlayerVirtualWorld(playerid);
-    if (world <= BIZ_WORLD_BASE)
+    if (world > BIZ_WORLD_BASE)
+    {
+        return Biz_FindSlotByDbId(world - BIZ_WORLD_BASE);
+    }
+    return Biz_FindWalkIn(playerid);
+}
+
+static stock Biz_FindWalkIn(playerid)
+{
+    if (GetPlayerInterior(playerid) != 0 || GetPlayerVirtualWorld(playerid) != 0)
     {
         return -1;
     }
-    return Biz_FindSlotByDbId(world - BIZ_WORLD_BASE);
+    new Float:x, Float:y, Float:z;
+    GetPlayerPos(playerid, x, y, z);
+    for (new i = 0; i < MAX_BUSINESSES; i++)
+    {
+        if (g_Biz[i][bUsed] && g_Biz[i][bInterior] == BIZ_INTERIOR_NONE && g_Biz[i][bType] != BIZ_GAS
+            && floatabs(z - g_Biz[i][bZ]) <= BIZ_WALKIN_HEIGHT && VectorSize(x - g_Biz[i][bX], y - g_Biz[i][bY], 0.0) <= BIZ_WALKIN_RADIUS)
+        {
+            return i;
+        }
+    }
+    return -1;
 }
 
 static stock Biz_FindAtExit(playerid)
@@ -585,7 +644,7 @@ static stock Biz_Enter(playerid, slot)
     {
         return;
     }
-    if (g_BizTypes[g_Biz[slot][bType]][btHasFee] && g_Biz[slot][bOwnerDbId] != 0 && g_Biz[slot][bFee] > 0 && !Biz_IsInsider(playerid, slot))
+    if (Biz_TakesFee(slot) && g_Biz[slot][bOwnerDbId] != 0 && g_Biz[slot][bFee] > 0 && !Biz_IsInsider(playerid, slot))
     {
         new text[96];
         g_BizEntryFor[playerid] = slot;
@@ -1002,7 +1061,7 @@ static stock Biz_Create(playerid, E_BIZ_TYPE:type)
 // The first row puts the business back on its type's own interior.
 static stock Biz_ShowInteriors(playerid, for_dbid)
 {
-    new body[sizeof(g_BizInteriors) * 44 + 16];
+    new body[sizeof(g_BizInteriors) * 44 + 48];
     g_BizTypeFor[playerid] = for_dbid;
     strcopy(body, "Po tipu firme\n");
     for (new i = 0; i < sizeof(g_BizInteriors); i++)
@@ -1010,6 +1069,7 @@ static stock Biz_ShowInteriors(playerid, for_dbid)
         strcat(body, g_BizInteriors[i][biName]);
         strcat(body, "\n");
     }
+    strcat(body, BIZ_NO_INTERIOR_NAME);
     ShowPlayerDialog(playerid, DIALOG_BIZ_INTERIOR, DIALOG_STYLE_LIST, "Enterijer firme", body, "Izaberi", "Odustani");
 }
 
@@ -1046,7 +1106,7 @@ stock Biz_ShowMenu(playerid, slot)
     Biz_AddRow(playerid, count, BIZ_ROW_PERCENT, body, sizeof(body), line);
     Biz_AddRow(playerid, count, BIZ_ROW_ORDER, body, sizeof(body), "Roba i narudzbina");
     Biz_AddRow(playerid, count, BIZ_ROW_NAME, body, sizeof(body), "Ime firme");
-    if (g_BizTypes[g_Biz[slot][bType]][btHasFee])
+    if (Biz_TakesFee(slot))
     {
         format(line, sizeof(line), "Ulaznica: $%d", g_Biz[slot][bFee]);
         Biz_AddRow(playerid, count, BIZ_ROW_FEE, body, sizeof(body), line);
@@ -1378,6 +1438,8 @@ static const g_BizEditMenu[][E_MENU_ITEM] =
     { ADMIN_LEVEL_HEAD, "Ime", "izmenifirmu %s ime", "Novo ime (3-32 znaka):" },
     { ADMIN_LEVEL_HEAD, "Roba (isto za svaki artikal)", "izmenifirmu %s roba", "Komada svakog artikla (gorivo u litrima):" },
     { ADMIN_LEVEL_HEAD, "Pomeri ulaz ovde (napolju, gde stojite)", "izmenifirmu %s ovde", "" },
+    { ADMIN_LEVEL_HEAD, "Pomeri izlaz ovde (unutra, gde stojite)", "izmenifirmu %s izlaz", "" },
+    { ADMIN_LEVEL_HEAD, "Vrati izlaz na mesto iz enterijera", "izmenifirmu %s izlazvrati", "" },
     { ADMIN_LEVEL_HEAD, "Oduzmi vlasniku (vrati na prodaju)", "izmenifirmu %s oduzmi", "" },
     { ADMIN_LEVEL_HEAD, "Udji u firmu", "izmenifirmu %s udji", "" }
 };
@@ -1473,9 +1535,38 @@ cmd:izmenifirmu(playerid, params[])
             Msg_Error(playerid, "Ulaz firme mora biti napolju.");
             return 1;
         }
+        new Float:x, Float:y, Float:z;
+        GetPlayerPos(playerid, x, y, z);
+        if (g_Biz[slot][bInterior] == BIZ_INTERIOR_NONE && Biz_IsNearStateShop(x, y, z))
+        {
+            Msg_Error(playerid, "Firma bez enterijera ne moze biti blizu drzavne prodavnice (mesto 'prodavnica' ili 'odeca').");
+            return 1;
+        }
         GetPlayerPos(playerid, g_Biz[slot][bX], g_Biz[slot][bY], g_Biz[slot][bZ]);
         GetPlayerFacingAngle(playerid, g_Biz[slot][bA]);
         format(details, sizeof(details), "firma %d: ulaz pomeren", dbid);
+    }
+    else if (!strcmp(option, "izlaz", true))
+    {
+        if (!Biz_HasInterior(slot) || GetPlayerVirtualWorld(playerid) != Biz_World(slot))
+        {
+            Msg_Error(playerid, "Izlaz se pomera unutra, u ovoj firmi (meni: Udji u firmu).");
+            return 1;
+        }
+        GetPlayerPos(playerid, g_Biz[slot][bExitX], g_Biz[slot][bExitY], g_Biz[slot][bExitZ]);
+        GetPlayerFacingAngle(playerid, g_Biz[slot][bExitA]);
+        g_Biz[slot][bExitSet] = true;
+        format(details, sizeof(details), "firma %d: izlaz pomeren", dbid);
+    }
+    else if (!strcmp(option, "izlazvrati", true))
+    {
+        if (!g_Biz[slot][bExitSet])
+        {
+            Msg_Error(playerid, "Izlaz je vec na mestu iz enterijera.");
+            return 1;
+        }
+        g_Biz[slot][bExitSet] = false;
+        format(details, sizeof(details), "firma %d: izlaz vracen na mesto iz enterijera", dbid);
     }
     else if (!strcmp(option, "oduzmi", true))
     {
@@ -1605,6 +1696,11 @@ cmd:finfo(playerid, params[])
     if (Biz_HasInterior(slot))
     {
         Staff_InfoRow(body, sizeof(body), "Enterijer", g_BizInteriors[Biz_InteriorIndex(slot)][biName]);
+        Staff_InfoRow(body, sizeof(body), "Izlaz", g_Biz[slot][bExitSet] ? ("pomeren") : ("iz enterijera"));
+    }
+    else if (g_Biz[slot][bInterior] == BIZ_INTERIOR_NONE)
+    {
+        Staff_InfoRow(body, sizeof(body), "Enterijer", BIZ_NO_INTERIOR_NAME);
     }
     Staff_InfoRow(body, sizeof(body), "Adresa", address);
     if (g_Biz[slot][bOwnerDbId] == 0)
@@ -1793,6 +1889,7 @@ stock bool:Biz_OnDialogResponse(playerid, dialogid, response, listitem, const in
             Biz_EmptyInside(slot);
             g_Biz[slot][bType] = E_BIZ_TYPE:listitem;
             g_Biz[slot][bInterior] = -1;
+            g_Biz[slot][bExitSet] = false;
             strcopy(g_Biz[slot][bName], g_BizTypes[g_Biz[slot][bType]][btName], BIZ_NAME_MAX + 1);
             Biz_Refresh(slot);
             Biz_Save(slot);
@@ -1804,17 +1901,28 @@ stock bool:Biz_OnDialogResponse(playerid, dialogid, response, listitem, const in
         case DIALOG_BIZ_INTERIOR:
         {
             new slot = Biz_FindSlotByDbId(g_BizTypeFor[playerid]);
-            if (!response || slot == -1 || listitem < 0 || listitem > sizeof(g_BizInteriors) || !Staff_CheckAdmin(playerid, ADMIN_LEVEL_HEAD))
+            if (!response || slot == -1 || listitem < 0 || listitem > sizeof(g_BizInteriors) + 1 || !Staff_CheckAdmin(playerid, ADMIN_LEVEL_HEAD))
             {
                 return true;
             }
-            // The old inside is gone, so nobody may stay in it.
+            new bool:none = listitem == sizeof(g_BizInteriors) + 1;
+            if (none && Biz_IsNearStateShop(g_Biz[slot][bX], g_Biz[slot][bY], g_Biz[slot][bZ]))
+            {
+                Msg_Error(playerid, "Firma bez enterijera ne moze biti blizu drzavne prodavnice (mesto 'prodavnica' ili 'odeca').");
+                return true;
+            }
+            // The old inside is gone, so nobody may stay in it, and a moved exit belonged to it.
             Biz_EmptyInside(slot);
-            g_Biz[slot][bInterior] = listitem - 1;
+            g_Biz[slot][bInterior] = none ? BIZ_INTERIOR_NONE : listitem - 1;
+            g_Biz[slot][bExitSet] = false;
             Biz_Refresh(slot);
             Biz_Save(slot);
             new details[80], name[40] = "po tipu";
-            if (listitem > 0)
+            if (none)
+            {
+                strcopy(name, BIZ_NO_INTERIOR_NAME);
+            }
+            else if (listitem > 0)
             {
                 strcopy(name, g_BizInteriors[listitem - 1][biName]);
             }
@@ -1989,7 +2097,7 @@ stock bool:Biz_OnDialogResponse(playerid, dialogid, response, listitem, const in
         case DIALOG_BIZ_FEE:
         {
             new slot = g_BizSelected[playerid], fee;
-            if (!Biz_IsOwner(playerid, slot) || !g_BizTypes[g_Biz[slot][bType]][btHasFee])
+            if (!Biz_IsOwner(playerid, slot) || !Biz_TakesFee(slot))
             {
                 return true;
             }

@@ -3,6 +3,11 @@
 #define BIZ_WORLD_BASE          (6000)
 #define BIZ_USE_RADIUS          (1.5)
 #define BIZ_NEAR_RADIUS         (4.0)
+// A business with no inside (a terrace) serves whoever stands this close to its spot, on about the same level.
+#define BIZ_INTERIOR_NONE       (-2)
+#define BIZ_NO_INTERIOR_NAME    "Bez enterijera (na mestu)"
+#define BIZ_WALKIN_RADIUS       (15.0)
+#define BIZ_WALKIN_HEIGHT       (3.0)
 // The pumps of a gas station are the fuel points this close to the station's spot.
 #define BIZ_PUMP_RADIUS         (50.0)
 #define BIZ_LABEL_DISTANCE      (15.0)
@@ -135,8 +140,14 @@ enum E_BIZ
     bOwnerDbId,
     bOwnerName[MAX_PLAYER_NAME + 1],
     E_BIZ_TYPE:bType,
-    // Index in g_BizInteriors an admin picked for this business, or -1 for its type's own one.
+    // Index in g_BizInteriors an admin picked for this business, -1 for its type's own one, or BIZ_INTERIOR_NONE.
     bInterior,
+    // Where one comes in and goes out inside, when an admin moved it away from the interior's own spot.
+    bool:bExitSet,
+    Float:bExitX,
+    Float:bExitY,
+    Float:bExitZ,
+    Float:bExitA,
     bName[BIZ_NAME_MAX + 1],
     bPrice,
     Float:bX,
