@@ -65,7 +65,7 @@
     "max_players": 50,
     "name": "SA-MP Test Server",
     "network": {
-        "acks_limit": 3000,
+        "acks_limit": 10000,
         "aiming_sync_rate": 30,
         "allow_037_clients": true,
         "bind": "",
@@ -74,7 +74,7 @@
         "http_threads": 50,
         "in_vehicle_sync_rate": 30,
         "limits_ban_time": 60000,
-        "message_hole_limit": 3000,
+        "message_hole_limit": 6000,
         "messages_limit": 500,
         "minimum_connection_time": 0,
         "minimum_send_bits_per_second": 96000.0,

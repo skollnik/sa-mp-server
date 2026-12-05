@@ -328,6 +328,9 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Igrač uzima ture jednu za drugom ili odustaje dok ne dobije bolju | ✅ | Ture su izbor igrača, ali posle svake završene ide 30 s pauze; odustajanje (`/otkazituru`) nema platu |
 | Tura ostane otvorena kad igrač izađe, umre ili skine opremu | ✅ | Izlazak, smrt, `/oprema` (kraj smene) i `/otkaz` prekidaju turu i zamrznut igrač se odmrzava |
 | Admin obriše turu koju neko vozi | ✅ | Ta tura se prekida uz poruku vozaču |
+| Igrač u enterijeru sa puno objekata bude izbačen sa porukom da je banovan | ✅ | `acks_limit` 10000 i `message_hole_limit` 6000 u config.json (najviše viđeno: 5769 u sekundi); ako se opet pojavi, u logu piše „client exceeded 'ackslimit'“ sa brojem, pa se granica podiže |
+| Više granice za mrežu olakšavaju napad poplavom paketa | ⚠️ | Granice su i dalje konačne, a `messages_limit` (500) je isti; zabrana od 60 s posle prekoračenja ostaje |
+| Admin promeni skill igraču koji je u međuvremenu izašao, pa novi igrač sa istim ID-jem dobije taj skill | ✅ | `/setskill` pamti nalog igrača i proverava ga pre upisa |
 | Prodaja artikla koga firma nema | ✅ | Svaki artikal ima svoje stanje; meni pokazuje "ima N" ili "nema", a kupovina bez stanja se odbija i vlasnik dobija poruku |
 | Igrač dobije više firmi nego što sme | ✅ | Kupovina i `/ponudi` proveravaju broj firmi prema 1 + dodatna mesta od admina; oduzimanje mesta ne oduzima firme |
 | Igrač koristi pregled enterijera firmi | ✅ | `/enterijerifirmi` radi samo glavnom adminu na dužnosti; posmatranje i vozilo rešava isti teleport kao `/tp` |
@@ -715,6 +718,9 @@ Every new system or change goes through these questions, against all existing sy
 | A player takes tours back to back or cancels until a better one | ✅ | Players pick the tour, but every finished one is followed by 30 s; cancelling (`/otkazituru`) pays nothing |
 | A tour stays open when the player leaves, dies or ends the shift | ✅ | Leaving, death, `/oprema` (end of shift) and `/otkaz` end the tour and unfreeze a frozen player |
 | An admin deletes a tour someone is driving | ✅ | That tour ends with a message to the driver |
+| A player in an interior with many objects is kicked with a message saying they are banned | ✅ | `acks_limit` 10000 and `message_hole_limit` 6000 in config.json (the most seen: 5769 a second); if it comes back, the log says "client exceeded 'ackslimit'" with the count and the limit is raised |
+| Higher network limits make a packet flood easier | ⚠️ | The limits are still finite and `messages_limit` (500) is the same; the 60 s ban after exceeding them stays |
+| An admin sets the skill of a player who left meanwhile, and a new player with the same ID gets it | ✅ | `/setskill` remembers the player's account and checks it before saving |
 | Selling an item the business does not have | ✅ | Each item has its own stock; the menu shows "ima N" or "nema", a purchase without stock is refused and the owner is told |
 | A player gets more businesses than allowed | ✅ | Buying and `/ponudi` check the count against 1 + the admin's extra places; taking places back takes no business away |
 | A player uses the business interior preview | ✅ | `/enterijerifirmi` works only for a head admin on duty; spectating and vehicles are handled by the same teleport as `/tp` |

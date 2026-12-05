@@ -489,10 +489,30 @@ stock bool:Staff_OnDialogResponse(playerid, dialogid, response, listitem)
                 g_AdminTeleports[listitem][tInterior], 0);
             Msg_Admin(playerid, "Teleportovani ste: %s", g_AdminTeleports[listitem][tName]);
         }
+        case DIALOG_ADMIN_TELEPORT_CAT:
+        {
+            if (!response || listitem < 0 || listitem >= sizeof(g_GpsCategories) || !Staff_IsAdminOnDuty(playerid))
+            {
+                return true;
+            }
+            new list[2048];
+            if (Gps_BuildList(playerid, listitem, list) == 0)
+            {
+                Msg_Info(playerid, "U ovoj kategoriji jos nema lokacija.");
+                Staff_ShowTeleportCategories(playerid);
+                return true;
+            }
+            ShowPlayerDialog(playerid, DIALOG_ADMIN_TELEPORT_GPS, DIALOG_STYLE_LIST, g_GpsCategories[listitem], list, "Teleport", "Nazad");
+        }
         case DIALOG_ADMIN_TELEPORT_GPS:
         {
             new slot = Gps_GetListed(playerid, listitem);
-            if (!response || slot == -1 || !Staff_IsAdminOnDuty(playerid))
+            if (!response)
+            {
+                Staff_ShowTeleportCategories(playerid);
+                return true;
+            }
+            if (slot == -1 || !Staff_IsAdminOnDuty(playerid))
             {
                 return true;
             }

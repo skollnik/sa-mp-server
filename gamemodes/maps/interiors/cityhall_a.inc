@@ -53,8 +53,6 @@ stock Map_CityHallInteriorA()
     o = Map_Interior(2773, 1408.043579, -18.460827, 1000.422546, 0.000000, 0.000000, 90.000000);
     SetDynamicObjectMaterial(o, 0, 3314, "ce_burbhouse", "black_128", 0);
     SetDynamicObjectMaterial(o, 1, 2669, "cj_chris", "Bow_Fence_Metal", 0);
-    o = Map_Interior(19476, 1401.998169, -13.861042, 1000.513794, 0.000000, 0.000000, 0.000000);
-    SetDynamicObjectMaterialText(o, 0, "RECEPTION", 120, "Arial", 60, 1, 0xFFFFFFFF, 0, 1);
     o = Map_Interior(19476, 1401.980469, -13.858333, 1000.509155, 0.000000, 0.000000, 0.000000);
     SetDynamicObjectMaterial(o, 0, 18646, "matcolours", "grey-95-percent", 0);
     o = Map_Interior(1569, 1409.944336, -17.411194, 999.895752, 0.000000, 0.000022, 90.000000);
@@ -263,16 +261,10 @@ stock Map_CityHallInteriorA()
     SetDynamicObjectMaterial(o, 0, 10023, "bigwhitesfe", "sfe_arch6", 0);
     o = Map_Interior(19426, 1404.869507, -6.091578, 1008.631775, 0.000000, 0.000067, 0.000000);
     SetDynamicObjectMaterial(o, 0, 3984, "lanbloki", "greytile_LA", 0);
-    o = Map_Interior(2789, 1405.518921, -24.972198, 1001.100952, 0.000007, 0.000029, 179.999832);
-    SetDynamicObjectMaterialText(o, 0, "Security Ofice", 130, "Arial Narrow", 30, 1, 0xFFFFFFFF, 0, 2);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(19428, 1405.589966, -22.071793, 1008.631775, 0.000075, 0.000000, 89.999771);
     SetDynamicObjectMaterial(o, 0, 3984, "lanbloki", "greytile_LA", 0);
     o = Map_Interior(19325, 1405.784424, -2.633065, 1001.849915, 0.000022, 0.000000, 89.999931);
     SetDynamicObjectMaterial(o, 0, 10023, "bigwhitesfe", "sfe_arch6", 0);
-    o = Map_Interior(2789, 1405.447021, -2.561727, 1001.080994, 0.000007, 0.000059, -0.000022);
-    SetDynamicObjectMaterialText(o, 0, "Judge's Office", 130, "Arial Narrow", 25, 1, 0xFFFFFFFF, 0, 0);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(19429, 1401.349365, -7.121588, 1008.393433, 90.000000, 0.000029, 90.000000);
     SetDynamicObjectMaterial(o, 0, 10041, "archybuild10", "bank_sfe5", 0);
     o = Map_Interior(19866, 1404.964478, -24.943075, 1003.123474, 0.000006, 0.000000, -90.000008);
@@ -456,9 +448,6 @@ stock Map_CityHallInteriorA()
     SetDynamicObjectMaterial(o, 0, 18646, "matcolours", "grey-50-percent", 0);
     o = Map_Interior(19603, 1401.604492, -9.305728, 1013.766113, 0.000000, 0.000007, 0.000000);
     SetDynamicObjectMaterial(o, 0, 6993, "vgncircir", "neon_centrala", 0);
-    o = Map_Interior(2789, 1407.460083, -27.782200, 1005.381409, 0.000007, 0.000075, 179.999741);
-    SetDynamicObjectMaterialText(o, 0, "Office", 130, "Arial Narrow", 30, 1, 0xFFFFFFFF, 0, 2);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(640, 1394.234131, -21.384123, 1000.613770, -0.000007, 0.000000, -89.999977);
     SetDynamicObjectMaterial(o, 0, 8482, "csrspalace02", "marble01_128", 0xFFFFFFFF);
     o = Map_Interior(1753, 1393.616821, -7.523383, 999.898743, 0.000000, 0.000000, 0.000000);
@@ -468,9 +457,6 @@ stock Map_CityHallInteriorA()
     SetDynamicObjectMaterial(o, 0, 8482, "csrspalace02", "marble01_128", 0xFFFFFFFF);
     o = Map_Interior(19325, 1406.779907, -27.723082, 1006.139893, 0.000045, 0.000000, 89.999863);
     SetDynamicObjectMaterial(o, 0, 10023, "bigwhitesfe", "sfe_arch6", 0);
-    o = Map_Interior(2789, 1406.658936, 0.328272, 1005.341492, 0.000007, 0.000098, -0.000022);
-    SetDynamicObjectMaterialText(o, 0, "Commissioner's Office", 130, "Arial Narrow", 30, 1, 0xFFFFFFFF, 0, 0);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(19603, 1401.604492, -19.305729, 1013.766113, 0.000000, 0.000007, 0.000000);
     SetDynamicObjectMaterial(o, 0, 6993, "vgncircir", "neon_centrala", 0);
     o = Map_Interior(19325, 1402.464844, -28.173077, 1001.849915, 0.000000, -0.000029, 179.999817);
@@ -555,9 +541,6 @@ stock Map_CityHallInteriorA()
     SetDynamicObjectMaterial(o, 0, 18646, "matcolours", "grey-50-percent", 0);
     o = Map_Interior(19866, 1411.013428, 0.340766, 1007.343994, 0.000014, 0.000000, 449.999939);
     SetDynamicObjectMaterial(o, 0, 18646, "matcolours", "grey-50-percent", 0);
-    o = Map_Interior(2789, 1395.037842, -24.932196, 1001.121155, 0.000007, 0.000037, 179.999786);
-    SetDynamicObjectMaterialText(o, 0, "Prosecutor's Office", 130, "Arial Narrow", 30, 1, 0xFFFFFFFF, 0, 0);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(19866, 1392.578247, -21.249216, 1003.393494, 0.000014, 0.000000, -90.000015);
     SetDynamicObjectMaterial(o, 0, 9920, "anotherbuildsfe", "gz_vic1a", 0);
     o = Map_Interior(19449, 1396.593384, -6.397284, 1011.098389, 0.000037, 0.000000, 89.999886);
@@ -593,9 +576,6 @@ stock Map_CityHallInteriorA()
     SetDynamicObjectMaterial(o, 0, 14593, "papaerchaseoffice", "wall_stone3_256", 0);
     SetDynamicObjectMaterial(o, 2, 14593, "papaerchaseoffice", "wall_stone3_256", 0);
     SetDynamicObjectMaterial(o, 3, 14593, "papaerchaseoffice", "wall_stone3_256", 0);
-    o = Map_Interior(2789, 1394.466919, -2.561727, 1001.121033, 0.000007, 0.000045, -0.000022);
-    SetDynamicObjectMaterialText(o, 0, "Lawyers Office", 130, "Arial Narrow", 29, 1, 0xFFFFFFFF, 0, 2);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(19325, 1398.112549, -28.155392, 1001.849915, 0.000000, -0.000029, -0.000197);
     SetDynamicObjectMaterial(o, 0, 10023, "bigwhitesfe", "sfe_arch6", 0);
     o = Map_Interior(19379, 1396.259888, -1.015643, 1004.068604, 180.000000, 90.000000, 90.000000);
@@ -1064,9 +1044,6 @@ stock Map_CityHallInteriorA()
     SetDynamicObjectMaterial(o, 0, 3984, "lanbloki", "greytile_LA", 0);
     o = Map_Interior(19441, 1385.370728, -8.087821, 1003.209656, 61.400009, 0.000000, 0.000000);
     SetDynamicObjectMaterial(o, 0, 19480, "signsurf", "sign", 0);
-    o = Map_Interior(2789, 1390.140991, 0.328272, 1005.331360, 0.000007, 0.000098, -0.000022);
-    SetDynamicObjectMaterialText(o, 0, "Office", 130, "Arial Narrow", 30, 1, 0xFFFFFFFF, 0, 0);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(18981, 1397.829712, 5.296794, 1008.081360, 180.000000, 90.000000, 0.000000);
     SetDynamicObjectMaterial(o, 0, 18065, "ab_sfammumain", "gun_ceiling1", 0);
     o = Map_Interior(3850, 1385.377930, -8.026478, 1003.423279, 28.500002, -0.000015, 179.999924);
@@ -1358,9 +1335,6 @@ stock Map_CityHallInteriorA()
     Map_Interior(2886, 1386.089844, 0.276700, 1005.674622, 0.000000, 0.000000, 0.000000);
     o = Map_Interior(14793, 1398.561035, 9.430685, 1007.485718, 0.000000, 0.000014, 0.000000);
     SetDynamicObjectMaterial(o, 0, 19480, "signsurf", "sign", 0);
-    o = Map_Interior(2789, 1382.317627, -13.691721, 1008.331543, 0.000029, 0.000000, 89.999908);
-    SetDynamicObjectMaterialText(o, 0, "HALL", 140, "Arial Narrow", 160, 0, 0xFFFFFFFF, 0, 1);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(19866, 1382.033203, -7.929481, 1003.396484, 0.000000, -0.000014, 359.999908);
     SetDynamicObjectMaterial(o, 0, 9920, "anotherbuildsfe", "gz_vic1a", 0);
     Map_Interior(2165, 1394.027832, -35.850700, 1004.094849, -0.000045, -0.000022, 90.000183);
@@ -1386,9 +1360,6 @@ stock Map_CityHallInteriorA()
     o = Map_Interior(630, 1395.024536, -36.536034, 1005.137756, 0.000000, 0.000000, 0.000000);
     SetDynamicObjectMaterial(o, 0, 1360, "cj_plant_props", "CJ_PLANT", 0);
     SetDynamicObjectMaterial(o, 1, 8482, "csrspalace02", "marble01_128", 0);
-    o = Map_Interior(2789, 1382.317627, -13.771720, 1009.471375, 0.000029, 0.000000, 89.999908);
-    SetDynamicObjectMaterialText(o, 0, "CITY", 130, "Arial Narrow", 199, 1, 0xFFFFFFFF, 0, 1);
-    SetDynamicObjectMaterial(o, 1, 19480, "signsurf", "sign", 0);
     o = Map_Interior(2200, 1387.654907, 3.343847, 1004.120178, 0.000000, 0.000029, 0.000000);
     SetDynamicObjectMaterial(o, 0, 18646, "matcolours", "grey-20-percent", 0);
     o = Map_Interior(19426, 1382.055786, -6.091578, 1001.645447, 0.000000, 0.000068, 0.000000);

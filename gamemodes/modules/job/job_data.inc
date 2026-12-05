@@ -14,14 +14,16 @@ enum E_JOB_INFO
     E_LICENSE:jbLicense,
     jbSkinMale,
     jbSkinFemale,
-    E_POINT_TYPE:jbWorkplace
+    E_POINT_TYPE:jbWorkplace,
+    // What the skill counts, e.g. tours; empty when the job has no skill.
+    jbSkillUnit[12]
 }
 
 new const g_JobInfo[E_JOB][E_JOB_INFO] =
 {
-    { "Nezaposlen", 0, LIC_NONE, 0,  0,   POINT_CITYHALL },
-    { "Mehanicar",  1, LIC_CAR,  50, 192, POINT_WORKSHOP },
-    { "Kamiondzija", 3, LIC_TRUCK, 133, 131, POINT_TRUCK }
+    { "Nezaposlen", 0, LIC_NONE, 0,  0,   POINT_CITYHALL, "" },
+    { "Mehanicar",  1, LIC_CAR,  50, 192, POINT_WORKSHOP, "" },
+    { "Kamiondzija", 3, LIC_TRUCK, 133, 131, POINT_TRUCK, "tura" }
 };
 
 // The job whose workers may drive the vehicle; JOB_NONE for every other vehicle.
@@ -35,3 +37,4 @@ forward E_JOB:Job_Of(playerid);
 forward bool:Job_IsOnDuty(playerid, E_JOB:job);
 forward bool:Job_OnDialogResponse(playerid, dialogid, response, listitem);
 forward bool:Mech_OnDialogResponse(playerid, dialogid, response, listitem);
+forward bool:JobSkill_Has(E_JOB:job);

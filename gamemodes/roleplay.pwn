@@ -116,6 +116,7 @@
 #include "modules/vehicle/rent.inc"
 #include "modules/license/license.inc"
 #include "modules/job/job.inc"
+#include "modules/job/job_skill.inc"
 #include "modules/job/mechanic.inc"
 #include "modules/job/trucker.inc"
 #include "modules/house/house.inc"
@@ -182,6 +183,7 @@ public OnGameModeInit()
     Offer_Init();
     Lic_Init();
     Job_Init();
+    JobSkill_Init();
     Mech_Init();
     Truck_Init();
     House_Init();
@@ -239,6 +241,7 @@ public OnPlayerConnect(playerid)
     Fuel_OnPlayerConnect(playerid);
     Lic_OnPlayerConnect(playerid);
     Job_OnPlayerConnect(playerid);
+    JobSkill_OnPlayerConnect(playerid);
     House_OnPlayerConnect(playerid);
     Biz_OnPlayerConnect(playerid);
     Store_OnPlayerConnect(playerid);
@@ -612,6 +615,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         return 1;
     }
     if (Truck_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
+    {
+        return 1;
+    }
+    if (JobSkill_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
     {
         return 1;
     }

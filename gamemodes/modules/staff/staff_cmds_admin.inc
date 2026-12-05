@@ -395,6 +395,17 @@ cmd:setarmour(playerid, params[])
     return 1;
 }
 
+stock Staff_ShowTeleportCategories(playerid)
+{
+    new list[256];
+    for (new i = 0; i < sizeof(g_GpsCategories); i++)
+    {
+        strcat(list, g_GpsCategories[i]);
+        strcat(list, "\n");
+    }
+    ShowPlayerDialog(playerid, DIALOG_ADMIN_TELEPORT_CAT, DIALOG_STYLE_LIST, SERVER_NAME " - Teleport", list, "Izaberi", "Zatvori");
+}
+
 cmd:tp(playerid, params[])
 {
     if (!Staff_CheckAdmin(playerid, ADMIN_LEVEL_ADMIN))
@@ -402,11 +413,11 @@ cmd:tp(playerid, params[])
         return 1;
     }
 
-    // Real places from the GPS list come first; the fixed list is only a fallback until locations exist.
+    // Real places from the GPS list come first, by the same categories as /gps; the fixed list is only a fallback until locations exist.
     new gps_list[4096];
     if (Gps_BuildList(playerid, -1, gps_list) > 0)
     {
-        ShowPlayerDialog(playerid, DIALOG_ADMIN_TELEPORT_GPS, DIALOG_STYLE_LIST, SERVER_NAME " - Teleport", gps_list, "Teleport", "Zatvori");
+        Staff_ShowTeleportCategories(playerid);
         return 1;
     }
 
@@ -1222,7 +1233,7 @@ cmd:ahelp(playerid, params[])
             "Ulazi: /napraviulaz /izmeniulaz (i strelica) /obrisiulaz /ulazi    Mesta: /napravimesto /obrisimesto /mesta\nGPS: /dodajgps /obrisigps    Vozila: /dajvozilo /obrisivozilo /setmesta [vozila|kuce|namestaj|firme]    Auto skola: /setdozvola /rutaskole (meni rute)\nKamere: /napravikameru /obrisikameru /kamere /izmenikameru [id]    Rent: /napravirent [cena] (u admin vozilu) /obrisirent\n" \
             "Kuce: /napravikucu [cena] [nivo] /izmenikucu [id] (meni: garaza, izlaz, enterijer, oduzmi...) /obrisikucu /kuce /gotokuca\n" \
             "Firme: /napravifirmu [cena] /izmenifirmu [id] (meni: cena, tip, enterijer, ime, roba, ulaz, izlaz, oduzmi) /obrisifirmu /firme /enterijerifirmi\n" \
-            "Kamiondzija: /ture (lista i izmena) /napravituru [plata] [skill] [ime] /izmenituru [id] /setskill [igrac] [1-5]\n" \
+            "Kamiondzija: /ture (lista i izmena) /napravituru [plata] [skill] [ime] /izmenituru [id]\nPoslovi: /setskill [igrac] (bira se posao, pa skill)\n" \
             "Izmene: /izmenivozilo (sve opcije) /izmenimesto [id] /izmenigps [id]    Auto pijaca: /pijaca (meni)\n" \
             "Igrac: /dajpredmet /uzmipredmet /setlicna /ponistikazne\n" C_GREY "/izmeniulaz [id], /dodajgps i /setvip [igrac] bez ostalih parametara otvaraju meni\n\n");
     }

@@ -16,7 +16,7 @@ static const g_JobIntro[E_JOB][] =
     "- Udjite u sleper, zakacite prikolicu iz depoa (vozite unazad do nje) i kucajte /tura.\n" \
     "- Robu vozite do crvene oznake na mapi; istovar traje 5 s.\n" \
     "- Sa prikolicom se vracate u depo, gde dobijate novac.\n" \
-    "- Skill raste sa turama (20, 50, 100 i 200 tura): otkljucava duze ture i daje +10% plate po nivou.\n" \
+    "- Skill raste sa turama (20, 50, 100 i 200 tura): otkljucava duze ture i daje +10% plate po nivou (/posaoinfo).\n" \
     "- Tura propada ako se sleper ili prikolica unisti, ako je prikolica otkacena duze od 60 s\n" \
     "  ili ako ste van slepera duze od 2 min. Odustajanje: /otkazituru."
 };
@@ -197,9 +197,9 @@ cmd:posaoinfo(playerid, params[])
         return 1;
     }
     Job_ShowIntro(playerid, job);
-    if (job == JOB_TRUCKER)
+    if (JobSkill_Has(job))
     {
-        Truck_ShowSkill(playerid);
+        JobSkill_Show(playerid, job);
     }
     return 1;
 }

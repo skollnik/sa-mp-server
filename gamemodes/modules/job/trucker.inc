@@ -1,11 +1,9 @@
 #define TRUCK_MODEL             (515)
 #define TRUCK_TRAILER_MODEL     (435)
-#define TRUCK_VEHICLE_RESPAWN_S (600)
+// A truck or trailer left empty goes back to the depot after this long.
+#define TRUCK_VEHICLE_RESPAWN_S (300)
 #define MAX_TRUCK_ROUTES        (20)
 #define TRUCK_ROUTE_NAME        (32)
-#define TRUCK_SKILL_MAX         (5)
-// Each skill level above the first adds this share to a tour's pay.
-#define TRUCK_SKILL_BONUS       (10)
 // A tour starts only this close to a depot, where the trucks and trailers stand.
 #define TRUCK_DEPOT_RADIUS      (150.0)
 #define TRUCK_CHECKPOINT_SIZE   (6.0)
@@ -51,12 +49,11 @@ enum E_TRUCK_TOUR
     ttTimer
 }
 
-// Tours a skill level needs, from level 1 up.
-static const g_TruckSkillTours[TRUCK_SKILL_MAX] = { 0, 20, 50, 100, 200 };
-
-// The trucks and trailers stand where the reference mod parks them in the Ocean Docks depot.
+// The trucks and trailers stand where the reference mod parks them in the Ocean Docks depot; it put one truck on top of
+// another, so that one stands at the free bay at the head of the row.
 static const Float:g_TruckSpots[][4] =
 {
+    { 2395.2000, -2136.5000, 14.5714, 271.1878 },
     { 2395.1440, -2126.4961, 14.5714, 271.1878 },
     { 2395.3259, -2116.4395, 14.5709, 267.2976 },
     { 2394.8855, -2106.0710, 14.5696, 269.2478 },
@@ -91,14 +88,12 @@ static const g_TruckDefaultRoutes[][E_TRUCK_ROUTE] =
 
 new g_TruckRoutes[MAX_TRUCK_ROUTES][E_TRUCK_ROUTE];
 new g_TruckTour[MAX_PLAYERS][E_TRUCK_TOUR];
-new g_TruckTours[MAX_PLAYERS];
 new g_TruckCooldownUntil[MAX_PLAYERS];
 new g_TruckListed[MAX_PLAYERS][MAX_TRUCK_ROUTES];
 new bool:g_TruckTrailer[MAX_VEHICLES];
 
 stock Truck_Init()
 {
-    mysql_tquery(g_SQL, "ALTER TABLE `accounts` ADD COLUMN IF NOT EXISTS `truck_tours` INT NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL,
         "CREATE TABLE IF NOT EXISTS `truck_routes` (" \
         "`id` INT UNSIGNED NOT NULL PRIMARY KEY, `name` VARCHAR(32) NOT NULL," \
@@ -200,51 +195,17 @@ stock Truck_OnPlayerConnect(playerid)
 {
     g_TruckTour[playerid][ttStage] = TRUCK_STAGE_NONE;
     g_TruckTour[playerid][ttTimer] = 0;
-    g_TruckTours[playerid] = 0;
     g_TruckCooldownUntil[playerid] = 0;
-}
-
-stock Truck_OnLoadAccount(playerid)
-{
-    cache_get_value_name_int(0, "truck_tours", g_TruckTours[playerid]);
 }
 
 stock Truck_OnPlayerDisconnect(playerid)
 {
-    Truck_End(playerid);
-}
-
-stock Truck_Skill(playerid)
-{
-    new level = 1;
-    while (level < TRUCK_SKILL_MAX && g_TruckTours[playerid] >= g_TruckSkillTours[level])
-    {
-        level++;
-    }
-    return level;
+    Truck_End(playerid, false);
 }
 
 static stock Truck_PayFor(playerid, slot)
 {
-    return g_TruckRoutes[slot][trPay] * (100 + (Truck_Skill(playerid) - 1) * TRUCK_SKILL_BONUS) / 100;
-}
-
-static stock Truck_SaveTours(playerid)
-{
-    new query[96];
-    mysql_format(g_SQL, query, sizeof(query), "UPDATE `accounts` SET `truck_tours` = %d WHERE `id` = %d", g_TruckTours[playerid], g_Player[playerid][pDbId]);
-    mysql_tquery(g_SQL, query);
-}
-
-stock Truck_ShowSkill(playerid)
-{
-    new level = Truck_Skill(playerid);
-    if (level >= TRUCK_SKILL_MAX)
-    {
-        Msg_Info(playerid, "Skill kamiondzije: %d/%d (najvisi), %d tura, +%d%% na platu.", level, TRUCK_SKILL_MAX, g_TruckTours[playerid], (level - 1) * TRUCK_SKILL_BONUS);
-        return;
-    }
-    Msg_Info(playerid, "Skill kamiondzije: %d/%d, %d tura (sledeci nivo na %d), +%d%% na platu.", level, TRUCK_SKILL_MAX, g_TruckTours[playerid], g_TruckSkillTours[level], (level - 1) * TRUCK_SKILL_BONUS);
+    return g_TruckRoutes[slot][trPay] * (100 + JobSkill_BonusPercent(playerid, JOB_TRUCKER)) / 100;
 }
 
 static stock bool:Truck_IsActive(playerid)
@@ -252,12 +213,32 @@ static stock bool:Truck_IsActive(playerid)
     return g_TruckTour[playerid][ttStage] != TRUCK_STAGE_NONE;
 }
 
-// Ends the tour without pay; the trailer goes back to the depot.
-stock Truck_End(playerid)
+static stock bool:Truck_IsVehicleEmpty(vehicleid, except)
+{
+    for (new i = 0; i < MAX_PLAYERS; i++)
+    {
+        if (i != except && IsPlayerConnected(i) && GetPlayerVehicleID(i) == vehicleid)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+// Ends the tour; the trailer goes back to the depot at once, and so does the truck unless the player still drives it
+// on duty, so they can take the next tour with it.
+stock Truck_End(playerid, bool:still_here = true)
 {
     if (!Truck_IsActive(playerid))
     {
         return;
+    }
+    new truck = g_TruckTour[playerid][ttTruck];
+    SetVehicleToRespawn(g_TruckTour[playerid][ttTrailer]);
+    new bool:driving = still_here && g_JobDuty[playerid] && GetPlayerVehicleID(playerid) == truck && GetPlayerState(playerid) == PLAYER_STATE_DRIVER;
+    if (!driving && Truck_IsVehicleEmpty(truck, playerid))
+    {
+        SetVehicleToRespawn(truck);
     }
     if (g_TruckTour[playerid][ttTimer] != 0)
     {
@@ -277,7 +258,7 @@ static stock Truck_Fail(playerid, const reason[])
 
 static stock Truck_ShowRoutes(playerid)
 {
-    new body[MAX_TRUCK_ROUTES * 80 + 32], line[80], count, level = Truck_Skill(playerid);
+    new body[MAX_TRUCK_ROUTES * 80 + 32], line[80], count, level = JobSkill_Level(playerid, JOB_TRUCKER);
     strcopy(body, "Tura\tSkill\tPlata\n");
     for (new i = 0; i < MAX_TRUCK_ROUTES; i++)
     {
@@ -333,12 +314,12 @@ static stock Truck_Start(playerid, slot)
     {
         return;
     }
-    if (g_TruckRoutes[slot][trSkill] > Truck_Skill(playerid))
+    new Float:x, Float:y, Float:z, depot = -1, level = JobSkill_Level(playerid, JOB_TRUCKER);
+    if (g_TruckRoutes[slot][trSkill] > level)
     {
-        Msg_Error(playerid, "Za ovu turu treba skill %d (vas je %d). Skill: /posaoinfo", g_TruckRoutes[slot][trSkill], Truck_Skill(playerid));
+        Msg_Error(playerid, "Za ovu turu treba skill %d (vas je %d). Skill: /posaoinfo", g_TruckRoutes[slot][trSkill], level);
         return;
     }
-    new Float:x, Float:y, Float:z, depot = -1;
     GetPlayerPos(playerid, x, y, z);
     for (new i = 0; i < MAX_POINTS; i++)
     {
@@ -385,11 +366,10 @@ public Truck_Unloaded(playerid)
 
 static stock Truck_Finish(playerid)
 {
-    new slot = g_TruckTour[playerid][ttRoute], trailer = g_TruckTour[playerid][ttTrailer];
+    new slot = g_TruckTour[playerid][ttRoute];
     new Float:distance = VectorSize(g_TruckRoutes[slot][trX] - g_TruckTour[playerid][ttDepotX], g_TruckRoutes[slot][trY] - g_TruckTour[playerid][ttDepotY], 0.0);
     new elapsed = gettime() - g_TruckTour[playerid][ttStartedAt], shortest = floatround(distance * 2.0 / TRUCK_MAX_SPEED);
     Truck_End(playerid);
-    SetVehicleToRespawn(trailer);
     g_TruckCooldownUntil[playerid] = gettime() + TRUCK_COOLDOWN_S;
     if (elapsed < shortest)
     {
@@ -399,17 +379,12 @@ static stock Truck_Finish(playerid)
         Msg_Error(playerid, "Tura nije priznata: zavrsena je brze nego sto kamion moze da stigne.");
         return;
     }
-    new pay = Truck_PayFor(playerid, slot), level = Truck_Skill(playerid), reason[48];
+    new pay = Truck_PayFor(playerid, slot), reason[48];
     format(reason, sizeof(reason), "tura kamiondzije: %s", g_TruckRoutes[slot][trName]);
     Money_GiveCash(playerid, pay, reason);
-    g_TruckTours[playerid]++;
-    Truck_SaveTours(playerid);
     Account_Save(playerid);
-    Msg_Success(playerid, "Tura je zavrsena: $%d. Ukupno tura: %d. Sledeca: /tura", pay, g_TruckTours[playerid]);
-    if (Truck_Skill(playerid) > level)
-    {
-        Msg_Success(playerid, "Skill kamiondzije je sada %d: +%d%% na platu i nove ture.", Truck_Skill(playerid), (Truck_Skill(playerid) - 1) * TRUCK_SKILL_BONUS);
-    }
+    Msg_Success(playerid, "Tura je zavrsena: $%d. Sledeca: /tura", pay);
+    JobSkill_Add(playerid, JOB_TRUCKER);
 }
 
 // Both on entering the checkpoint and every second inside it, so hooking the trailer back on inside it also counts.
@@ -664,9 +639,9 @@ cmd:napravituru(playerid, params[])
         Msg_Usage(playerid, "/napravituru [plata] [skill 1-5] [ime] (stanite na cilj ture)");
         return 1;
     }
-    if (pay < 1 || skill < 1 || skill > TRUCK_SKILL_MAX || !Truck_IsValidName(name))
+    if (pay < 1 || skill < 1 || skill > JOB_SKILL_MAX || !Truck_IsValidName(name))
     {
-        Msg_Error(playerid, "Plata je veca od 0, skill 1-%d, a ime 3-%d znakova bez { } %% i ~.", TRUCK_SKILL_MAX, TRUCK_ROUTE_NAME);
+        Msg_Error(playerid, "Plata je veca od 0, skill 1-%d, a ime 3-%d znakova bez { } %% i ~.", JOB_SKILL_MAX, TRUCK_ROUTE_NAME);
         return 1;
     }
     new slot = -1;
@@ -751,9 +726,9 @@ cmd:izmenituru(playerid, params[])
     }
     else if (!strcmp(option, "skill", true))
     {
-        if (number < 1 || number > TRUCK_SKILL_MAX)
+        if (number < 1 || number > JOB_SKILL_MAX)
         {
-            Msg_Error(playerid, "Skill je od 1 do %d.", TRUCK_SKILL_MAX);
+            Msg_Error(playerid, "Skill je od 1 do %d.", JOB_SKILL_MAX);
             return 1;
         }
         g_TruckRoutes[slot][trSkill] = number;
@@ -801,32 +776,3 @@ cmd:izmenituru(playerid, params[])
     return 1;
 }
 
-cmd:setskill(playerid, params[])
-{
-    if (!Staff_CheckAdmin(playerid, ADMIN_LEVEL_HEAD))
-    {
-        return 1;
-    }
-    new targetid, level;
-    if (sscanf(params, "ud", targetid, level) || level < 1 || level > TRUCK_SKILL_MAX)
-    {
-        Msg_Usage(playerid, "/setskill [id ili ime] [1-%d] (skill kamiondzije)", TRUCK_SKILL_MAX);
-        return 1;
-    }
-    if (targetid == INVALID_PLAYER_ID || !Account_IsLoggedIn(targetid))
-    {
-        Msg_Error(playerid, "Igrac nije na serveru.");
-        return 1;
-    }
-    g_TruckTours[targetid] = g_TruckSkillTours[level - 1];
-    Truck_SaveTours(targetid);
-    new details[64];
-    format(details, sizeof(details), "skill kamiondzije %d (%d tura)", level, g_TruckTours[targetid]);
-    Staff_Log(playerid, "setskill", targetid, details);
-    Msg_Admin(playerid, "%s: %s.", Account_Name(targetid), details);
-    if (targetid != playerid)
-    {
-        Msg_Info(targetid, "Admin %s vam je postavio skill kamiondzije na %d.", Account_Name(playerid), level);
-    }
-    return 1;
-}
