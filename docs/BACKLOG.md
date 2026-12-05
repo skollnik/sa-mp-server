@@ -48,7 +48,7 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Kad dođe policija (Faza 5): provera registracije i tablica, kazna i pauk za neregistrovano vozilo ili vozilo sa isteklom registracijom |
 | Kad dođu vozila poslova i frakcija: `/resetvozila` i `/respawnveh` da ih vraćaju na njihova mesta |
 | ✅ GTA radionice za tuning (Transfender i ostale) i Pay'n'spray ne menjaju lična vozila: drugi igrači ne vide promenu, a vozilo se vraća kakvo je bilo (naplaćena popravka u Pay'n'spray-u je u koraku 3.5) |
-| ✅ Prodaja kuće kroz `/ponudi` (korak 4.1). Ostaje: firme kroz `/ponudi` kad dođu (4.5) |
+| ✅ Prodaja kuće (korak 4.1) i firme (korak 4.5) kroz `/ponudi` |
 | Kad dođe policija (Faza 5): provera i oduzimanje dozvola, kazna za vožnju bez dozvole |
 | Auto škola u El Coroni: vlasnik postavlja ulaz (`/napraviulaz`, pa izlaz unutra), šalter (`/napravimesto skola`) i GPS lokaciju |
 | Kad dođe oružje kao predmet: oružje u gepeku |
@@ -319,6 +319,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 05.12.2026. | McDonald's obrisan (Burger Shot kao u igri); tri kandidata za spoljnu mapu kafića |
 | 05.12.2026. | Kafić je terasa kod opštine; Cafe Central i ostali kandidati obrisani |
 | 05.12.2026. | Firma bez enterijera (kupovina na mestu, do 15 m) i pomeranje izlaza firme u `/izmenifirmu` |
+| 05.12.2026. | `/kupi` van dometa kaže gde sve radi (firma, 24/7, odeća, nameštaj) umesto samo 24/7 |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -389,7 +390,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | Once police exist (Phase 5): checking registration and plates, a fine and the tow truck for an unregistered or expired vehicle |
 | Once job and faction vehicles exist: `/resetvozila` and `/respawnveh` return them to their spots |
 | ✅ GTA tuning shops (Transfender and others) and Pay'n'spray do not change personal vehicles: other players never see the change and the vehicle goes back to how it was (a paid Pay'n'spray repair is in step 3.5) |
-| ✅ Selling a house through `/ponudi` (step 4.1). Left: businesses through `/ponudi` once they exist (4.5) |
+| ✅ Selling a house (step 4.1) and a business (step 4.5) through `/ponudi` |
 | Once police exist (Phase 5): checking and revoking licenses, a fine for driving without one |
 | Driving school in El Corona: the owner places the entrance (`/napraviulaz`, then the exit inside), the counter (`/napravimesto skola`) and a GPS location |
 | Once weapons are items: weapons in the trunk |
@@ -660,6 +661,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-05 | McDonald's deleted (the Burger Shot as in the game); three candidates for the cafe's exterior |
 | 2026-12-05 | The cafe is the terrace by the city hall; Cafe Central and the other candidates deleted |
 | 2026-12-05 | A business with no interior (buying on the spot, within 15 m) and moving a business's exit in `/izmenifirmu` |
+| 2026-12-05 | `/kupi` out of range says everywhere it works (business, 24/7, clothes, furniture) instead of only the 24/7 |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

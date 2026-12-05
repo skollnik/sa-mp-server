@@ -678,8 +678,9 @@ cmd:kupi(playerid, params[])
         Furn_ShowShop(playerid);
         return 1;
     }
-    if (!Point_Require(playerid, POINT_SHOP))
+    if (!Point_IsNear(playerid, POINT_SHOP))
     {
+        Msg_Error(playerid, "Ovde nema sta da se kupi. /kupi radi u firmi (unutra ili na terasi), u prodavnici 24/7, odece ili namestaja.");
         return 1;
     }
     Shop_Show247(playerid);
