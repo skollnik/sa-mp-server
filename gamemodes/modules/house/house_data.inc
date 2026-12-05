@@ -23,6 +23,10 @@
 #define HOUSE_INACTIVE_DAYS     (30)
 #define HOUSE_INACTIVE_PERCENT  (50)
 #define HOUSE_INACTIVE_CHECK_MS (3600000)
+// Tax per payday the owner pays, in hundredths of a percent of the house value (2 is 0.02%).
+#define HOUSE_TAX_PER_10000     (2)
+// Unpaid tax above this share of the value and the state takes the house.
+#define HOUSE_DEBT_PERCENT      (1)
 #define HOUSE_MIN_PRICE         (1000)
 #define HOUSE_MAX_PRICE         (100000000)
 // Spawning at home on login only after this long away, so leaving and rejoining is no quicker than driving home.
@@ -160,7 +164,8 @@ enum E_HOUSE
     // Counted from the accounts on start and kept up to date, so a full house is known without a query.
     hTenants,
     // Outfits in the owner's wardrobe in this house; the house is sold only with it empty, like the safe.
-    hOwnerWardrobe
+    hOwnerWardrobe,
+    hTaxDebt
 }
 
 new g_Houses[MAX_HOUSES][E_HOUSE];
@@ -223,6 +228,7 @@ forward bool:House_HasFreeSlot(playerid);
 forward bool:House_GarageHasRoom(house_dbid);
 forward bool:House_MoveToSpawn(playerid);
 forward bool:House_CanLiveIn(playerid, slot);
+forward bool:House_IsOwner(playerid, slot);
 forward bool:Safe_CanUse(playerid, slot, bool:tell);
 forward bool:Safe_IsEmpty(slot);
 forward bool:Room_IsTenant(playerid, slot);

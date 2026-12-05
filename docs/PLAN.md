@@ -77,8 +77,8 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 - [x] Dorada 4.4: kolizije iz igre (ColAndreas): nameštaj ne ide kroz zid i ne lebdi; sef kao bankomat
 - [ ] PROP-6, PROP-7: firme (korak 4.5 napisan: 24/7, restoran, bar, klub, odeća, benzinska; odeća, benzinska, 24/7 i picerija gotovi; klub je GTA Pig Pen; kafić je terasa kod opštine (firma bez enterijera); oružje sa LIC-3)
 - [ ] JOB-1, JOB-2: okvir za poslove i kamiondžija (PROP-8)
-- [ ] ADM-5: alati za kreiranje u igri
-- [ ] ECO-3: porezi
+- [x] ADM-5: alati za kreiranje u igri (kapije i vozila frakcija dolaze sa svojim fazama)
+- [x] ECO-3: porezi (kuće i firme)
 
 ### Faza 5: Frakcije, legalne
 - [ ] FAC-1 – FAC-6: okvir za frakcije
@@ -196,8 +196,8 @@ Goal: a player can register, create a character, play and quit, and everything i
 - [x] 4.4 rework: the game's collision (ColAndreas): furniture does not go through walls or float; the safe like an ATM
 - [ ] PROP-6, PROP-7: businesses (step 4.5 written: 24/7, restaurant, bar, club, clothes, gas station; clothes, gas station, 24/7 and pizzeria done; the club is the GTA Pig Pen; the cafe is the terrace by the city hall (a business with no interior); guns with LIC-3)
 - [ ] JOB-1, JOB-2: job framework and trucker (PROP-8)
-- [ ] ADM-5: in-game creation tools
-- [ ] ECO-3: taxes
+- [x] ADM-5: in-game creation tools (gates and faction vehicles come with their phases)
+- [x] ECO-3: taxes (houses and businesses)
 
 ### Phase 5: Legal factions
 - [ ] FAC-1 – FAC-6: faction framework

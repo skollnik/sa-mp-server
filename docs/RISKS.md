@@ -322,6 +322,8 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Firma bez enterijera preuzme kupovinu na državnoj prodavnici u blizini (njene cene i roba umesto državnih) | ✅ | Firma bez enterijera ne može da se postavi ni pomeri do 18 m od mesta „prodavnica“ ili „odeca“ napolju; mesta u enterijerima GTA ne smetaju jer se kupovina na terasi računa samo napolju |
 | Igrač kupuje na terasi sa ulice ispod ili sa krova | ✅ | Pored 15 m po zemlji važi i najviše 3 m visinske razlike od tačke firme |
 | Pomeren izlaz ostane u zidu ili u drugom enterijeru | ✅ | Izlaz se pomera samo dok je admin unutar te firme (njen svet); promena enterijera ili tipa vraća izlaz na mesto iz enterijera, a „Vrati izlaz“ to radi ručno |
+| Vlasnik izbegne porez na kuću tako što proda kuću sa dugom | ✅ | Kuća sa dugom se ne prodaje kroz `/ponudi`; prodaja državi i povraćaj pri oduzimanju su umanjeni za dug |
+| Vlasnik bez novca na računu izgubi kuću bez upozorenja | ✅ | Na svakoj plati poruka pokazuje dug i granicu za oduzimanje; dug i granica su i u `/kinfo` |
 | Prodaja artikla koga firma nema | ✅ | Svaki artikal ima svoje stanje; meni pokazuje "ima N" ili "nema", a kupovina bez stanja se odbija i vlasnik dobija poruku |
 | Igrač dobije više firmi nego što sme | ✅ | Kupovina i `/ponudi` proveravaju broj firmi prema 1 + dodatna mesta od admina; oduzimanje mesta ne oduzima firme |
 | Igrač koristi pregled enterijera firmi | ✅ | `/enterijerifirmi` radi samo glavnom adminu na dužnosti; posmatranje i vozilo rešava isti teleport kao `/tp` |
@@ -703,6 +705,8 @@ Every new system or change goes through these questions, against all existing sy
 | A business with no interior takes over buying at a nearby state shop (its prices and stock instead of the state's) | ✅ | A business with no interior cannot be set or moved within 18 m of a "prodavnica" or "odeca" point outside; points inside GTA interiors do not matter since terrace buying counts outside only |
 | A player buys on the terrace from the street below or a roof | ✅ | Besides 15 m along the ground, at most 3 m of height from the business spot |
 | A moved exit is left in a wall or in another interior | ✅ | The exit is moved only while the admin is inside that business (its world); changing the interior or type puts it back on the interior's spot, and "Vrati izlaz" does it by hand |
+| An owner avoids the house tax by selling a house with a debt | ✅ | A house with a debt is not sold through `/ponudi`; a sale to the state and the refund on seizure are less the debt |
+| An owner with no money in the bank loses the house without warning | ✅ | Every payday a message shows the debt and the seizure limit; both are also in `/kinfo` |
 | Selling an item the business does not have | ✅ | Each item has its own stock; the menu shows "ima N" or "nema", a purchase without stock is refused and the owner is told |
 | A player gets more businesses than allowed | ✅ | Buying and `/ponudi` check the count against 1 + the admin's extra places; taking places back takes no business away |
 | A player uses the business interior preview | ✅ | `/enterijerifirmi` works only for a head admin on duty; spectating and vehicles are handled by the same teleport as `/tp` |

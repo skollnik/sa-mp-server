@@ -139,8 +139,8 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 | Kikiriki | $4 | | Sok | $5 |
 
 ### Porezi i troškovi (payday)
-- Kuća: 0.02% vrednosti (kuća od $150.000 plaća $30).
-- Vozilo: 0.01% kupovne cene (Sultan plaća $35).
+- Kuća: 0.02% vrednosti (kuća od $150.000 plaća $30), na svaku platu vlasnika sa računa, prvo stari dug pa porez; ostatak je dug. Kuća sa dugom ne može da se proda kroz `/ponudi`, a prodaja državi je umanjena za dug. Dug veći od 1% vrednosti (kod kuće od $150.000 to je $1.500): država oduzima kuću, a vlasnik dobija 50% vrednosti umanjeno za dug.
+- Vozila ne plaćaju porez (retko u referentnim modovima; odluka vlasnika 05.12.2026.).
 - Firma: 0.05% vrednosti (firma od $500.000 plaća $250), na svaku platu vlasnika: iz kase, pa sa računa, a ostatak je dug. Dug veći od 1% vrednosti (kod firme od $500.000 to je $5.000, oko 20 neplaćenih plata): država oduzima firmu, a vlasnik dobija 50% vrednosti umanjeno za dug.
 
 ### Šta to znači u praksi (uz ~$1.200 po satu)
@@ -312,8 +312,8 @@ Each house's price and level are set by the admin who makes it. Selling to the s
 - A **vehicle** whose owner is away **30 days** is deleted, and the owner gets **50%** of the price paid in the bank (the market or `/ponudi` price; an admin-given vehicle $0). After 14 days the vehicle is only hidden.
 
 ### Taxes and upkeep (payday)
-- House: 0.02% of value (a $150,000 house pays $30).
-- Vehicle: 0.01% of purchase price (a Sultan pays $35).
+- House: 0.02% of value (a $150,000 house pays $30), on every owner's payday from the bank, the old debt first and then the tax; the rest is a debt. A house with a debt cannot be sold through `/ponudi`, and a sale to the state is less the debt. A debt above 1% of value ($1,500 for a $150,000 house): the state takes the house and the owner gets 50% of the value less the debt.
+- Vehicles pay no tax (rare in the reference mods; the owner's decision 2026-12-05).
 - Business: 0.05% of value (a $500,000 business pays $250), on each of the owner's paydays: from the till, then the bank, the rest is a debt. A debt over 1% of the value (for a $500,000 business that is $5,000, about 20 unpaid paydays): the state takes the business and the owner gets 50% of the value less the debt.
 
 ### What that means in practice (at ~$1,200 per hour)

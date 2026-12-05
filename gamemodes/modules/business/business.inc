@@ -465,6 +465,22 @@ static stock Biz_Release(slot)
     Biz_SetOwner(slot, 0, "");
 }
 
+// After an admin renames the owner, so the signs show the new name.
+stock Biz_RenameOwner(account_dbid, const name[])
+{
+    new query[128];
+    mysql_format(g_SQL, query, sizeof(query), "UPDATE `businesses` SET `owner_name` = '%e' WHERE `owner_id` = %d", name, account_dbid);
+    mysql_tquery(g_SQL, query);
+    for (new i = 0; i < MAX_BUSINESSES; i++)
+    {
+        if (g_Biz[i][bUsed] && g_Biz[i][bOwnerDbId] == account_dbid)
+        {
+            strcopy(g_Biz[i][bOwnerName], name, MAX_PLAYER_NAME + 1);
+            Biz_Refresh(i);
+        }
+    }
+}
+
 stock Biz_CountOwned(account_dbid)
 {
     new count;

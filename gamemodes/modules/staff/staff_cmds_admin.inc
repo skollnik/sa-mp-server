@@ -1053,6 +1053,8 @@ public OnStaffSetNameCheck(playerid, targetid, target_race, const new_name[])
     new query[160];
     mysql_format(g_SQL, query, sizeof(query), "UPDATE `accounts` SET `name` = '%e' WHERE `id` = %d", new_name, g_Player[targetid][pDbId]);
     mysql_tquery(g_SQL, query);
+    House_RenameOwner(g_Player[targetid][pDbId], new_name);
+    Biz_RenameOwner(g_Player[targetid][pDbId], new_name);
 
     Msg_Admin(targetid, "Admin %s vam je promenio ime u %s. Od sada se prijavljujete sa tim imenom.", Account_Name(playerid), new_name);
     Msg_Admin(playerid, "Promenili ste ime %s u %s.", old_name, new_name);

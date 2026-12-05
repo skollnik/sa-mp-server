@@ -70,7 +70,6 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Skladište firme i frakcije: dodaje se kao novo mesto u `storage.inc` (meni je isti kao za gepek i sef) |
 | Prodavnica oružja kao firma kad dođe dozvola za oružje (LIC-3, policija u Fazi 5); enterijer je izabran (Ammu-Nation, int 7) (21.11.2026.) |
 | Kamiondžija (JOB-2) dostavlja robu firmama jeftinije od narudžbine odmah, koja ostaje (21.11.2026.) |
-| Posle `/setname` natpis na kući i firmi i dalje pokazuje staro ime vlasnika: ažurirati `owner_name` u kućama i firmama (21.11.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
 | Uniforme frakcija: ne pakuju se u kesu i ne idu u ormar (`Clothes_CanBag` zna samo za svakodnevnu odeću) |
 
@@ -113,7 +112,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | Limiter brzine (`/limit`) | Vozač zada najveću brzinu | — |
 | ✅ Tehnički pregled | Registracija važi X dana, produžava se na tehničkom pregledu; policija proverava | — |
 | Perionica | Plaćeno pranje vozila | Nema mapu; Pay'n'spray je ugašen (odluka vlasnika 02.11.2026), popravka i farbanje su samo kod mehaničara |
-| Drive-thru | Naručivanje hrane iz vozila na prolazu restorana brze hrane | Prolazi postoje u GTA |
+| ❌ Drive-thru (vlasnik 05.12.2026.: ne treba) | Naručivanje hrane iz vozila na prolazu restorana brze hrane | Prolazi postoje u GTA |
 | Iznajmljivanje bicikala i skutera | Punkt sa vozilima, plaća se po satu, vozilo nestaje kad istekne | Mapa sa 7 malih punktova (LS: Unity stanica, kod opštine, kod bolnice, Downtown, Conference Center; Dillimore) |
 | Stanovi i vikendice | Novi tipovi imovine pored kuće (PROP-1) | Stanovi #1161; vikend naselje #0318–#0328 |
 | Imanje | Kupi se parcela, sadi se voće i drveće, bere i prodaje firmama (PROP-8) | Farme #1248–#1257, #1451–#1456, #0897–#0899 |
@@ -320,6 +319,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 05.12.2026. | Kafić je terasa kod opštine; Cafe Central i ostali kandidati obrisani |
 | 05.12.2026. | Firma bez enterijera (kupovina na mestu, do 15 m) i pomeranje izlaza firme u `/izmenifirmu` |
 | 05.12.2026. | `/kupi` van dometa kaže gde sve radi (firma, 24/7, odeća, nameštaj) umesto samo 24/7 |
+| 05.12.2026. | `/setname` menja ime vlasnika i na kućama i firmama; porez na kuću po plati (ECO-3); ADM-5 završen |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -412,7 +412,6 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | Business and faction storage: added as a new place in `storage.inc` (the same menu as the trunk and safe) |
 | The gun shop as a business once the weapon license exists (LIC-3, police in Phase 5); the interior is picked (Ammu-Nation, int 7) (2026-11-21) |
 | The trucker (JOB-2) delivers stock to businesses cheaper than ordering at once, which stays (2026-11-21) |
-| After `/setname` the house and business labels still show the old owner name: update `owner_name` in houses and businesses (2026-11-21) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
 | Faction uniforms: never packed into a bag or put in a wardrobe (`Clothes_CanBag` only knows everyday clothes) |
 
@@ -455,7 +454,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | Speed limiter (`/limit`) | The driver sets a top speed | — |
 | ✅ Vehicle inspection | Registration is valid for X days and renewed at the inspection; police check it | — |
 | Car wash | Paid vehicle wash | No map; Pay'n'spray is closed (owner's decision 2026-11-02), repair and paint only at the mechanic |
-| Drive-thru | Ordering food from a vehicle at a fast food drive-thru | Drive-thru lanes exist in GTA |
+| ❌ Drive-thru (owner 2026-12-05: not needed) | Ordering food from a vehicle at a fast food drive-thru | Drive-thru lanes exist in GTA |
 | Bike and scooter rental | A rental point with vehicles, paid per hour, the vehicle disappears when time runs out | Map with 7 small points (LS: Unity Station, city hall, hospital, Downtown, Conference Center; Dillimore) |
 | Apartments and cottages | New property types next to houses (PROP-1) | Apartments #1161; weekend settlement #0318–#0328 |
 | Farm land | Buy a plot, plant fruit and trees, harvest and sell to businesses (PROP-8) | Farms #1248–#1257, #1451–#1456, #0897–#0899 |
@@ -662,6 +661,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-05 | The cafe is the terrace by the city hall; Cafe Central and the other candidates deleted |
 | 2026-12-05 | A business with no interior (buying on the spot, within 15 m) and moving a business's exit in `/izmenifirmu` |
 | 2026-12-05 | `/kupi` out of range says everywhere it works (business, 24/7, clothes, furniture) instead of only the 24/7 |
+| 2026-12-05 | `/setname` changes the owner name on houses and businesses too; house tax every payday (ECO-3); ADM-5 done |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

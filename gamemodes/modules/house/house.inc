@@ -21,6 +21,7 @@ stock House_Init()
     mysql_tquery(g_SQL, "ALTER TABLE `houses` ADD COLUMN IF NOT EXISTS `exit_y` FLOAT NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "ALTER TABLE `houses` ADD COLUMN IF NOT EXISTS `exit_z` FLOAT NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "ALTER TABLE `houses` ADD COLUMN IF NOT EXISTS `exit_a` FLOAT NOT NULL DEFAULT 0");
+    mysql_tquery(g_SQL, "ALTER TABLE `houses` ADD COLUMN IF NOT EXISTS `tax_debt` INT NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL,
         "CREATE TABLE IF NOT EXISTS `house_trades` (" \
         "`id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY," \
@@ -141,6 +142,7 @@ public OnHousesLoaded()
         cache_get_value_name_float(row, "exit_a", g_Houses[row][hExitA]);
         cache_get_value_name_int(row, "locked", locked);
         cache_get_value_name_int(row, "has_garage", garage);
+        cache_get_value_name_int(row, "tax_debt", g_Houses[row][hTaxDebt]);
         g_Houses[row][hLocked] = locked != 0;
         g_Houses[row][hHasGarage] = garage != 0;
         cache_get_value_name_float(row, "garage_x", g_Houses[row][hGarageX]);
@@ -308,14 +310,14 @@ stock House_Save(slot)
         "`exit_x` = %f, `exit_y` = %f, `exit_z` = %f, `exit_a` = %f, " \
         "`locked` = %d, `has_garage` = %d, `garage_x` = %f, `garage_y` = %f, `garage_z` = %f, `garage_a` = %f, " \
         "`has_safe` = %d, `safe_x` = %f, `safe_y` = %f, `safe_z` = %f, `safe_rx` = %f, `safe_ry` = %f, `safe_rz` = %f, `safe_money` = %d, " \
-        "`rooms_open` = %d, `room_price` = %d WHERE `id` = %d",
+        "`rooms_open` = %d, `room_price` = %d, `tax_debt` = %d WHERE `id` = %d",
         g_Houses[slot][hOwnerDbId], g_Houses[slot][hOwnerName], g_Houses[slot][hPrice], g_Houses[slot][hLevel], g_Houses[slot][hInterior],
         g_Houses[slot][hX], g_Houses[slot][hY], g_Houses[slot][hZ], g_Houses[slot][hA],
         g_Houses[slot][hExitX], g_Houses[slot][hExitY], g_Houses[slot][hExitZ], g_Houses[slot][hExitA], g_Houses[slot][hLocked] ? 1 : 0,
         g_Houses[slot][hHasGarage] ? 1 : 0, g_Houses[slot][hGarageX], g_Houses[slot][hGarageY], g_Houses[slot][hGarageZ], g_Houses[slot][hGarageA],
         g_Houses[slot][hHasSafe] ? 1 : 0, g_Houses[slot][hSafeX], g_Houses[slot][hSafeY], g_Houses[slot][hSafeZ],
         g_Houses[slot][hSafeRX], g_Houses[slot][hSafeRY], g_Houses[slot][hSafeRZ], g_Houses[slot][hSafeMoney],
-        g_Houses[slot][hRoomsOpen] ? 1 : 0, g_Houses[slot][hRoomPrice], g_Houses[slot][hDbId]);
+        g_Houses[slot][hRoomsOpen] ? 1 : 0, g_Houses[slot][hRoomPrice], g_Houses[slot][hTaxDebt], g_Houses[slot][hDbId]);
     mysql_tquery(g_SQL, query);
 }
 
@@ -344,6 +346,7 @@ static stock House_SetOwner(slot, account_dbid, const name[])
     strcopy(g_Houses[slot][hOwnerName], name, MAX_PLAYER_NAME + 1);
     g_Houses[slot][hLocked] = false;
     g_Houses[slot][hOwnerWardrobe] = 0;
+    g_Houses[slot][hTaxDebt] = 0;
     House_Refresh(slot);
     House_Save(slot);
     // After the save, so the old owner's and the tenants' wardrobes count as left behind.
@@ -401,6 +404,87 @@ static stock House_Release(slot)
     Veh_EmptyGarage(dbid);
     House_SetOwner(slot, 0, "");
     HouseView_StartAllInside(slot);
+}
+
+static stock House_Tax(slot)
+{
+    return max(1, g_Houses[slot][hPrice] / 10000 * HOUSE_TAX_PER_10000);
+}
+
+static stock House_DebtLimit(slot)
+{
+    return g_Houses[slot][hPrice] * HOUSE_DEBT_PERCENT / 100;
+}
+
+// What the state pays back when it takes the house, less the unpaid tax.
+static stock House_RefundLessDebt(slot, percent)
+{
+    return max(0, g_Houses[slot][hPrice] * percent / 100 - g_Houses[slot][hTaxDebt]);
+}
+
+static stock House_Seize(slot)
+{
+    new owner = g_Houses[slot][hOwnerDbId], refund = House_RefundLessDebt(slot, HOUSE_INACTIVE_PERCENT), ownerid = Account_FindOnlineByDbId(owner);
+    if (refund > 0)
+    {
+        Money_PayAccount(owner, refund, "kuca oduzeta zbog duga za porez");
+    }
+    House_LogTrade(slot, "tax", owner, 0, refund);
+    if (ownerid != INVALID_PLAYER_ID)
+    {
+        Msg_Info(ownerid, "Drzava vam je oduzela kucu zbog duga za porez; na racun ste dobili $%d.", refund);
+    }
+    House_Release(slot);
+}
+
+// On the owner's payday, from the bank: the old debt first, then this payday's tax; whatever is left is a debt.
+stock House_ChargeTax(playerid)
+{
+    for (new slot = 0; slot < MAX_HOUSES; slot++)
+    {
+        if (!g_Houses[slot][hUsed] || !House_IsOwner(playerid, slot))
+        {
+            continue;
+        }
+        new tax = House_Tax(slot), due = tax + g_Houses[slot][hTaxDebt];
+        new paid = min(due, max(0, g_Player[playerid][pBank]));
+        if (paid > 0)
+        {
+            Money_GiveBank(playerid, -paid, "porez za kucu");
+        }
+        g_Houses[slot][hTaxDebt] = due - paid;
+        if (g_Houses[slot][hTaxDebt] > 0)
+        {
+            SendClientMessage(playerid, COLOR_WHITE, "Porez za kucu: $%d, placeno sa racuna $%d. " C_RED "Dug: $%d" C_WHITE " (oduzima se preko $%d).",
+                tax, paid, g_Houses[slot][hTaxDebt], House_DebtLimit(slot));
+        }
+        else
+        {
+            SendClientMessage(playerid, COLOR_WHITE, "Porez za kucu: $%d (racun).", tax);
+        }
+        if (g_Houses[slot][hTaxDebt] > House_DebtLimit(slot))
+        {
+            House_Seize(slot);
+            continue;
+        }
+        House_Save(slot);
+    }
+}
+
+// After an admin renames the owner, so the signs show the new name.
+stock House_RenameOwner(account_dbid, const name[])
+{
+    new query[128];
+    mysql_format(g_SQL, query, sizeof(query), "UPDATE `houses` SET `owner_name` = '%e' WHERE `owner_id` = %d", name, account_dbid);
+    mysql_tquery(g_SQL, query);
+    for (new i = 0; i < MAX_HOUSES; i++)
+    {
+        if (g_Houses[i][hUsed] && g_Houses[i][hOwnerDbId] == account_dbid)
+        {
+            strcopy(g_Houses[i][hOwnerName], name, MAX_PLAYER_NAME + 1);
+            House_Refresh(i);
+        }
+    }
 }
 
 stock House_CountOwned(account_dbid)
@@ -683,7 +767,7 @@ public OnHousesInactive()
         {
             continue;
         }
-        new owner = g_Houses[slot][hOwnerDbId], refund = g_Houses[slot][hPrice] * HOUSE_INACTIVE_PERCENT / 100;
+        new owner = g_Houses[slot][hOwnerDbId], refund = House_RefundLessDebt(slot, HOUSE_INACTIVE_PERCENT);
         Money_PayAccount(owner, refund, "kuca vracena zbog neaktivnosti");
         House_LogTrade(slot, "inactive", owner, 0, refund);
         printf("[HOUSES] House %d taken back from inactive account %d (%d refunded to the bank).", dbid, owner, refund);
@@ -784,7 +868,7 @@ stock House_ShowMenu(playerid, slot)
 
 static stock House_ShowInfo(playerid, slot)
 {
-    new text[768], address[48], garage[48];
+    new text[1024], address[48], garage[48];
     House_Address(slot, address);
     if (g_Houses[slot][hHasGarage])
     {
@@ -795,11 +879,13 @@ static stock House_ShowInfo(playerid, slot)
         strcopy(garage, "nema");
     }
     format(text, sizeof(text), "Adresa: %s\nVelicina: %s (%s)\nGaraza: %s\nVrata: %s\nSef: %s\nNamestaj: %d/%d komada (/namestaj)\nVas ormar: %d garderoba\n" \
-        "Sobe: %d/%d stanara, kirija $%d po plati (%s)\n\nVrednost: $%d\nProdaja drzavi: $%d (%d%%)\n\n",
+        "Sobe: %d/%d stanara, kirija $%d po plati (%s)\n\nVrednost: $%d\nPorez: $%d po plati, dug $%d (oduzima se preko $%d)\n" \
+        "Prodaja drzavi: $%d (%d%%, umanjeno za dug)\n\n",
         address, g_HouseSizeNames[House_Size(slot)], g_HouseInteriors[g_Houses[slot][hInterior]][hiName], garage, g_Houses[slot][hLocked] ? ("zakljucana") : ("otkljucana"),
         g_Houses[slot][hHasSafe] ? ("ima (/sef ili F pored njega)") : ("nema"), Furn_Count(g_Houses[slot][hDbId]), Furn_Limit(playerid, slot), g_Houses[slot][hOwnerWardrobe],
         g_Houses[slot][hTenants], Room_Count(slot), g_Houses[slot][hRoomPrice],
-        g_Houses[slot][hRoomsOpen] ? ("otvorene") : ("zatvorene"), g_Houses[slot][hPrice], g_Houses[slot][hPrice] * HOUSE_SELL_PERCENT / 100, HOUSE_SELL_PERCENT);
+        g_Houses[slot][hRoomsOpen] ? ("otvorene") : ("zatvorene"), g_Houses[slot][hPrice], House_Tax(slot), g_Houses[slot][hTaxDebt], House_DebtLimit(slot),
+        House_RefundLessDebt(slot, HOUSE_SELL_PERCENT), HOUSE_SELL_PERCENT);
     new rules[384];
     format(rules, sizeof(rules), "Pojavljivanje u kuci vazi pri ulasku na server (ako niste bili na serveru bar %d min) i posle zatvora.\n" \
         "Kuca se vraca na prodaju ako ne udjete na server %d dana: dobijate %d%% na racun, novac iz sefa ide na racun,\n" \
@@ -880,7 +966,7 @@ static stock House_SellToState(playerid, slot)
     {
         return;
     }
-    new amount = g_Houses[slot][hPrice] * HOUSE_SELL_PERCENT / 100, reason[48];
+    new amount = House_RefundLessDebt(slot, HOUSE_SELL_PERCENT), reason[48];
     format(reason, sizeof(reason), "prodaja kuce %d drzavi", g_Houses[slot][hDbId]);
     Money_GiveCash(playerid, amount, reason);
     House_LogTrade(slot, "state", g_Player[playerid][pDbId], 0, amount);
@@ -900,6 +986,11 @@ stock bool:House_IsSaleReady(slot, dbid, seller, problem[], size)
     if (House_FindHere(seller) != slot)
     {
         strcopy(problem, "Prodavac mora stajati kod kuce (ispred vrata ili unutra).", size);
+        return false;
+    }
+    if (g_Houses[slot][hTaxDebt] > 0)
+    {
+        format(problem, size, "Kuca ima dug za porez ($%d); placa se sa racuna na sledecoj plati.", g_Houses[slot][hTaxDebt]);
         return false;
     }
     return !House_FindLeftover(slot, problem, size);
@@ -1484,6 +1575,8 @@ public OnHouseInfoTenants(playerid, race, house_dbid)
     Staff_InfoRow(body, sizeof(body), "Vlasnik", owner);
     format(value, sizeof(value), "$%d / nivo %d", g_Houses[slot][hPrice], g_Houses[slot][hLevel]);
     Staff_InfoRow(body, sizeof(body), "Cena / nivo", value);
+    format(value, sizeof(value), "$%d po plati, dug $%d", House_Tax(slot), g_Houses[slot][hTaxDebt]);
+    Staff_InfoRow(body, sizeof(body), "Porez", value);
     format(value, sizeof(value), "%s (%s)", g_HouseSizeNames[House_Size(slot)], g_HouseInteriors[g_Houses[slot][hInterior]][hiName]);
     Staff_InfoRow(body, sizeof(body), "Velicina", value);
     Staff_InfoRow(body, sizeof(body), "Vrata", g_Houses[slot][hLocked] ? ("zakljucana") : ("otkljucana"));
