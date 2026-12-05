@@ -81,7 +81,7 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 - [x] ECO-3: porezi (kuće i firme)
 
 ### Faza 5: Frakcije, legalne
-- [ ] FAC-1 – FAC-6: okvir za frakcije
+- [x] FAC-1 – FAC-6: okvir za frakcije (korak 5.1; sef za predmete dolazi sa oružjem kao predmetom)
 - [ ] CHAT-4, CHAT-5: frakcijski chat i oglasi
 - [ ] HEALTH-1 – HEALTH-4: povrede i smrt (potrebni su pre policije i hitne)
 - [ ] LAW-1 – LAW-10: policija, saobraćajna, SWAT
@@ -115,7 +115,7 @@ Pitanja koja moraju da se reše pre faze kojoj pripadaju:
 
 | Faza | Pitanje |
 |------|---------|
-| 5 | Taksi: frakcija ili posao koji svako može da radi? |
+| ✅ 5 | Taksi: posao, kao u referentnim modovima (odluka 05.12.2026.) |
 
 ---
 
@@ -200,7 +200,7 @@ Goal: a player can register, create a character, play and quit, and everything i
 - [x] ECO-3: taxes (houses and businesses)
 
 ### Phase 5: Legal factions
-- [ ] FAC-1 – FAC-6: faction framework
+- [x] FAC-1 – FAC-6: faction framework (step 5.1; the item safe comes with weapons as items)
 - [ ] CHAT-4, CHAT-5: faction chat and ads
 - [ ] HEALTH-1 – HEALTH-4: injuries and death (needed before police and EMS)
 - [ ] LAW-1 – LAW-10: police, traffic police, SWAT
@@ -234,4 +234,4 @@ Questions that must be answered before the phase they belong to:
 
 | Phase | Question |
 |-------|----------|
-| 5 | Taxi: a faction or a job anyone can do? |
+| ✅ 5 | Taxi: a job, as in the reference mods (decided 2026-12-05) |

@@ -331,6 +331,12 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Igrač u enterijeru sa puno objekata bude izbačen sa porukom da je banovan | ✅ | `acks_limit` 10000 i `message_hole_limit` 6000 u config.json (najviše viđeno: 5769 u sekundi); ako se opet pojavi, u logu piše „client exceeded 'ackslimit'“ sa brojem, pa se granica podiže |
 | Više granice za mrežu olakšavaju napad poplavom paketa | ⚠️ | Granice su i dalje konačne, a `messages_limit` (500) je isti; zabrana od 60 s posle prekoračenja ostaje |
 | Admin promeni skill igraču koji je u međuvremenu izašao, pa novi igrač sa istim ID-jem dobije taj skill | ✅ | `/setskill` pamti nalog igrača i proverava ga pre upisa |
+| Član frakcije dobija platu dok je AFK ili van dužnosti | ✅ | Plata samo uz bar 15 min dužnosti od prošle plate; payday i dalje traži aktivne minute |
+| Lider izbaci drugog lidera ili sebi da rank 6 | ✅ | Lider menja samo rankove 1–5 i ne dira rank 6; lidera postavlja i skida admin |
+| Igrač prihvati stari poziv ili poziv frakcije koja više ne postoji | ✅ | Poziv važi 60 s i proverava se frakcija i da igrač nije već u nekoj |
+| Lider prazni budžet frakcije | ⚠️ | Budžet menja samo lider, svako ostavljanje i podizanje ide u log novca; admin vidi i postavlja budžet |
+| Ne-član ili član van dužnosti vozi vozilo frakcije | ✅ | Izbacuje se iz vozila; admin na dužnosti ga može pomeriti |
+| Boja frakcije veća od 0x7FFFFFFF se izgubi u bazi | ✅ | Kolona je obična INT (Pawn čuva boje kao broj sa znakom); frakcija sa bojom 0 dobija boju svog tipa |
 | Prodaja artikla koga firma nema | ✅ | Svaki artikal ima svoje stanje; meni pokazuje "ima N" ili "nema", a kupovina bez stanja se odbija i vlasnik dobija poruku |
 | Igrač dobije više firmi nego što sme | ✅ | Kupovina i `/ponudi` proveravaju broj firmi prema 1 + dodatna mesta od admina; oduzimanje mesta ne oduzima firme |
 | Igrač koristi pregled enterijera firmi | ✅ | `/enterijerifirmi` radi samo glavnom adminu na dužnosti; posmatranje i vozilo rešava isti teleport kao `/tp` |
@@ -721,6 +727,12 @@ Every new system or change goes through these questions, against all existing sy
 | A player in an interior with many objects is kicked with a message saying they are banned | ✅ | `acks_limit` 10000 and `message_hole_limit` 6000 in config.json (the most seen: 5769 a second); if it comes back, the log says "client exceeded 'ackslimit'" with the count and the limit is raised |
 | Higher network limits make a packet flood easier | ⚠️ | The limits are still finite and `messages_limit` (500) is the same; the 60 s ban after exceeding them stays |
 | An admin sets the skill of a player who left meanwhile, and a new player with the same ID gets it | ✅ | `/setskill` remembers the player's account and checks it before saving |
+| A faction member is paid while AFK or off duty | ✅ | Pay only with at least 15 min on duty since the last payday; payday still needs active minutes |
+| A leader removes another leader or gives themselves rank 6 | ✅ | A leader changes only ranks 1–5 and never touches rank 6; admins set and remove leaders |
+| A player accepts an old invite or one from a faction that no longer exists | ✅ | An invite lasts 60 s and checks the faction and that the player is in none |
+| A leader empties the faction budget | ⚠️ | Only the leader changes the budget, every deposit and withdrawal goes to the money log; admins see and set it |
+| A non-member or an off-duty member drives a faction vehicle | ✅ | Removed from the vehicle; an admin on duty may move it |
+| A faction colour above 0x7FFFFFFF is lost in the DB | ✅ | The column is a plain INT (Pawn keeps colours signed); a faction with colour 0 gets its type's |
 | Selling an item the business does not have | ✅ | Each item has its own stock; the menu shows "ima N" or "nema", a purchase without stock is refused and the owner is told |
 | A player gets more businesses than allowed | ✅ | Buying and `/ponudi` check the count against 1 + the admin's extra places; taking places back takes no business away |
 | A player uses the business interior preview | ✅ | `/enterijerifirmi` works only for a head admin on duty; spectating and vehicles are handled by the same teleport as `/tp` |

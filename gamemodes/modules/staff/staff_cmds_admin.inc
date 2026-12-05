@@ -1234,6 +1234,8 @@ cmd:ahelp(playerid, params[])
             "Kuce: /napravikucu [cena] [nivo] /izmenikucu [id] (meni: garaza, izlaz, enterijer, oduzmi...) /obrisikucu /kuce /gotokuca\n" \
             "Firme: /napravifirmu [cena] /izmenifirmu [id] (meni: cena, tip, enterijer, ime, roba, ulaz, izlaz, oduzmi) /obrisifirmu /firme /enterijerifirmi\n" \
             "Kamiondzija: /ture (lista i izmena) /napravituru [plata] [skill] [ime] /izmenituru [id]\nPoslovi: /setskill [igrac] (bira se posao, pa skill)\n" \
+            "Frakcije: /frakcije /napravifrakciju [tip] [ime] /izmenifrakciju [id] /makeleader [igrac] [frakcija] /setfrakcija [igrac] [frakcija] [rank]\n" \
+            "/fvozilo [frakcija] [model] [boja1] [boja2] /obrisifvozilo\n" \
             "Izmene: /izmenivozilo (sve opcije) /izmenimesto [id] /izmenigps [id]    Auto pijaca: /pijaca (meni)\n" \
             "Igrac: /dajpredmet /uzmipredmet /setlicna /ponistikazne\n" C_GREY "/izmeniulaz [id], /dodajgps i /setvip [igrac] bez ostalih parametara otvaraju meni\n\n");
     }

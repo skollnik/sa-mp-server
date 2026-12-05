@@ -1,0 +1,86 @@
+#define MAX_FACTIONS            (20)
+#define FAC_RANKS               (6)
+#define FAC_NAME_LENGTH         (32)
+#define FAC_RANK_LENGTH         (24)
+#define MAX_FAC_VEHICLES        (150)
+#define MAX_FAC_LISTED          (60)
+#define FAC_LOCKER_RADIUS       (2.5)
+#define FAC_LOCKER_PICKUP       (1275)
+#define FAC_VEHICLE_RESPAWN_S   (600)
+#define FAC_INVITE_SECONDS      (60)
+// A legal faction pays on payday only to members who were on duty this long since the last one.
+#define FAC_PAY_MIN_DUTY_S      (900)
+#define FAC_BUDGET_MAX          (100000000)
+
+enum E_FAC_TYPE
+{
+    FAC_TYPE_POLICE,
+    FAC_TYPE_MEDIC,
+    FAC_TYPE_GOV,
+    FAC_TYPE_NEWS,
+    FAC_TYPE_ARMY,
+    FAC_TYPE_GANG,
+    FAC_TYPE_MAFIA
+}
+
+new const g_FacTypeNames[E_FAC_TYPE][] =
+{
+    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija"
+};
+
+// Pay per rank on payday for legal factions, from the state until the government keeps a budget.
+new const g_FacPay[FAC_RANKS] = { 1000, 1400, 1800, 2200, 2600, 3000 };
+
+new const g_FacDefaultRanks[E_FAC_TYPE][FAC_RANKS][FAC_RANK_LENGTH + 1] =
+{
+    { "Kadet", "Policajac", "Narednik", "Porucnik", "Kapetan", "Nacelnik" },
+    { "Pripravnik", "Bolnicar", "Med. tehnicar", "Lekar", "Specijalista", "Direktor" },
+    { "Pripravnik", "Sluzbenik", "Savetnik", "Sekretar", "Ministar", "Gradonacelnik" },
+    { "Pripravnik", "Reporter", "Novinar", "Urednik", "Glavni urednik", "Direktor" },
+    { "Vojnik", "Desetar", "Vodnik", "Porucnik", "Kapetan", "General" },
+    { "Pocetnik", "Clan", "Iskusni clan", "Desna ruka", "Zamenik", "Vodja" },
+    { "Saradnik", "Vojnik", "Kapo", "Savetnik", "Zamenik", "Don" }
+};
+
+// Uniforms by rank (men) and one for women; 0 keeps the player's own clothes.
+new const g_FacDefaultSkins[E_FAC_TYPE][FAC_RANKS + 1] =
+{
+    { 280, 280, 281, 282, 283, 288, 306 },
+    { 274, 274, 275, 275, 276, 70, 308 },
+    { 17, 57, 59, 147, 187, 295, 141 },
+    { 188, 188, 170, 186, 59, 147, 141 },
+    { 287, 287, 287, 287, 287, 287, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 }
+};
+
+new const g_FacDefaultColors[E_FAC_TYPE] =
+{
+    0x2641FEFF, 0xFF8282FF, 0x8D8DFFFF, 0xFFA500FF, 0x5A6B3CFF, 0x33AA33FF, 0x9E9E9EFF
+};
+
+enum E_FACTION
+{
+    bool:fcUsed,
+    fcDbId,
+    fcName[FAC_NAME_LENGTH + 1],
+    E_FAC_TYPE:fcType,
+    fcColor,
+    fcSkinFemale,
+    fcBudget,
+    bool:fcHasLocker,
+    Float:fcLockerX,
+    Float:fcLockerY,
+    Float:fcLockerZ,
+    fcLockerInterior,
+    fcLockerWorld,
+    STREAMER_TAG_PICKUP:fcLockerPickup,
+    STREAMER_TAG_3D_TEXT_LABEL:fcLockerLabel
+}
+
+new g_Factions[MAX_FACTIONS][E_FACTION];
+new g_FacRankName[MAX_FACTIONS][FAC_RANKS][FAC_RANK_LENGTH + 1];
+new g_FacSkinMale[MAX_FACTIONS][FAC_RANKS];
+
+forward bool:Fac_IsOnDuty(playerid);
+forward bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[]);

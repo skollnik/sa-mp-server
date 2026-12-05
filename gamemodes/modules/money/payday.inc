@@ -137,6 +137,7 @@ stock Payday_Give(playerid)
     Room_ChargeRent(playerid);
     House_ChargeTax(playerid);
     Biz_ChargeTax(playerid);
+    Fac_OnPayday(playerid);
     GameTextForPlayer(playerid, "~y~Payday", 3000, 1);
 
     Payday_CheckLevelUp(playerid);

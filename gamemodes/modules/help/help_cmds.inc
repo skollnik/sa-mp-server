@@ -1,7 +1,7 @@
 // One window per topic: the whole text in one dialog ran past both the dialog limit and the compiler's line limit.
 static const g_HelpTopics[][] =
 {
-    "Razgovor i RP", "OOC i podesavanja", "Svet i novac", "Inventar i telefon", "Vozila", "Kuca i firma", "Posao", "Pomoc, VIP i nalog"
+    "Razgovor i RP", "OOC i podesavanja", "Svet i novac", "Inventar i telefon", "Vozila", "Kuca i firma", "Posao", "Frakcija", "Pomoc, VIP i nalog"
 };
 
 static stock Help_ShowTopics(playerid)
@@ -88,7 +88,15 @@ static stock Help_ShowTopic(playerid, topic)
         case 6:
         {
             strcat(body, C_WHITE "/posao - poslovi u opstini    /posaoinfo - uputstvo    /oprema - pocetak i kraj smene    /otkaz\n");
-            strcat(body, "Mehanicar: /popravi [id] [do %]    /tune [id]    /prihvatipoziv [id]    /vuci (iz slepera)");
+            strcat(body, "Mehanicar: /popravi [id] [do %]    /tune [id]    /prihvatipoziv [id]    /vuci (iz slepera)\n");
+            strcat(body, "Kamiondzija: /tura (u sleperu sa prikolicom, u depou)    /otkazituru");
+        }
+        case 7:
+        {
+            strcat(body, C_WHITE "/frakcija - meni: informacije, clanovi; lider: rankovi, uniforme, budzet    /clanovi - ko je na serveru\n");
+            strcat(body, "/duty - duznost kod ormarica (legalne frakcije; plata uz bar 15 min duznosti)    /lideri\n");
+            strcat(body, "/f - OOC chat frakcije    /r - radio (na duznosti)    /d - kanal policije, hitne, vlade i vojske\n");
+            strcat(body, "Lider: /fpozovi [id]    /izbaciclana [id]    /giverank [id] [1-5]    /napustifrakciju (clan)");
         }
         default:
         {

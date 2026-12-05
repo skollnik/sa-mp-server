@@ -247,6 +247,11 @@ cmd:oprema(playerid, params[])
     {
         return 1;
     }
+    if (Fac_IsOnDuty(playerid))
+    {
+        Msg_Error(playerid, "Prvo skinite uniformu frakcije (/duty kod ormarica).");
+        return 1;
+    }
     Job_SetDuty(playerid, true);
     Chat_Action(playerid, "oblaci radnu odecu i uzima opremu.");
     Msg_Success(playerid, "Na poslu ste (%s). Kraj smene: /oprema. Uputstvo: /posaoinfo", g_JobInfo[job][jbName]);

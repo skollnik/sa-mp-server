@@ -111,12 +111,12 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **HEALTH-6 Droga i alkohol** imaju vizuelne efekte (vremenske prilike, kretanje kamere).
 
 ### FAC — Frakcije (okvir)
-- **FAC-1 Dinamičke frakcije:** pravi ih admin iz igre. Tip određuje mogućnosti (policija, medicina, vlada, mediji, taksi, vojska, banda, mafija...).
-- **FAC-2 Rankovi:** do 15, sa imenima i dozvolama po ranku.
+- **FAC-1 Dinamičke frakcije** (urađeno): pravi ih admin iz igre (`/napravifrakciju`, `/frakcije`). Tip određuje mogućnosti: policija, hitna, vlada, novinari, vojska, banda, mafija. Taksi je posao (Faza 7).
+- **FAC-2 Rankovi** (urađeno): 6, sa imenima koja lider menja; rank 6 je lider i daje ga admin.
 - **FAC-3 Liderske komande:** invite, uninvite, giverank, upravljanje budžetom.
 - **FAC-4 Sedište (HQ):** ulaz, ormarić za opremu, duty, skinovi po ranku.
 - **FAC-5 Frakcijska vozila i plata po ranku** (na payday).
-- **FAC-6 Sef i budžet frakcije.**
+- **FAC-6 Sef i budžet frakcije** (budžet urađen; sef za predmete dolazi sa oružjem kao predmetom).
 
 ### LAW — Policija (LSPD), saobraćajna, SWAT
 - **LAW-1 Duty i oprema:** uniforma, oružje, pancir, radio.
@@ -283,12 +283,12 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **HEALTH-6 Drugs and alcohol** have visual effects (weather, camera sway).
 
 ### FAC — Factions (framework)
-- **FAC-1 Dynamic factions:** an admin creates them in-game. The type sets the capabilities (police, medical, government, media, taxi, army, gang, mafia...).
-- **FAC-2 Ranks:** up to 15, with names and per-rank permissions.
+- **FAC-1 Dynamic factions** (done): an admin creates them in-game (`/napravifrakciju`, `/frakcije`). The type sets the capabilities: police, medical, government, news, army, gang, mafia. Taxi is a job (Phase 7).
+- **FAC-2 Ranks** (done): 6, with names the leader changes; rank 6 is the leader and an admin gives it.
 - **FAC-3 Leader commands:** invite, uninvite, giverank, budget management.
 - **FAC-4 Headquarters:** entrance, equipment locker, duty, skins per rank.
 - **FAC-5 Faction vehicles and salary per rank** (on payday).
-- **FAC-6 Faction safe and budget.**
+- **FAC-6 Faction safe and budget** (the budget is done; the item safe comes with weapons as items).
 
 ### LAW — Police (LSPD), traffic police, SWAT
 - **LAW-1 Duty and equipment:** uniform, weapons, armour, radio.

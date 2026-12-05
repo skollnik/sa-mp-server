@@ -15,7 +15,7 @@
 | Jednostavni poslovi (dostava, smetlar, ribar...) | ~$800–1.200 po satu |
 | Stručni poslovi (mehaničar, kamiondžija...) | ~$1.200–2.000 po satu |
 | Kamiondžija po turi (skill 1; svaki nivo +10%, do +40%) | po LS-u $200, Las Venturas $450, San Fierro $550 (admin menja, `/ture`) |
-| Plata u legalnoj frakciji (payday) | $1.000 (najniži rank) → $3.000 (lider) |
+| Plata u legalnoj frakciji (payday, uz bar 15 min dužnosti od prošle plate) | $1.000 / 1.400 / 1.800 / 2.200 / 2.600 / $3.000 po ranku 1–6; bande i mafije nemaju platu |
 | Socijalna pomoć, nezaposleni (payday) | $100 |
 | Kamata na banku (payday) | 0.05% stanja, najviše $250 |
 | Payday | Na svaki pun sat, ako je igrač od prošle plate bio aktivan bar 30 min; uplata ide na račun |
@@ -188,7 +188,7 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 | Simple jobs (delivery, garbage, fishing...) | ~$800–1,200 per hour |
 | Skilled jobs (mechanic, trucker...) | ~$1,200–2,000 per hour |
 | Trucker per tour (skill 1; each level +10%, up to +40%) | around LS $200, Las Venturas $450, San Fierro $550 (admins change it, `/ture`) |
-| Legal faction salary (payday) | $1,000 (lowest rank) → $3,000 (leader) |
+| Legal faction salary (payday, with at least 15 min on duty since the last one) | $1,000 / 1,400 / 1,800 / 2,200 / 2,600 / $3,000 by rank 1–6; gangs and mafias get none |
 | Welfare, unemployed (payday) | $100 |
 | Bank interest (payday) | 0.05% of balance, max $250 |
 | Payday | Every full hour, if the player was active for at least 30 min since the last one; paid into the bank |

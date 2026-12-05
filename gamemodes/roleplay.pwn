@@ -38,6 +38,7 @@
 #include "modules/vehicle/vehicle_data.inc"
 #include "modules/license/license_data.inc"
 #include "modules/job/job_data.inc"
+#include "modules/faction/faction_data.inc"
 #include "modules/house/house_data.inc"
 #include "modules/business/business_data.inc"
 #include "modules/vehicle/vehicle_names.inc"
@@ -119,6 +120,7 @@
 #include "modules/job/job_skill.inc"
 #include "modules/job/mechanic.inc"
 #include "modules/job/trucker.inc"
+#include "modules/faction/faction.inc"
 #include "modules/house/house.inc"
 #include "modules/house/house_safe.inc"
 #include "modules/house/house_room.inc"
@@ -186,6 +188,7 @@ public OnGameModeInit()
     JobSkill_Init();
     Mech_Init();
     Truck_Init();
+    Fac_Init();
     House_Init();
     Biz_Init();
     Rent_Init();
@@ -249,6 +252,7 @@ public OnPlayerConnect(playerid)
     Respawn_OnPlayerConnect(playerid);
     Mech_OnPlayerConnect(playerid);
     Truck_OnPlayerConnect(playerid);
+    Fac_OnPlayerConnect(playerid);
     Rent_OnPlayerConnect(playerid);
     Offer_OnPlayerConnect(playerid);
     Bet_OnPlayerConnect(playerid);
@@ -265,6 +269,7 @@ public OnPlayerDisconnect(playerid, reason)
     Lic_OnPlayerDisconnect(playerid);
     Mech_OnPlayerDisconnect(playerid);
     Truck_OnPlayerDisconnect(playerid);
+    Fac_OnPlayerDisconnect(playerid);
     House_OnPlayerDisconnect(playerid);
     Place_Stop(playerid);
     Rent_OnPlayerDisconnect(playerid);
@@ -382,6 +387,7 @@ public OnVehicleSpawn(vehicleid)
 {
     AC_OnVehicleSpawn(vehicleid);
     Job_OnVehicleSpawn(vehicleid);
+    Fac_OnVehicleSpawn(vehicleid);
     Rent_OnVehicleSpawn(vehicleid);
     return 1;
 }
@@ -405,6 +411,7 @@ public OnPlayerDeath(playerid, killerid, WEAPON:reason)
     Tune_Close(playerid);
     Lic_OnPlayerDeath(playerid);
     Job_OnPlayerDeath(playerid);
+    Fac_OnPlayerDeath(playerid);
     Respawn_OnPlayerDeath(playerid);
     return 1;
 }
@@ -420,6 +427,7 @@ public OnPlayerStateChange(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
     Tune_OnPlayerStateChange(playerid, newstate);
     Lic_OnPlayerStateChange(playerid, newstate);
     Job_OnPlayerStateChange(playerid, newstate);
+    Fac_OnPlayerStateChange(playerid, newstate);
     Rent_OnPlayerStateChange(playerid, newstate);
     return 1;
 }
@@ -619,6 +627,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         return 1;
     }
     if (JobSkill_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
+    {
+        return 1;
+    }
+    if (Fac_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
     {
         return 1;
     }

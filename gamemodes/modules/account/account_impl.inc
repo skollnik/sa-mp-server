@@ -415,6 +415,7 @@ public OnAccountLookup(playerid, race)
     cache_get_value_name_int(0, "extra_furniture_slots", g_Player[playerid][pExtraFurnSlots]);
     cache_get_value_name_int(0, "licenses", g_Player[playerid][pLicenses]);
     cache_get_value_name_int(0, "job", g_Player[playerid][pJob]);
+    Fac_OnLoadAccount(playerid);
 
     if (!Account_CheckFreeSlot(playerid))
     {

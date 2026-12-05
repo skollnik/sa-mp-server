@@ -265,6 +265,10 @@ stock Staff_UpdateLook(playerid)
     {
         SetPlayerSkin(playerid, Job_Skin(playerid));
     }
+    else if (Fac_Skin(playerid) != -1)
+    {
+        SetPlayerSkin(playerid, Fac_Skin(playerid));
+    }
     else if (GetPlayerSkin(playerid) != g_Player[playerid][pSkin])
     {
         SetPlayerSkin(playerid, g_Player[playerid][pSkin]);
