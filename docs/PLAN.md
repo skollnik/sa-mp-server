@@ -76,7 +76,7 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 - [x] Korak 4.4: PROP-4 nameštaj (prodavnica `namestaj`, `/namestaj`, postavljanje mišem, prodaja za 50%)
 - [x] Dorada 4.4: kolizije iz igre (ColAndreas): nameštaj ne ide kroz zid i ne lebdi; sef kao bankomat
 - [ ] PROP-6, PROP-7: firme (korak 4.5 napisan: 24/7, restoran, bar, klub, odeća, benzinska; odeća, benzinska, 24/7 i picerija gotovi; klub je GTA Pig Pen; kafić je terasa kod opštine (firma bez enterijera); oružje sa LIC-3)
-- [ ] JOB-1, JOB-2: okvir za poslove i kamiondžija (PROP-8)
+- [x] JOB-1, JOB-2: okvir za poslove i kamiondžija (ture sa prikolicom i skill; dostava robe firmama, PROP-8, nije deo posla po odluci vlasnika)
 - [x] ADM-5: alati za kreiranje u igri (kapije i vozila frakcija dolaze sa svojim fazama)
 - [x] ECO-3: porezi (kuće i firme)
 
@@ -195,7 +195,7 @@ Goal: a player can register, create a character, play and quit, and everything i
 - [x] Step 4.4: PROP-4 furniture (the `namestaj` shop, `/namestaj`, placing with the mouse, selling for 50%)
 - [x] 4.4 rework: the game's collision (ColAndreas): furniture does not go through walls or float; the safe like an ATM
 - [ ] PROP-6, PROP-7: businesses (step 4.5 written: 24/7, restaurant, bar, club, clothes, gas station; clothes, gas station, 24/7 and pizzeria done; the club is the GTA Pig Pen; the cafe is the terrace by the city hall (a business with no interior); guns with LIC-3)
-- [ ] JOB-1, JOB-2: job framework and trucker (PROP-8)
+- [x] JOB-1, JOB-2: job framework and trucker (tours with a trailer and skill; delivering stock to businesses, PROP-8, is not part of the job by the owner's decision)
 - [x] ADM-5: in-game creation tools (gates and faction vehicles come with their phases)
 - [x] ECO-3: taxes (houses and businesses)
 

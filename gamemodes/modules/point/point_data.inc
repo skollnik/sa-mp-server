@@ -24,7 +24,8 @@ enum E_POINT_TYPE
     POINT_TUNING,
     POINT_INSPECTION_SERVICE,
     POINT_SERVICE,
-    POINT_FURNITURE
+    POINT_FURNITURE,
+    POINT_TRUCK
 }
 
 enum E_POINT_INFO
@@ -55,7 +56,8 @@ new const g_PointInfo[E_POINT_TYPE][E_POINT_INFO] =
     // An inspection that is also a workshop bay, e.g. on a lift; a plain "pregled" is the inspection alone.
     { "pregledservis", "Tehnicki pregled i servis", "/registruj   /servis", 6.0, POINT_PICKUP_MODEL },
     { "servis",     "Servis vozila", "/servis", 6.0, POINT_PICKUP_MODEL },
-    { "namestaj",   "Prodavnica namestaja", "/kupi", 2.0, POINT_PICKUP_MODEL }
+    { "namestaj",   "Prodavnica namestaja", "/kupi", 2.0, POINT_PICKUP_MODEL },
+    { "kamion",     "Depo kamiondzija", "/oprema   /tura", 2.0, POINT_PICKUP_MODEL }
 };
 
 enum E_POINT

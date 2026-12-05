@@ -14,6 +14,7 @@
 |-------|-------|
 | Jednostavni poslovi (dostava, smetlar, ribar...) | ~$800–1.200 po satu |
 | Stručni poslovi (mehaničar, kamiondžija...) | ~$1.200–2.000 po satu |
+| Kamiondžija po turi (skill 1; svaki nivo +10%, do +40%) | po LS-u $200, Las Venturas $450, San Fierro $550 (admin menja, `/ture`) |
 | Plata u legalnoj frakciji (payday) | $1.000 (najniži rank) → $3.000 (lider) |
 | Socijalna pomoć, nezaposleni (payday) | $100 |
 | Kamata na banku (payday) | 0.05% stanja, najviše $250 |
@@ -186,6 +187,7 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 |--------|--------|
 | Simple jobs (delivery, garbage, fishing...) | ~$800–1,200 per hour |
 | Skilled jobs (mechanic, trucker...) | ~$1,200–2,000 per hour |
+| Trucker per tour (skill 1; each level +10%, up to +40%) | around LS $200, Las Venturas $450, San Fierro $550 (admins change it, `/ture`) |
 | Legal faction salary (payday) | $1,000 (lowest rank) → $3,000 (leader) |
 | Welfare, unemployed (payday) | $100 |
 | Bank interest (payday) | 0.05% of balance, max $250 |

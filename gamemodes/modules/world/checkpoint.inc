@@ -3,7 +3,8 @@
 enum E_CP_OWNER
 {
     CP_OWNER_NONE,
-    CP_OWNER_GPS
+    CP_OWNER_GPS,
+    CP_OWNER_TRUCK
 }
 
 new E_CP_OWNER:g_CheckpointOwner[MAX_PLAYERS];
@@ -52,6 +53,7 @@ stock Checkpoint_OnPlayerEnter(playerid)
     switch (g_CheckpointOwner[playerid])
     {
         case CP_OWNER_GPS: Gps_OnArrive(playerid);
+        case CP_OWNER_TRUCK: Truck_OnArrive(playerid);
         default: {}
     }
 }

@@ -2,7 +2,8 @@
 enum E_JOB
 {
     JOB_NONE,
-    JOB_MECHANIC
+    JOB_MECHANIC,
+    JOB_TRUCKER
 }
 
 enum E_JOB_INFO
@@ -19,7 +20,8 @@ enum E_JOB_INFO
 new const g_JobInfo[E_JOB][E_JOB_INFO] =
 {
     { "Nezaposlen", 0, LIC_NONE, 0,  0,   POINT_CITYHALL },
-    { "Mehanicar",  1, LIC_CAR,  50, 192, POINT_WORKSHOP }
+    { "Mehanicar",  1, LIC_CAR,  50, 192, POINT_WORKSHOP },
+    { "Kamiondzija", 3, LIC_TRUCK, 133, 131, POINT_TRUCK }
 };
 
 // The job whose workers may drive the vehicle; JOB_NONE for every other vehicle.

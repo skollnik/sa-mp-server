@@ -117,6 +117,7 @@
 #include "modules/license/license.inc"
 #include "modules/job/job.inc"
 #include "modules/job/mechanic.inc"
+#include "modules/job/trucker.inc"
 #include "modules/house/house.inc"
 #include "modules/house/house_safe.inc"
 #include "modules/house/house_room.inc"
@@ -182,6 +183,7 @@ public OnGameModeInit()
     Lic_Init();
     Job_Init();
     Mech_Init();
+    Truck_Init();
     House_Init();
     Biz_Init();
     Rent_Init();
@@ -243,6 +245,7 @@ public OnPlayerConnect(playerid)
     Place_OnPlayerConnect(playerid);
     Respawn_OnPlayerConnect(playerid);
     Mech_OnPlayerConnect(playerid);
+    Truck_OnPlayerConnect(playerid);
     Rent_OnPlayerConnect(playerid);
     Offer_OnPlayerConnect(playerid);
     Bet_OnPlayerConnect(playerid);
@@ -258,6 +261,7 @@ public OnPlayerDisconnect(playerid, reason)
 {
     Lic_OnPlayerDisconnect(playerid);
     Mech_OnPlayerDisconnect(playerid);
+    Truck_OnPlayerDisconnect(playerid);
     House_OnPlayerDisconnect(playerid);
     Place_Stop(playerid);
     Rent_OnPlayerDisconnect(playerid);
@@ -384,6 +388,7 @@ public OnVehicleDeath(vehicleid, killerid)
     Veh_OnVehicleDeath(vehicleid);
     Rent_OnVehicleDeath(vehicleid);
     Market_OnVehicleDeath(vehicleid);
+    Truck_OnVehicleDeath(vehicleid);
     return 1;
 }
 
@@ -603,6 +608,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         return 1;
     }
     if (Mech_OnDialogResponse(playerid, dialogid, response, listitem))
+    {
+        return 1;
+    }
+    if (Truck_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
     {
         return 1;
     }

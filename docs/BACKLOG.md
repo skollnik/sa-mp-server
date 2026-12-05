@@ -69,7 +69,7 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Provala u kuću i obijanje sefa (Faza 6, kriminal), uz alarm |
 | Skladište firme i frakcije: dodaje se kao novo mesto u `storage.inc` (meni je isti kao za gepek i sef) |
 | Prodavnica oružja kao firma kad dođe dozvola za oružje (LIC-3, policija u Fazi 5); enterijer je izabran (Ammu-Nation, int 7) (21.11.2026.) |
-| Kamiondžija (JOB-2) dostavlja robu firmama jeftinije od narudžbine odmah, koja ostaje (21.11.2026.) |
+| Vlasnik postavlja depo kamiondžija: mesto `kamion` ispred kancelarije u lukama (`/napravimesto kamion`, oko 2503 -2089) i GPS lokaciju (05.12.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
 | Uniforme frakcija: ne pakuju se u kesu i ne idu u ormar (`Clothes_CanBag` zna samo za svakodnevnu odeću) |
 
@@ -320,6 +320,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 05.12.2026. | Firma bez enterijera (kupovina na mestu, do 15 m) i pomeranje izlaza firme u `/izmenifirmu` |
 | 05.12.2026. | `/kupi` van dometa kaže gde sve radi (firma, 24/7, odeća, nameštaj) umesto samo 24/7 |
 | 05.12.2026. | `/setname` menja ime vlasnika i na kućama i firmama; porez na kuću po plati (ECO-3); ADM-5 završen |
+| 05.12.2026. | Kamiondžija (JOB-2): depo sa mapom, šleperima i prikolicama kao u referentnom modu, 6 tura, skill 1–5, admin komande `/ture`, `/napravituru`, `/izmenituru`, `/setskill`; dostava robe firmama izbačena (odluka vlasnika) |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -411,7 +412,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | Breaking into a house and cracking a safe (Phase 6, crime), with the alarm |
 | Business and faction storage: added as a new place in `storage.inc` (the same menu as the trunk and safe) |
 | The gun shop as a business once the weapon license exists (LIC-3, police in Phase 5); the interior is picked (Ammu-Nation, int 7) (2026-11-21) |
-| The trucker (JOB-2) delivers stock to businesses cheaper than ordering at once, which stays (2026-11-21) |
+| The owner places the trucker depot: a `kamion` point in front of the office in the docks (`/napravimesto kamion`, around 2503 -2089) and a GPS location (2026-12-05) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
 | Faction uniforms: never packed into a bag or put in a wardrobe (`Clothes_CanBag` only knows everyday clothes) |
 
@@ -662,6 +663,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-05 | A business with no interior (buying on the spot, within 15 m) and moving a business's exit in `/izmenifirmu` |
 | 2026-12-05 | `/kupi` out of range says everywhere it works (business, 24/7, clothes, furniture) instead of only the 24/7 |
 | 2026-12-05 | `/setname` changes the owner name on houses and businesses too; house tax every payday (ECO-3); ADM-5 done |
+| 2026-12-05 | Trucker (JOB-2): a depot with the map, semis and trailers as in the reference mod, 6 tours, skill 1–5, admin commands `/ture`, `/napravituru`, `/izmenituru`, `/setskill`; stock delivery to businesses dropped (the owner's decision) |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

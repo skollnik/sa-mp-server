@@ -10,7 +10,15 @@ static const g_JobIntro[E_JOB][] =
     "- /tune [id]: delovi i farbanje, kad vozilo stoji na mestu za tjuning.\n" \
     "- Pozivi stizu na broj 555; prihvatate ih sa /prihvatipoziv [id].\n" \
     "- /vuci: kacenje vozila na sleper.\n\n" \
-    "Cena popravke je fiksna po procentu; vi dobijate 60%, ostalo su delovi. Od tjuninga dobijate 30%."
+    "Cena popravke je fiksna po procentu; vi dobijate 60%, ostalo su delovi. Od tjuninga dobijate 30%.",
+    "Kamiondzija vozi robu sleperom sa prikolicom.\n\n" \
+    "- Opremu uzimate u depou u lukama (/oprema), uz dozvolu za kamion.\n" \
+    "- Udjite u sleper, zakacite prikolicu iz depoa (vozite unazad do nje) i kucajte /tura.\n" \
+    "- Robu vozite do crvene oznake na mapi; istovar traje 5 s.\n" \
+    "- Sa prikolicom se vracate u depo, gde dobijate novac.\n" \
+    "- Skill raste sa turama (20, 50, 100 i 200 tura): otkljucava duze ture i daje +10% plate po nivou.\n" \
+    "- Tura propada ako se sleper ili prikolica unisti, ako je prikolica otkacena duze od 60 s\n" \
+    "  ili ako ste van slepera duze od 2 min. Odustajanje: /otkazituru."
 };
 
 stock Job_Init()
@@ -60,6 +68,10 @@ static stock Job_Set(playerid, E_JOB:job)
 stock Job_SetDuty(playerid, bool:on)
 {
     g_JobDuty[playerid] = on;
+    if (!on)
+    {
+        Truck_End(playerid);
+    }
     // Off duty the job's vehicle is no longer theirs to drive.
     if (!on && GetPlayerState(playerid) == PLAYER_STATE_DRIVER && g_JobVehicle[GetPlayerVehicleID(playerid)] != JOB_NONE)
     {
@@ -72,6 +84,7 @@ stock Job_SetDuty(playerid, bool:on)
 stock Job_OnPlayerDeath(playerid)
 {
     g_JobDuty[playerid] = false;
+    Truck_End(playerid);
 }
 
 // A job that drives needs the license for it; told when it is missing, as when the police took it away.
@@ -184,6 +197,10 @@ cmd:posaoinfo(playerid, params[])
         return 1;
     }
     Job_ShowIntro(playerid, job);
+    if (job == JOB_TRUCKER)
+    {
+        Truck_ShowSkill(playerid);
+    }
     return 1;
 }
 

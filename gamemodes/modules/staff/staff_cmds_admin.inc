@@ -1222,6 +1222,7 @@ cmd:ahelp(playerid, params[])
             "Ulazi: /napraviulaz /izmeniulaz (i strelica) /obrisiulaz /ulazi    Mesta: /napravimesto /obrisimesto /mesta\nGPS: /dodajgps /obrisigps    Vozila: /dajvozilo /obrisivozilo /setmesta [vozila|kuce|namestaj|firme]    Auto skola: /setdozvola /rutaskole (meni rute)\nKamere: /napravikameru /obrisikameru /kamere /izmenikameru [id]    Rent: /napravirent [cena] (u admin vozilu) /obrisirent\n" \
             "Kuce: /napravikucu [cena] [nivo] /izmenikucu [id] (meni: garaza, izlaz, enterijer, oduzmi...) /obrisikucu /kuce /gotokuca\n" \
             "Firme: /napravifirmu [cena] /izmenifirmu [id] (meni: cena, tip, enterijer, ime, roba, ulaz, izlaz, oduzmi) /obrisifirmu /firme /enterijerifirmi\n" \
+            "Kamiondzija: /ture (lista i izmena) /napravituru [plata] [skill] [ime] /izmenituru [id] /setskill [igrac] [1-5]\n" \
             "Izmene: /izmenivozilo (sve opcije) /izmenimesto [id] /izmenigps [id]    Auto pijaca: /pijaca (meni)\n" \
             "Igrac: /dajpredmet /uzmipredmet /setlicna /ponistikazne\n" C_GREY "/izmeniulaz [id], /dodajgps i /setvip [igrac] bez ostalih parametara otvaraju meni\n\n");
     }
