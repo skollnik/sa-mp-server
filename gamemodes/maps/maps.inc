@@ -39,13 +39,10 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
 #include "maps/exteriors/vehicle_inspection.inc"
 #include "maps/exteriors/hospital_exterior.inc"
 #include "maps/exteriors/driving_school_elcorona.inc"
-#include "maps/exteriors/biz_cafe.inc"
 #include "maps/exteriors/biz_fashion.inc"
 #include "maps/exteriors/biz_market_e.inc"
 #include "maps/exteriors/biz_pizza_c.inc"
-#include "maps/exteriors/biz_cafe_glass.inc"
 #include "maps/exteriors/biz_cafe_terrace.inc"
-#include "maps/exteriors/biz_cafe_hospital.inc"
 
 #include "maps/interiors/cityhall_a.inc"
 #include "maps/interiors/police_a.inc"
@@ -67,13 +64,10 @@ stock Maps_Init()
     Map_DrivingSchoolElCorona();
 
     Map_HospitalExterior();
-    Map_BizCafe();
     Map_BizFashion();
     Map_BizMarketE();
     Map_BizPizzaC();
-    Map_BizCafeGlass();
     Map_BizCafeTerrace();
-    Map_BizCafeHospital();
 
     Map_CityHallInteriorA();
     Map_PoliceInteriorA();
@@ -93,7 +87,6 @@ stock Maps_OnPlayerConnect(playerid)
     Map_BankExterior_Remove(playerid);
     Map_VehicleInspection_Remove(playerid);
     Map_DrivingSchoolElCorona_Remove(playerid);
-    Map_BizCafe_Remove(playerid);
     Map_BizMarketE_Remove(playerid);
     Map_BizPizzaC_Remove(playerid);
 }

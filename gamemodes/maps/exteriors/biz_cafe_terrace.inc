@@ -1,4 +1,4 @@
-// Business exterior candidate (step 4.5): a fenced terrace with tables and sofas by the city hall, for a bar.
+// Business exterior (step 4.5): a cafe by the city hall, a fenced terrace below and a terrace with tables, sofas and a bar counter above; nobody goes inside, the cafe is the terrace itself.
 stock Map_BizCafeTerrace()
 {
     Map_Exterior(983, 1361.0009, -1750.5161, 13.0593, 0.0000, 0.0000, 0.0000);
