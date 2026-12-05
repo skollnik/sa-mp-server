@@ -205,7 +205,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | Presvlačenje iz `/inv` radi i pored mesta „odeca“, koje je postavljeno napolju (1521, -1710): da li ostaje tako, da li se mesto pomera unutra ili se kesa oblači samo kod kuće (18.11.2026.) |
 | Da li je „trafika“ naša prodavnica 24/7 ili posebno mesto (kockice i novčić su sada u 24/7) |
 | Da li VIP dobija više nameštaja po kući (sada samo admin `/setmesta namestaj`) (19.11.2026.) |
-| Nova spoljna mapa za kafić i novi enterijer za McDonald's (predlozi 05.12.2026., čeka izbor vlasnika) |
+| Izbor spoljne mape kafića: stakleni kafić, terasa kod opštine ili terasa kod bolnice (ubačeni 05.12.2026.); posle izbora se brišu ostali i Cafe Central |
 | Rupa na mestu starog butika kod auto pijace (1686, -1186): u kodu nema uklanjanja tamo; čeka proveru vlasnika posle potpunog gašenja igre (24.11.2026.) |
 
 ### Može bilo kada
@@ -317,6 +317,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 23.11.2026. | Benzinske kao u igri; butik zamenjen prodavnicom SECONDHAND sa njenim enterijerom; izbor enterijera po firmi (`/izmenifirmu`) |
 | 05.12.2026. | Izbačeni aksesoari, SEVEN 24 i Balkan Caffe; SECONDHAND postao NOVA MODA; enterijeri McDonald's-a i picerije po referentnom modu, dva enterijera za kafić |
 | 05.12.2026. | Lista enterijera firmi očišćena: ostali samo 24/7, Well Stacked Pizza, Jay's Diner, Pig Pen i Nova Moda; sve firme na enterijeru po tipu |
+| 05.12.2026. | McDonald's obrisan (Burger Shot kao u igri); tri kandidata za spoljnu mapu kafića |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -544,7 +545,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | Changing clothes from `/inv` also works by the "odeca" point, which is placed outside (1521, -1710): keep it, move the point inside, or wear a bag only at home (2026-11-18) |
 | Is the "kiosk" our 24/7 shop or a separate place (dice and coin are now at the 24/7) |
 | Should VIP get more furniture per house (now only admin `/setmesta namestaj`) (2026-11-19) |
-| A new exterior for the cafe and a new interior for the McDonald's (proposed 2026-12-05, waiting for the owner's pick) |
+| Picking the cafe's exterior: the glass cafe, the terrace by the city hall or the terrace by the hospital (added 2026-12-05); after the pick the others and Cafe Central are deleted |
 | A hole where the old boutique by the car market stood (1686, -1186): the code removes nothing there; waiting for the owner's check after fully closing the game (2026-11-24) |
 
 ### Any time
@@ -656,6 +657,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-11-23 | Gas stations as in the game; the boutique replaced with the SECONDHAND shop and its interior; picking an interior per business (`/izmenifirmu`) |
 | 2026-12-05 | Accessories, SEVEN 24 and Balkan Caffe dropped; SECONDHAND became NOVA MODA; McDonald's and pizzeria interiors as in the reference mod, two interiors for the cafe |
 | 2026-12-05 | Business interior list cleaned: only 24/7, Well Stacked Pizza, Jay's Diner, Pig Pen and Nova Moda remain; every business on its type's interior |
+| 2026-12-05 | McDonald's deleted (the Burger Shot as in the game); three candidates for the cafe's exterior |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |
