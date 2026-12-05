@@ -53,31 +53,16 @@ enum E_BIZ_INTERIOR
     Float:biA
 }
 
-// Business interiors: the game's own and mapped ones. A business type and an admin's pick point at one by index, so new
-// ones are only appended. The gun shop waits for the weapon license (LIC-3).
+// Business interiors, only the ones the businesses use. A business type and an admin's pick point at one by index;
+// a stored pick past the end falls back to the type's own interior when the businesses load.
 new const g_BizInteriors[][E_BIZ_INTERIOR] =
 {
     { "24/7",                           17, -25.8845,  -185.8689, 1003.5469, 0.0 },
-    { "Oruzje",                         7,  314.8210,  -141.4320, 999.6016,  0.0 },
-    { "Restoran (Cluckin' Bell)",       9,  365.6730,  -10.7132,  1001.8700, 0.0 },
-    { "Bar (Ten Green Bottles)",        11, 501.9810,  -69.1502,  998.7578,  0.0 },
-    { "Klub (Pig Pen)",                 2,  1204.8099, -11.5868,  1000.9219, 0.0 },
-    { "Odeca (Binco)",                  15, 207.7380,  -109.0200, 1005.1328, 0.0 },
-    // Mapped in MAP_INTERIOR_ID; the inside of the clothes shop front on the Zip building, entered just past its only door.
-    { "Odeca (Nova Moda, mapa)",        MAP_INTERIOR_ID, 1529.6700, 1563.2000, 11.5000, 0.0 },
-    // Candidates for the owner's pick: each matches a game shop front or a mapped one (docs/DECISIONS.md).
-    { "Odeca (ZIP)",                    18, 161.6730,  -95.5809,  1001.8047, 0.0 },
-    { "Odeca (Victim)",                 5,  225.2378,  -8.0487,   1002.2109, 90.0 },
-    { "Odeca (Pro-Laps)",               3,  207.0550,  -138.8050, 1003.5078, 0.0 },
-    { "Odeca (Didier Sachs)",           14, 204.3330,  -166.6950, 1000.5234, 0.0 },
-    { "Odeca (SubUrban)",               1,  203.7780,  -48.4924,  1001.8000, 0.0 },
-    { "Restoran (Burger Shot)",         10, 363.4129,  -74.5786,  1001.5078, 315.0 },
     { "Restoran (Well Stacked Pizza)",  5,  372.3107,  -133.2463, 1001.4922, 0.0 },
-    { "Restoran (krofne)",              17, 377.5237,  -191.6597, 1000.6328, 0.0 },
-    { "Klub (Alhambra)",                17, 493.3910,  -22.7228,  1000.6797, 0.0 },
-    // The reference mod with the Cafe Central front offers these two for restaurants; it does not say which the cafe used.
-    { "Kafic (Marco's Bistro)",         1,  -794.9584, 490.1105,  1376.1953, 0.0 },
-    { "Kafic (Jay's Diner)",            4,  460.2654,  -88.6115,  999.5547,  0.0 }
+    { "Kafic (Jay's Diner)",            4,  460.2654,  -88.6115,  999.5547,  0.0 },
+    { "Klub (Pig Pen)",                 2,  1204.8099, -11.5868,  1000.9219, 0.0 },
+    // Mapped in MAP_INTERIOR_ID; the inside of the clothes shop front on the Zip building, entered just past its only door.
+    { "Odeca (Nova Moda, mapa)",        MAP_INTERIOR_ID, 1529.6700, 1563.2000, 11.5000, 0.0 }
 };
 
 enum E_BIZ_TYPE
@@ -102,10 +87,10 @@ enum E_BIZ_TYPE_INFO
 new const g_BizTypes[E_BIZ_TYPE][E_BIZ_TYPE_INFO] =
 {
     { "24/7",       0,  17, false },
-    { "Restoran",   2,  50, false },
-    { "Bar",        3,  49, false },
-    { "Klub",       4,  48, true },
-    { "Odeca",      5,  45, false },
+    { "Restoran",   1,  50, false },
+    { "Bar",        2,  49, false },
+    { "Klub",       3,  48, true },
+    { "Odeca",      4,  45, false },
     { "Benzinska",  -1, 47, false }
 };
 

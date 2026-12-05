@@ -1,4 +1,4 @@
-// Business exterior (step 4.5): a McDonald's built in place of the Vinewood Burger Shot, for a restaurant; it has no inside, the door leads to the Burger Shot interior.
+// Business exterior (step 4.5): a McDonald's built in place of the Vinewood Burger Shot, for a restaurant; it has no inside, the door leads to the restaurant's interior.
 stock Map_BizMcDonalds()
 {
     new STREAMER_TAG_OBJECT:o;
