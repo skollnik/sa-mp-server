@@ -114,8 +114,8 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-1 Dinamičke frakcije** (urađeno): pravi ih admin iz igre (`/napravifrakciju`, `/frakcije`). Tip određuje mogućnosti: policija, hitna, vlada, novinari, vojska, banda, mafija. Taksi je posao (Faza 7).
 - **FAC-2 Rankovi** (urađeno): 6, sa imenima koja lider menja; rank 6 je lider i daje ga admin.
 - **FAC-3 Liderske komande:** invite, uninvite, giverank, upravljanje budžetom.
-- **FAC-4 Sedište (HQ):** ulaz, ormarić za opremu, duty, skinovi po ranku.
-- **FAC-5 Frakcijska vozila i plata po ranku** (na payday).
+- **FAC-4 Sedište (HQ):** ulaz, ormarić za opremu, duty, uniforme po ranku (stalne po tipu frakcije, lider ih ne menja); na dužnosti je ime u boji frakcije, i u TAB listi.
+- **FAC-5 Frakcijska vozila i plata po ranku** (na payday). Vozila voze članovi frakcije, i van dužnosti.
 - **FAC-6 Sef i budžet frakcije** (budžet urađen; sef za predmete dolazi sa oružjem kao predmetom).
 
 ### LAW — Policija (LSPD), saobraćajna, SWAT
@@ -286,8 +286,8 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-1 Dynamic factions** (done): an admin creates them in-game (`/napravifrakciju`, `/frakcije`). The type sets the capabilities: police, medical, government, news, army, gang, mafia. Taxi is a job (Phase 7).
 - **FAC-2 Ranks** (done): 6, with names the leader changes; rank 6 is the leader and an admin gives it.
 - **FAC-3 Leader commands:** invite, uninvite, giverank, budget management.
-- **FAC-4 Headquarters:** entrance, equipment locker, duty, skins per rank.
-- **FAC-5 Faction vehicles and salary per rank** (on payday).
+- **FAC-4 Headquarters:** entrance, equipment locker, duty, uniforms per rank (fixed by the faction type, the leader does not change them); on duty the name is in the faction colour, in the TAB list too.
+- **FAC-5 Faction vehicles and salary per rank** (on payday). Faction members drive the vehicles, off duty too.
 - **FAC-6 Faction safe and budget** (the budget is done; the item safe comes with weapons as items).
 
 ### LAW — Police (LSPD), traffic police, SWAT

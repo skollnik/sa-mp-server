@@ -22,7 +22,7 @@ new g_FacListedRank[MAX_PLAYERS][MAX_FAC_LISTED];
 new g_FacPicked[MAX_PLAYERS];
 new g_FacPickedName[MAX_PLAYERS][MAX_PLAYER_NAME + 1];
 new g_FacRankPicked[MAX_PLAYERS];
-new g_FacRankField[MAX_PLAYERS];
+new g_FacMemberAction[MAX_PLAYERS];
 new bool:g_FacBudgetIn[MAX_PLAYERS];
 new g_FacVehicle[MAX_VEHICLES] = { -1, ... };
 new g_FacVehicleDbId[MAX_VEHICLES];
@@ -47,7 +47,7 @@ stock Fac_Init()
     mysql_tquery(g_SQL,
         "CREATE TABLE IF NOT EXISTS `factions` (" \
         "`id` INT UNSIGNED NOT NULL PRIMARY KEY, `name` VARCHAR(32) NOT NULL, `type` TINYINT UNSIGNED NOT NULL," \
-        "`color` INT NOT NULL, `ranks` VARCHAR(160) NOT NULL, `skins` VARCHAR(48) NOT NULL, `budget` INT NOT NULL DEFAULT 0," \
+        "`color` INT NOT NULL, `ranks` VARCHAR(160) NOT NULL, `budget` INT NOT NULL DEFAULT 0," \
         "`locker_set` TINYINT(1) NOT NULL DEFAULT 0, `locker_x` FLOAT NOT NULL DEFAULT 0, `locker_y` FLOAT NOT NULL DEFAULT 0," \
         "`locker_z` FLOAT NOT NULL DEFAULT 0, `locker_interior` INT NOT NULL DEFAULT 0, `locker_world` INT NOT NULL DEFAULT 0" \
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
@@ -59,6 +59,8 @@ stock Fac_Init()
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     // Colours are RGBA, which Pawn holds as signed; the first table kept them unsigned and lost every one above 0x7FFFFFFF.
     mysql_tquery(g_SQL, "ALTER TABLE `factions` MODIFY `color` INT NOT NULL");
+    // Uniforms are fixed by the faction type; leaders no longer pick them.
+    mysql_tquery(g_SQL, "ALTER TABLE `factions` DROP COLUMN IF EXISTS `skins`");
     mysql_tquery(g_SQL, "ALTER TABLE `accounts` ADD COLUMN IF NOT EXISTS `faction` INT UNSIGNED NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "ALTER TABLE `accounts` ADD COLUMN IF NOT EXISTS `faction_rank` TINYINT UNSIGNED NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "SELECT * FROM `factions` ORDER BY `id`", "OnFactionsLoaded");
@@ -67,7 +69,7 @@ stock Fac_Init()
 forward OnFactionsLoaded();
 public OnFactionsLoaded()
 {
-    new rows = cache_num_rows(), type, locker, ranks[(FAC_RANK_LENGTH + 1) * FAC_RANKS + 8], skins[64];
+    new rows = cache_num_rows(), type, locker, ranks[(FAC_RANK_LENGTH + 1) * FAC_RANKS + 8];
     if (rows == 0)
     {
         Fac_CreateDefaults();
@@ -83,7 +85,6 @@ public OnFactionsLoaded()
         g_Factions[row][fcType] = (type >= 0 && type < _:E_FAC_TYPE) ? (E_FAC_TYPE:type) : FAC_TYPE_GANG;
         cache_get_value_name_int(row, "color", g_Factions[row][fcColor]);
         cache_get_value_name(row, "ranks", ranks);
-        cache_get_value_name(row, "skins", skins);
         cache_get_value_name_int(row, "budget", g_Factions[row][fcBudget]);
         cache_get_value_name_int(row, "locker_set", locker);
         g_Factions[row][fcHasLocker] = locker != 0;
@@ -93,7 +94,6 @@ public OnFactionsLoaded()
         cache_get_value_name_int(row, "locker_interior", g_Factions[row][fcLockerInterior]);
         cache_get_value_name_int(row, "locker_world", g_Factions[row][fcLockerWorld]);
         Fac_ParseRanks(row, ranks);
-        Fac_ParseSkins(row, skins);
         if (g_Factions[row][fcColor] == 0)
         {
             g_Factions[row][fcColor] = g_FacDefaultColors[g_Factions[row][fcType]];
@@ -135,25 +135,6 @@ static stock Fac_ParseRanks(slot, const ranks[])
     }
 }
 
-static stock Fac_ParseSkins(slot, const skins[])
-{
-    new values[FAC_RANKS + 1];
-    if (sscanf(skins, "p<,>a<i>[7]", values))
-    {
-        for (new r = 0; r < FAC_RANKS; r++)
-        {
-            g_FacSkinMale[slot][r] = g_FacDefaultSkins[g_Factions[slot][fcType]][r];
-        }
-        g_Factions[slot][fcSkinFemale] = g_FacDefaultSkins[g_Factions[slot][fcType]][FAC_RANKS];
-        return;
-    }
-    for (new r = 0; r < FAC_RANKS; r++)
-    {
-        g_FacSkinMale[slot][r] = values[r];
-    }
-    g_Factions[slot][fcSkinFemale] = values[FAC_RANKS];
-}
-
 static stock Fac_RanksText(slot, dest[], size = sizeof(dest))
 {
     dest[0] = EOS;
@@ -167,24 +148,17 @@ static stock Fac_RanksText(slot, dest[], size = sizeof(dest))
     }
 }
 
-static stock Fac_SkinsText(slot, dest[], size = sizeof(dest))
-{
-    format(dest, size, "%d,%d,%d,%d,%d,%d,%d", g_FacSkinMale[slot][0], g_FacSkinMale[slot][1], g_FacSkinMale[slot][2], g_FacSkinMale[slot][3],
-        g_FacSkinMale[slot][4], g_FacSkinMale[slot][5], g_Factions[slot][fcSkinFemale]);
-}
-
 static stock Fac_Save(slot)
 {
-    new query[768], ranks[(FAC_RANK_LENGTH + 1) * FAC_RANKS + 8], skins[64];
+    new query[768], ranks[(FAC_RANK_LENGTH + 1) * FAC_RANKS + 8];
     Fac_RanksText(slot, ranks);
-    Fac_SkinsText(slot, skins);
     mysql_format(g_SQL, query, sizeof(query),
-        "INSERT INTO `factions` (`id`, `name`, `type`, `color`, `ranks`, `skins`, `budget`, `locker_set`, `locker_x`, `locker_y`, `locker_z`, " \
-        "`locker_interior`, `locker_world`) VALUES (%d, '%e', %d, %d, '%e', '%e', %d, %d, %f, %f, %f, %d, %d) ON DUPLICATE KEY UPDATE " \
-        "`name` = VALUES(`name`), `type` = VALUES(`type`), `color` = VALUES(`color`), `ranks` = VALUES(`ranks`), `skins` = VALUES(`skins`), " \
+        "INSERT INTO `factions` (`id`, `name`, `type`, `color`, `ranks`, `budget`, `locker_set`, `locker_x`, `locker_y`, `locker_z`, " \
+        "`locker_interior`, `locker_world`) VALUES (%d, '%e', %d, %d, '%e', %d, %d, %f, %f, %f, %d, %d) ON DUPLICATE KEY UPDATE " \
+        "`name` = VALUES(`name`), `type` = VALUES(`type`), `color` = VALUES(`color`), `ranks` = VALUES(`ranks`), " \
         "`budget` = VALUES(`budget`), `locker_set` = VALUES(`locker_set`), `locker_x` = VALUES(`locker_x`), `locker_y` = VALUES(`locker_y`), " \
         "`locker_z` = VALUES(`locker_z`), `locker_interior` = VALUES(`locker_interior`), `locker_world` = VALUES(`locker_world`)",
-        g_Factions[slot][fcDbId], g_Factions[slot][fcName], _:g_Factions[slot][fcType], g_Factions[slot][fcColor], ranks, skins, g_Factions[slot][fcBudget],
+        g_Factions[slot][fcDbId], g_Factions[slot][fcName], _:g_Factions[slot][fcType], g_Factions[slot][fcColor], ranks, g_Factions[slot][fcBudget],
         g_Factions[slot][fcHasLocker] ? 1 : 0, g_Factions[slot][fcLockerX], g_Factions[slot][fcLockerY], g_Factions[slot][fcLockerZ],
         g_Factions[slot][fcLockerInterior], g_Factions[slot][fcLockerWorld]);
     mysql_tquery(g_SQL, query);
@@ -203,7 +177,7 @@ public Fac_FindSlotByDbId(dbid)
     return -1;
 }
 
-// A new faction with its type's ranks, uniforms and colour; -1 when the list is full.
+// A new faction with its type's ranks and colour; -1 when the list is full.
 static stock Fac_Create(E_FAC_TYPE:type, const name[])
 {
     new slot = -1;
@@ -232,9 +206,7 @@ static stock Fac_Create(E_FAC_TYPE:type, const name[])
     for (new r = 0; r < FAC_RANKS; r++)
     {
         strcopy(g_FacRankName[slot][r], g_FacDefaultRanks[type][r], FAC_RANK_LENGTH + 1);
-        g_FacSkinMale[slot][r] = g_FacDefaultSkins[type][r];
     }
-    g_Factions[slot][fcSkinFemale] = g_FacDefaultSkins[type][FAC_RANKS];
     Fac_Save(slot);
     return slot;
 }
@@ -385,8 +357,27 @@ stock Fac_Skin(playerid)
     {
         return -1;
     }
-    new skin = g_Player[playerid][pGender] == GENDER_FEMALE ? g_Factions[slot][fcSkinFemale] : g_FacSkinMale[slot][g_PlayerFacRank[playerid] - 1];
+    new skin = g_FacDefaultSkins[g_Factions[slot][fcType]][g_Player[playerid][pGender] == GENDER_FEMALE ? FAC_RANKS : g_PlayerFacRank[playerid] - 1];
     return skin > 0 ? skin : -1;
+}
+
+// The name colour, also in the TAB list: the faction's on duty, white otherwise.
+stock Fac_NameColor(playerid)
+{
+    new slot = Fac_Of(playerid);
+    return g_FacDuty[playerid] && slot != -1 ? g_Factions[slot][fcColor] : COLOR_PLAYER_NAME;
+}
+
+stock bool:Fac_IsVehicle(vehicleid)
+{
+    return vehicleid > 0 && vehicleid < MAX_VEHICLES && g_FacVehicle[vehicleid] != -1;
+}
+
+// Members drive their faction's vehicles on duty or off; admins on duty move them.
+stock bool:Fac_HasVehicleKey(playerid, vehicleid)
+{
+    new slot = g_FacVehicle[vehicleid];
+    return slot != -1 && (g_PlayerFac[playerid] == g_Factions[slot][fcDbId] || Staff_IsAdminOnDuty(playerid));
 }
 
 static stock Fac_RankName(playerid)
@@ -419,12 +410,6 @@ stock Fac_EndDuty(playerid)
     }
     g_FacDutySeconds[playerid] += gettime() - g_FacDutySince[playerid];
     g_FacDuty[playerid] = false;
-    // Off duty a legal faction's vehicle is no longer theirs to drive.
-    new vehicleid = GetPlayerVehicleID(playerid);
-    if (GetPlayerState(playerid) == PLAYER_STATE_DRIVER && g_FacVehicle[vehicleid] != -1)
-    {
-        RemovePlayerFromVehicle(playerid);
-    }
     Staff_UpdateLook(playerid);
 }
 
@@ -495,28 +480,15 @@ stock Fac_OnPayday(playerid)
     SendClientMessage(playerid, COLOR_WHITE, "Plata frakcije (%s, %s): " C_GREEN "$%d" C_WHITE " (na duznosti %d min).", g_Factions[slot][fcName], Fac_RankName(playerid), pay, seconds / 60);
 }
 
-// Members drive their faction's vehicles, a legal faction's only on duty; admins on duty move them.
 stock Fac_OnPlayerStateChange(playerid, PLAYER_STATE:newstate)
 {
-    if (newstate != PLAYER_STATE_DRIVER)
+    new vehicleid = GetPlayerVehicleID(playerid);
+    if (newstate != PLAYER_STATE_DRIVER || !Fac_IsVehicle(vehicleid) || Fac_HasVehicleKey(playerid, vehicleid))
     {
         return;
     }
-    new slot = g_FacVehicle[GetPlayerVehicleID(playerid)];
-    if (slot == -1 || Staff_IsAdminOnDuty(playerid))
-    {
-        return;
-    }
-    if (g_PlayerFac[playerid] != g_Factions[slot][fcDbId])
-    {
-        RemovePlayerFromVehicle(playerid);
-        Msg_Error(playerid, "Ovo vozilo voze samo clanovi frakcije %s.", g_Factions[slot][fcName]);
-    }
-    else if (Fac_IsLegal(slot) && !g_FacDuty[playerid])
-    {
-        RemovePlayerFromVehicle(playerid);
-        Msg_Error(playerid, "Vozila frakcije vozite samo na duznosti (/duty kod ormarica).");
-    }
+    RemovePlayerFromVehicle(playerid);
+    Msg_Error(playerid, "Ovo vozilo voze samo clanovi frakcije %s.", g_Factions[g_FacVehicle[vehicleid]][fcName]);
 }
 
 stock Fac_OnVehicleSpawn(vehicleid)
@@ -579,11 +551,6 @@ static stock bool:Fac_IsValidText(const text[], min_length, max_length)
     return true;
 }
 
-static stock bool:Fac_IsValidSkin(skin)
-{
-    return skin == 0 || (skin > 0 && skin <= 311 && skin != 74);
-}
-
 static stock Fac_ShowMenu(playerid)
 {
     new slot = Fac_Of(playerid), body[256], line[64], count;
@@ -598,7 +565,7 @@ static stock Fac_ShowMenu(playerid)
     g_FacMenuRows[playerid][E_FAC_ROW:count++] = FAC_ROW_MEMBERS;
     if (Fac_IsLeader(playerid))
     {
-        strcat(body, "Rankovi i uniforme\n");
+        strcat(body, "Imena rankova\n");
         g_FacMenuRows[playerid][E_FAC_ROW:count++] = FAC_ROW_RANKS;
         format(line, sizeof(line), "Budzet: $%d\n", g_Factions[slot][fcBudget]);
         strcat(body, line);
@@ -670,14 +637,14 @@ public OnFactionMembers(playerid, race, faction_dbid)
 
 static stock Fac_ShowRanks(playerid, slot)
 {
-    new body[512], line[80];
-    strcopy(body, "Rank\tIme\tUniforma (m/z)\n");
+    new body[256], line[40];
+    strcopy(body, "Rank\tIme\n");
     for (new r = 0; r < FAC_RANKS; r++)
     {
-        format(line, sizeof(line), "%d\t%s\t%d / %d\n", r + 1, g_FacRankName[slot][r], g_FacSkinMale[slot][r], g_Factions[slot][fcSkinFemale]);
+        format(line, sizeof(line), "%d\t%s\n", r + 1, g_FacRankName[slot][r]);
         strcat(body, line);
     }
-    ShowPlayerDialog(playerid, DIALOG_FAC_RANKS, DIALOG_STYLE_TABLIST_HEADERS, "Rankovi i uniforme", body, "Izmeni", "Nazad");
+    ShowPlayerDialog(playerid, DIALOG_FAC_RANKS, DIALOG_STYLE_TABLIST_HEADERS, "Imena rankova", body, "Izmeni", "Nazad");
 }
 
 static stock Fac_ShowBudget(playerid, slot)
@@ -790,7 +757,7 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
                 Fac_ShowMembers(playerid, slot);
                 return true;
             }
-            g_FacRankField[playerid] = listitem;
+            g_FacMemberAction[playerid] = listitem;
             if (listitem == 0)
             {
                 ShowPlayerDialog(playerid, DIALOG_FAC_MEMBER_INPUT, DIALOG_STYLE_INPUT, "Promeni rank", "Novi rank (1-5; rank 6 je lider i daje ga admin):", "Postavi", "Nazad");
@@ -835,22 +802,7 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
             g_FacRankPicked[playerid] = listitem;
             new title[48];
             format(title, sizeof(title), "Rank %d: %s", listitem + 1, g_FacRankName[slot][listitem]);
-            ShowPlayerDialog(playerid, DIALOG_FAC_RANK, DIALOG_STYLE_LIST, title, "Ime ranka\nMuska uniforma (skin za ovaj rank)\nZenska uniforma (isti za sve rankove)", "Izaberi", "Nazad");
-        }
-        case DIALOG_FAC_RANK:
-        {
-            if (slot == -1 || !Fac_IsLeader(playerid))
-            {
-                return true;
-            }
-            if (!response || listitem < 0 || listitem > 2)
-            {
-                Fac_ShowRanks(playerid, slot);
-                return true;
-            }
-            g_FacRankField[playerid] = listitem;
-            ShowPlayerDialog(playerid, DIALOG_FAC_RANK_INPUT, DIALOG_STYLE_INPUT, "Rank",
-                listitem == 0 ? ("Novo ime ranka (2-24 znaka):") : ("ID skina (1-311; 0 = svoja odeca):"), "Postavi", "Nazad");
+            ShowPlayerDialog(playerid, DIALOG_FAC_RANK_INPUT, DIALOG_STYLE_INPUT, title, "Novo ime ranka (2-24 znaka):", "Postavi", "Nazad");
         }
         case DIALOG_FAC_RANK_INPUT:
         {
@@ -864,35 +816,13 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
                 return true;
             }
             new rank = g_FacRankPicked[playerid];
-            if (g_FacRankField[playerid] == 0)
+            if (!Fac_IsValidText(inputtext, 2, FAC_RANK_LENGTH))
             {
-                if (!Fac_IsValidText(inputtext, 2, FAC_RANK_LENGTH))
-                {
-                    Msg_Error(playerid, "Ime ranka ima 2-%d znakova, bez { } %% ~ i |.", FAC_RANK_LENGTH);
-                    Fac_ShowRanks(playerid, slot);
-                    return true;
-                }
-                strcopy(g_FacRankName[slot][rank], inputtext, FAC_RANK_LENGTH + 1);
+                Msg_Error(playerid, "Ime ranka ima 2-%d znakova, bez { } %% ~ i |.", FAC_RANK_LENGTH);
+                Fac_ShowRanks(playerid, slot);
+                return true;
             }
-            else
-            {
-                new skin = strval(inputtext);
-                if (isnull(inputtext) || !Fac_IsValidSkin(skin))
-                {
-                    Msg_Error(playerid, "Skin je od 1 do 311 (bez 74), ili 0 za svoju odecu.");
-                    Fac_ShowRanks(playerid, slot);
-                    return true;
-                }
-                if (g_FacRankField[playerid] == 1)
-                {
-                    g_FacSkinMale[slot][rank] = skin;
-                }
-                else
-                {
-                    g_Factions[slot][fcSkinFemale] = skin;
-                }
-                Fac_UpdateUniforms(slot);
-            }
+            strcopy(g_FacRankName[slot][rank], inputtext, FAC_RANK_LENGTH + 1);
             Fac_Save(slot);
             Msg_Success(playerid, "Rank %d je izmenjen.", rank + 1);
             Fac_ShowRanks(playerid, slot);
@@ -953,7 +883,7 @@ static stock Fac_ShowMembersAfter(playerid, slot, account_id, const inputtext[])
 {
     new name[MAX_PLAYER_NAME + 1];
     strcopy(name, g_FacPickedName[playerid]);
-    if (g_FacRankField[playerid] == 0)
+    if (g_FacMemberAction[playerid] == 0)
     {
         new rank = strval(inputtext);
         if (rank < 1 || rank > FAC_RANKS - 1)
@@ -972,8 +902,8 @@ static stock Fac_ShowMembersAfter(playerid, slot, account_id, const inputtext[])
     Fac_ShowMembers(playerid, slot);
 }
 
-// New uniforms show at once on the members who are on duty.
-static stock Fac_UpdateUniforms(slot)
+// A new type or colour shows at once on the members who are on duty (uniform and name colour).
+static stock Fac_RefreshLooks(slot)
 {
     for (new i = 0; i < MAX_PLAYERS; i++)
     {
@@ -1512,6 +1442,7 @@ cmd:izmenifrakciju(playerid, params[])
     }
     Fac_Save(slot);
     Fac_RefreshLocker(slot);
+    Fac_RefreshLooks(slot);
     for (new v = 1; v < MAX_VEHICLES; v++)
     {
         if (g_FacVehicle[v] == slot)

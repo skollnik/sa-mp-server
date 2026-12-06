@@ -170,6 +170,10 @@ stock bool:Veh_HasKey(playerid, vehicleid)
     {
         return Job_IsOnDuty(playerid, g_JobVehicle[vehicleid]);
     }
+    if (Fac_IsVehicle(vehicleid))
+    {
+        return Fac_HasVehicleKey(playerid, vehicleid);
+    }
     if (Rent_IsRentVehicle(vehicleid))
     {
         return Rent_IsRenter(playerid, vehicleid);

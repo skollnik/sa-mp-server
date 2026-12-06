@@ -42,7 +42,7 @@ new const g_FacDefaultRanks[E_FAC_TYPE][FAC_RANKS][FAC_RANK_LENGTH + 1] =
     { "Saradnik", "Vojnik", "Kapo", "Savetnik", "Zamenik", "Don" }
 };
 
-// Uniforms by rank (men) and one for women; 0 keeps the player's own clothes.
+// Uniforms by rank (men) and one for women, fixed by the faction type; 0 keeps the player's own clothes.
 new const g_FacDefaultSkins[E_FAC_TYPE][FAC_RANKS + 1] =
 {
     { 280, 280, 281, 282, 283, 288, 306 },
@@ -66,7 +66,6 @@ enum E_FACTION
     fcName[FAC_NAME_LENGTH + 1],
     E_FAC_TYPE:fcType,
     fcColor,
-    fcSkinFemale,
     fcBudget,
     bool:fcHasLocker,
     Float:fcLockerX,
@@ -80,7 +79,8 @@ enum E_FACTION
 
 new g_Factions[MAX_FACTIONS][E_FACTION];
 new g_FacRankName[MAX_FACTIONS][FAC_RANKS][FAC_RANK_LENGTH + 1];
-new g_FacSkinMale[MAX_FACTIONS][FAC_RANKS];
 
 forward bool:Fac_IsOnDuty(playerid);
+forward bool:Fac_IsVehicle(vehicleid);
+forward bool:Fac_HasVehicleKey(playerid, vehicleid);
 forward bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[]);

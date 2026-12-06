@@ -251,11 +251,11 @@ stock Staff_GetHelperRank(playerid, dest[], size = sizeof(dest))
     strcopy(dest, g_HelperRankNames[g_Player[playerid][pHelperLevel]], size);
 }
 
-// Names stay white; staff on duty are recognised by a tag floating above the name instead.
+// Names stay white, except faction members on duty in their faction's colour; staff on duty are recognised by a tag above the name.
 // Admins on duty wear the staff outfit and workers on a shift their work clothes; the character's own skin (pSkin) is never overwritten.
 stock Staff_UpdateLook(playerid)
 {
-    SetPlayerColor(playerid, COLOR_PLAYER_NAME);
+    SetPlayerColor(playerid, Fac_NameColor(playerid));
 
     if (g_Staff[playerid][sAdminDuty])
     {
