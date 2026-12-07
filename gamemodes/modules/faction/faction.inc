@@ -2,10 +2,62 @@ enum E_FAC_ROW
 {
     FAC_ROW_INFO,
     FAC_ROW_MEMBERS,
-    FAC_ROW_RANKS,
-    FAC_ROW_BUDGET,
     FAC_ROW_LEAVE
 }
+
+enum E_FAC_PRESET_VEHICLE
+{
+    E_FAC_TYPE:fpvType,
+    fpvModel,
+    Float:fpvX,
+    Float:fpvY,
+    Float:fpvZ,
+    Float:fpvA,
+    fpvColor1,
+    fpvColor2
+}
+
+// Spots and models from the reference mod the police interior came from: the LSPD underground garage and roof,
+// and the ambulances in front of All Saints. Colours are the GTA ones for these models.
+static const g_FacPresetVehicles[][E_FAC_PRESET_VEHICLE] =
+{
+    { FAC_TYPE_POLICE, 596, 1558.8245, -1711.8616, 5.6113, 359.8501, 0, 1 },
+    { FAC_TYPE_POLICE, 596, 1570.3036, -1711.8875, 5.6115, 1.1503, 0, 1 },
+    { FAC_TYPE_POLICE, 596, 1574.4835, -1711.9104, 5.6111, 0.4519, 0, 1 },
+    { FAC_TYPE_POLICE, 599, 1587.4600, -1711.9200, 5.6100, 0.7700, 0, 1 },
+    { FAC_TYPE_POLICE, 599, 1564.5400, -1711.8300, 6.0800, 358.5900, 0, 1 },
+    { FAC_TYPE_POLICE, 523, 1545.7500, -1684.3700, 5.4600, 90.7400, 0, 1 },
+    { FAC_TYPE_POLICE, 523, 1545.8600, -1680.2700, 5.4600, 88.0300, 0, 1 },
+    { FAC_TYPE_POLICE, 427, 1545.5300, -1663.1700, 6.0200, 89.1500, 0, 1 },
+    { FAC_TYPE_POLICE, 427, 1545.5500, -1659.0900, 6.0200, 90.0400, 0, 1 },
+    { FAC_TYPE_POLICE, 528, 1528.7600, -1688.2700, 5.9300, 269.6200, 0, 1 },
+    { FAC_TYPE_POLICE, 528, 1528.7200, -1683.8800, 5.9300, 270.4300, 0, 1 },
+    { FAC_TYPE_POLICE, 497, 1566.1100, -1657.1300, 28.5000, 90.0000, 0, 1 },
+    { FAC_TYPE_POLICE, 497, 1566.1200, -1642.1300, 28.5000, 90.0000, 0, 1 },
+    { FAC_TYPE_MEDIC, 416, 1177.8500, -1308.7700, 14.0000, 269.5700, 1, 3 },
+    { FAC_TYPE_MEDIC, 416, 1177.9800, -1338.7200, 14.0400, 273.3200, 1, 3 },
+    { FAC_TYPE_MEDIC, 416, 1186.9000, -1302.2800, 13.7000, 178.2900, 1, 3 },
+    { FAC_TYPE_MEDIC, 416, 1187.0400, -1344.9600, 13.7200, 0.7300, 1, 3 }
+};
+
+enum E_FAC_GATE
+{
+    E_FAC_TYPE:fgType,
+    fgModel,
+    Float:fgClosed[6],
+    Float:fgOpen[6],
+    Float:fgSpeed
+}
+
+// The LSPD garage gate and the barrier of the yard, where most reference mods put them; the barrier opens by turning.
+static const g_FacGates[][E_FAC_GATE] =
+{
+    { FAC_TYPE_POLICE, 971, { 1589.053344, -1638.123168, 14.122960, 0.0, 0.0, 180.0 }, { 1599.053344, -1638.123168, 14.122960, 0.0, 0.0, 180.0 }, 2.0 },
+    { FAC_TYPE_POLICE, 968, { 1544.700317, -1630.735717, 13.096980, -1.0, -91.0, 269.972869 }, { 1544.700317, -1630.735717, 12.924660, 0.0, 0.0, 270.972869 }, 0.1 }
+};
+
+static STREAMER_TAG_OBJECT:g_FacGateObject[sizeof(g_FacGates)];
+static g_FacGateTimer[sizeof(g_FacGates)];
 
 // The faction's DB id and rank (1-6, 6 is the leader) of each player; 0 when in none.
 new g_PlayerFac[MAX_PLAYERS];
@@ -21,11 +73,8 @@ new g_FacListed[MAX_PLAYERS][MAX_FAC_LISTED];
 new g_FacListedRank[MAX_PLAYERS][MAX_FAC_LISTED];
 new g_FacPicked[MAX_PLAYERS];
 new g_FacPickedName[MAX_PLAYERS][MAX_PLAYER_NAME + 1];
-new g_FacRankPicked[MAX_PLAYERS];
 new g_FacMemberAction[MAX_PLAYERS];
-new bool:g_FacBudgetIn[MAX_PLAYERS];
-new g_FacVehicle[MAX_VEHICLES] = { -1, ... };
-new g_FacVehicleDbId[MAX_VEHICLES];
+new bool:g_FacSafeDeposit[MAX_PLAYERS];
 
 static stock bool:Fac_IsLegal(slot)
 {
@@ -47,10 +96,9 @@ stock Fac_Init()
     mysql_tquery(g_SQL,
         "CREATE TABLE IF NOT EXISTS `factions` (" \
         "`id` INT UNSIGNED NOT NULL PRIMARY KEY, `name` VARCHAR(32) NOT NULL, `type` TINYINT UNSIGNED NOT NULL," \
-        "`color` INT NOT NULL, `ranks` VARCHAR(160) NOT NULL, `budget` INT NOT NULL DEFAULT 0," \
-        "`locker_set` TINYINT(1) NOT NULL DEFAULT 0, `locker_x` FLOAT NOT NULL DEFAULT 0, `locker_y` FLOAT NOT NULL DEFAULT 0," \
-        "`locker_z` FLOAT NOT NULL DEFAULT 0, `locker_interior` INT NOT NULL DEFAULT 0, `locker_world` INT NOT NULL DEFAULT 0" \
+        "`color` INT NOT NULL, `budget` INT NOT NULL DEFAULT 0, `preset_done` TINYINT(1) NOT NULL DEFAULT 0" \
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    Fac_AddPointColumns();
     mysql_tquery(g_SQL,
         "CREATE TABLE IF NOT EXISTS `faction_vehicles` (" \
         "`id` INT UNSIGNED NOT NULL PRIMARY KEY, `faction_id` INT UNSIGNED NOT NULL, `model` SMALLINT UNSIGNED NOT NULL," \
@@ -59,17 +107,68 @@ stock Fac_Init()
         ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     // Colours are RGBA, which Pawn holds as signed; the first table kept them unsigned and lost every one above 0x7FFFFFFF.
     mysql_tquery(g_SQL, "ALTER TABLE `factions` MODIFY `color` INT NOT NULL");
-    // Uniforms are fixed by the faction type; leaders no longer pick them.
+    // Uniforms and rank names are fixed by the faction type; leaders no longer change them.
     mysql_tquery(g_SQL, "ALTER TABLE `factions` DROP COLUMN IF EXISTS `skins`");
+    mysql_tquery(g_SQL, "ALTER TABLE `factions` DROP COLUMN IF EXISTS `ranks`");
+    mysql_tquery(g_SQL, "ALTER TABLE `factions` ADD COLUMN IF NOT EXISTS `preset_done` TINYINT(1) NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "ALTER TABLE `accounts` ADD COLUMN IF NOT EXISTS `faction` INT UNSIGNED NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "ALTER TABLE `accounts` ADD COLUMN IF NOT EXISTS `faction_rank` TINYINT UNSIGNED NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "SELECT * FROM `factions` ORDER BY `id`", "OnFactionsLoaded");
+    Fac_CreateGates();
+}
+
+static stock Fac_AddPointColumns()
+{
+    new query[512], column[12];
+    for (new E_FAC_POINT_KIND:kind; kind < E_FAC_POINT_KIND; kind++)
+    {
+        strcopy(column, g_FacPointColumn[kind]);
+        mysql_format(g_SQL, query, sizeof(query),
+            "ALTER TABLE `factions` ADD COLUMN IF NOT EXISTS `%s_set` TINYINT(1) NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_x` FLOAT NOT NULL DEFAULT 0," \
+            "ADD COLUMN IF NOT EXISTS `%s_y` FLOAT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_z` FLOAT NOT NULL DEFAULT 0," \
+            "ADD COLUMN IF NOT EXISTS `%s_interior` INT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_world` INT NOT NULL DEFAULT 0",
+            column, column, column, column, column, column);
+        mysql_tquery(g_SQL, query);
+    }
+}
+
+static stock Fac_ResetPoints(slot)
+{
+    static const empty[E_FAC_POINT];
+    for (new E_FAC_POINT_KIND:kind; kind < E_FAC_POINT_KIND; kind++)
+    {
+        g_FacPoint[slot][kind] = empty;
+        g_FacPoint[slot][kind][fpPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
+        g_FacPoint[slot][kind][fpLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
+    }
+}
+
+static stock Fac_LoadPoints(row)
+{
+    new column[24];
+    for (new E_FAC_POINT_KIND:kind; kind < E_FAC_POINT_KIND; kind++)
+    {
+        new set;
+        format(column, sizeof(column), "%s_set", g_FacPointColumn[kind]);
+        cache_get_value_name_int(row, column, set);
+        g_FacPoint[row][kind][fpSet] = set != 0;
+        format(column, sizeof(column), "%s_x", g_FacPointColumn[kind]);
+        cache_get_value_name_float(row, column, g_FacPoint[row][kind][fpX]);
+        format(column, sizeof(column), "%s_y", g_FacPointColumn[kind]);
+        cache_get_value_name_float(row, column, g_FacPoint[row][kind][fpY]);
+        format(column, sizeof(column), "%s_z", g_FacPointColumn[kind]);
+        cache_get_value_name_float(row, column, g_FacPoint[row][kind][fpZ]);
+        format(column, sizeof(column), "%s_interior", g_FacPointColumn[kind]);
+        cache_get_value_name_int(row, column, g_FacPoint[row][kind][fpInterior]);
+        format(column, sizeof(column), "%s_world", g_FacPointColumn[kind]);
+        cache_get_value_name_int(row, column, g_FacPoint[row][kind][fpWorld]);
+    }
 }
 
 forward OnFactionsLoaded();
 public OnFactionsLoaded()
 {
-    new rows = cache_num_rows(), type, locker, ranks[(FAC_RANK_LENGTH + 1) * FAC_RANKS + 8];
+    new rows = cache_num_rows(), type, preset;
     if (rows == 0)
     {
         Fac_CreateDefaults();
@@ -77,29 +176,22 @@ public OnFactionsLoaded()
     for (new row = 0; row < rows && row < MAX_FACTIONS; row++)
     {
         g_Factions[row][fcUsed] = true;
-        g_Factions[row][fcLockerPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
-        g_Factions[row][fcLockerLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
+        Fac_ResetPoints(row);
         cache_get_value_name_int(row, "id", g_Factions[row][fcDbId]);
         cache_get_value_name(row, "name", g_Factions[row][fcName], FAC_NAME_LENGTH + 1);
         cache_get_value_name_int(row, "type", type);
         g_Factions[row][fcType] = (type >= 0 && type < _:E_FAC_TYPE) ? (E_FAC_TYPE:type) : FAC_TYPE_GANG;
         cache_get_value_name_int(row, "color", g_Factions[row][fcColor]);
-        cache_get_value_name(row, "ranks", ranks);
         cache_get_value_name_int(row, "budget", g_Factions[row][fcBudget]);
-        cache_get_value_name_int(row, "locker_set", locker);
-        g_Factions[row][fcHasLocker] = locker != 0;
-        cache_get_value_name_float(row, "locker_x", g_Factions[row][fcLockerX]);
-        cache_get_value_name_float(row, "locker_y", g_Factions[row][fcLockerY]);
-        cache_get_value_name_float(row, "locker_z", g_Factions[row][fcLockerZ]);
-        cache_get_value_name_int(row, "locker_interior", g_Factions[row][fcLockerInterior]);
-        cache_get_value_name_int(row, "locker_world", g_Factions[row][fcLockerWorld]);
-        Fac_ParseRanks(row, ranks);
+        cache_get_value_name_int(row, "preset_done", preset);
+        g_Factions[row][fcPresetDone] = preset != 0;
+        Fac_LoadPoints(row);
         if (g_Factions[row][fcColor] == 0)
         {
             g_Factions[row][fcColor] = g_FacDefaultColors[g_Factions[row][fcType]];
             Fac_Save(row);
         }
-        Fac_RefreshLocker(row);
+        Fac_RefreshPoints(row);
     }
     if (rows > 0)
     {
@@ -109,59 +201,32 @@ public OnFactionsLoaded()
     return 1;
 }
 
-static stock Fac_ParseRanks(slot, const ranks[])
+stock Fac_RankTitle(slot, rank)
 {
-    new E_FAC_TYPE:type = g_Factions[slot][fcType];
-    for (new r = 0; r < FAC_RANKS; r++)
-    {
-        strcopy(g_FacRankName[slot][r], g_FacDefaultRanks[type][r], FAC_RANK_LENGTH + 1);
-    }
-    new start, r;
-    for (new i = 0; r < FAC_RANKS; i++)
-    {
-        if (ranks[i] == '|' || ranks[i] == EOS)
-        {
-            if (i > start)
-            {
-                strmid(g_FacRankName[slot][r], ranks, start, i, FAC_RANK_LENGTH + 1);
-            }
-            r++;
-            start = i + 1;
-            if (ranks[i] == EOS)
-            {
-                break;
-            }
-        }
-    }
-}
-
-static stock Fac_RanksText(slot, dest[], size = sizeof(dest))
-{
-    dest[0] = EOS;
-    for (new r = 0; r < FAC_RANKS; r++)
-    {
-        if (r > 0)
-        {
-            strcat(dest, "|", size);
-        }
-        strcat(dest, g_FacRankName[slot][r], size);
-    }
+    new name[FAC_RANK_LENGTH + 1];
+    strcopy(name, g_FacRankNames[g_Factions[slot][fcType]][clamp(rank, 1, FAC_RANKS) - 1]);
+    return name;
 }
 
 static stock Fac_Save(slot)
 {
-    new query[768], ranks[(FAC_RANK_LENGTH + 1) * FAC_RANKS + 8];
-    Fac_RanksText(slot, ranks);
+    new query[512];
     mysql_format(g_SQL, query, sizeof(query),
-        "INSERT INTO `factions` (`id`, `name`, `type`, `color`, `ranks`, `budget`, `locker_set`, `locker_x`, `locker_y`, `locker_z`, " \
-        "`locker_interior`, `locker_world`) VALUES (%d, '%e', %d, %d, '%e', %d, %d, %f, %f, %f, %d, %d) ON DUPLICATE KEY UPDATE " \
-        "`name` = VALUES(`name`), `type` = VALUES(`type`), `color` = VALUES(`color`), `ranks` = VALUES(`ranks`), " \
-        "`budget` = VALUES(`budget`), `locker_set` = VALUES(`locker_set`), `locker_x` = VALUES(`locker_x`), `locker_y` = VALUES(`locker_y`), " \
-        "`locker_z` = VALUES(`locker_z`), `locker_interior` = VALUES(`locker_interior`), `locker_world` = VALUES(`locker_world`)",
-        g_Factions[slot][fcDbId], g_Factions[slot][fcName], _:g_Factions[slot][fcType], g_Factions[slot][fcColor], ranks, g_Factions[slot][fcBudget],
-        g_Factions[slot][fcHasLocker] ? 1 : 0, g_Factions[slot][fcLockerX], g_Factions[slot][fcLockerY], g_Factions[slot][fcLockerZ],
-        g_Factions[slot][fcLockerInterior], g_Factions[slot][fcLockerWorld]);
+        "INSERT INTO `factions` (`id`, `name`, `type`, `color`, `budget`, `preset_done`) VALUES (%d, '%e', %d, %d, %d, %d) ON DUPLICATE KEY UPDATE " \
+        "`name` = VALUES(`name`), `type` = VALUES(`type`), `color` = VALUES(`color`), `budget` = VALUES(`budget`), `preset_done` = VALUES(`preset_done`)",
+        g_Factions[slot][fcDbId], g_Factions[slot][fcName], _:g_Factions[slot][fcType], g_Factions[slot][fcColor], g_Factions[slot][fcBudget],
+        g_Factions[slot][fcPresetDone] ? 1 : 0);
     mysql_tquery(g_SQL, query);
+    new column[12];
+    for (new E_FAC_POINT_KIND:kind; kind < E_FAC_POINT_KIND; kind++)
+    {
+        strcopy(column, g_FacPointColumn[kind]);
+        mysql_format(g_SQL, query, sizeof(query),
+            "UPDATE `factions` SET `%s_set` = %d, `%s_x` = %f, `%s_y` = %f, `%s_z` = %f, `%s_interior` = %d, `%s_world` = %d WHERE `id` = %d",
+            column, g_FacPoint[slot][kind][fpSet] ? 1 : 0, column, g_FacPoint[slot][kind][fpX], column, g_FacPoint[slot][kind][fpY],
+            column, g_FacPoint[slot][kind][fpZ], column, g_FacPoint[slot][kind][fpInterior], column, g_FacPoint[slot][kind][fpWorld], g_Factions[slot][fcDbId]);
+        mysql_tquery(g_SQL, query);
+    }
 }
 
 forward Fac_FindSlotByDbId(dbid);
@@ -177,8 +242,8 @@ public Fac_FindSlotByDbId(dbid)
     return -1;
 }
 
-// A new faction with its type's ranks and colour; -1 when the list is full.
-static stock Fac_Create(E_FAC_TYPE:type, const name[])
+// A new faction with its type's colour; -1 when the list is full. Only the default ones get the preset vehicles.
+static stock Fac_Create(E_FAC_TYPE:type, const name[], bool:presets = false)
 {
     new slot = -1;
     for (new i = 0; i < MAX_FACTIONS; i++)
@@ -201,12 +266,8 @@ static stock Fac_Create(E_FAC_TYPE:type, const name[])
     strcopy(g_Factions[slot][fcName], name, FAC_NAME_LENGTH + 1);
     g_Factions[slot][fcType] = type;
     g_Factions[slot][fcColor] = g_FacDefaultColors[type];
-    g_Factions[slot][fcLockerPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
-    g_Factions[slot][fcLockerLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
-    for (new r = 0; r < FAC_RANKS; r++)
-    {
-        strcopy(g_FacRankName[slot][r], g_FacDefaultRanks[type][r], FAC_RANK_LENGTH + 1);
-    }
+    g_Factions[slot][fcPresetDone] = !presets;
+    Fac_ResetPoints(slot);
     Fac_Save(slot);
     return slot;
 }
@@ -214,27 +275,50 @@ static stock Fac_Create(E_FAC_TYPE:type, const name[])
 // The legal factions that already have their maps (police, hospital, city hall); admins add the rest in the game.
 static stock Fac_CreateDefaults()
 {
-    Fac_Create(FAC_TYPE_POLICE, "LSPD");
-    Fac_Create(FAC_TYPE_MEDIC, "Bolnica Los Santos");
-    Fac_Create(FAC_TYPE_GOV, "Vlada");
-    print("[FACTIONS] Default factions created: LSPD, Bolnica Los Santos, Vlada.");
+    Fac_Create(FAC_TYPE_POLICE, "LSPD", true);
+    Fac_Create(FAC_TYPE_MEDIC, "Hitna pomoc", true);
+    Fac_Create(FAC_TYPE_GOV, "Vlada", true);
+    print("[FACTIONS] Default factions created: LSPD, Hitna pomoc, Vlada.");
 }
 
-static stock Fac_RefreshLocker(slot)
+static stock Fac_RefreshPoint(slot, E_FAC_POINT_KIND:kind)
 {
-    if (IsValidDynamicPickup(g_Factions[slot][fcLockerPickup])) DestroyDynamicPickup(g_Factions[slot][fcLockerPickup]);
-    if (IsValidDynamic3DTextLabel(g_Factions[slot][fcLockerLabel])) DestroyDynamic3DTextLabel(g_Factions[slot][fcLockerLabel]);
-    g_Factions[slot][fcLockerPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
-    g_Factions[slot][fcLockerLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
-    if (!g_Factions[slot][fcUsed] || !g_Factions[slot][fcHasLocker])
+    if (IsValidDynamicPickup(g_FacPoint[slot][kind][fpPickup])) DestroyDynamicPickup(g_FacPoint[slot][kind][fpPickup]);
+    if (IsValidDynamic3DTextLabel(g_FacPoint[slot][kind][fpLabel])) DestroyDynamic3DTextLabel(g_FacPoint[slot][kind][fpLabel]);
+    g_FacPoint[slot][kind][fpPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
+    g_FacPoint[slot][kind][fpLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
+    if (!g_Factions[slot][fcUsed] || !g_FacPoint[slot][kind][fpSet])
     {
         return;
     }
-    new text[96], Float:x = g_Factions[slot][fcLockerX], Float:y = g_Factions[slot][fcLockerY], Float:z = g_Factions[slot][fcLockerZ];
-    format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName], Fac_IsLegal(slot) ? ("/duty") : ("/frakcija"));
-    g_Factions[slot][fcLockerPickup] = CreateDynamicPickup(FAC_LOCKER_PICKUP, 1, x, y, z, g_Factions[slot][fcLockerWorld], g_Factions[slot][fcLockerInterior]);
-    g_Factions[slot][fcLockerLabel] = CreateDynamic3DTextLabel(text, g_Factions[slot][fcColor], x, y, z + 0.6, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1,
-        g_Factions[slot][fcLockerWorld], g_Factions[slot][fcLockerInterior]);
+    new text[96], model = FAC_SAFE_PICKUP, Float:x = g_FacPoint[slot][kind][fpX], Float:y = g_FacPoint[slot][kind][fpY], Float:z = g_FacPoint[slot][kind][fpZ];
+    if (kind == FAC_POINT_LOCKER)
+    {
+        model = FAC_LOCKER_PICKUP;
+        format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName], Fac_IsLegal(slot) ? ("/duty") : ("/frakcija"));
+    }
+    else
+    {
+        format(text, sizeof(text), "Sef - %s\n" C_WHITE "/fsef", g_Factions[slot][fcName]);
+    }
+    g_FacPoint[slot][kind][fpPickup] = CreateDynamicPickup(model, 1, x, y, z, g_FacPoint[slot][kind][fpWorld], g_FacPoint[slot][kind][fpInterior]);
+    g_FacPoint[slot][kind][fpLabel] = CreateDynamic3DTextLabel(text, g_Factions[slot][fcColor], x, y, z + 0.6, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1,
+        g_FacPoint[slot][kind][fpWorld], g_FacPoint[slot][kind][fpInterior]);
+}
+
+static stock Fac_RefreshPoints(slot)
+{
+    for (new E_FAC_POINT_KIND:kind; kind < E_FAC_POINT_KIND; kind++)
+    {
+        Fac_RefreshPoint(slot, kind);
+    }
+}
+
+static stock bool:Fac_IsAtPoint(playerid, slot, E_FAC_POINT_KIND:kind)
+{
+    return g_FacPoint[slot][kind][fpSet] && GetPlayerInterior(playerid) == g_FacPoint[slot][kind][fpInterior]
+        && GetPlayerVirtualWorld(playerid) == g_FacPoint[slot][kind][fpWorld]
+        && IsPlayerInRangeOfPoint(playerid, FAC_POINT_RADIUS, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
 }
 
 forward OnFactionVehiclesLoaded();
@@ -258,7 +342,64 @@ public OnFactionVehiclesLoaded()
         }
     }
     printf("[FACTIONS] %d faction vehicles loaded.", count);
+    Fac_AddPresetVehicles();
     return 1;
+}
+
+// Runs after the saved vehicles are spawned, so the new DB ids do not clash with theirs.
+static stock Fac_AddPresetVehicles()
+{
+    new added;
+    for (new slot = 0; slot < MAX_FACTIONS; slot++)
+    {
+        if (!g_Factions[slot][fcUsed] || g_Factions[slot][fcPresetDone])
+        {
+            continue;
+        }
+        for (new i = 0; i < sizeof(g_FacPresetVehicles); i++)
+        {
+            if (g_FacPresetVehicles[i][fpvType] == g_Factions[slot][fcType]
+                && Fac_AddVehicle(slot, g_FacPresetVehicles[i][fpvModel], g_FacPresetVehicles[i][fpvX], g_FacPresetVehicles[i][fpvY], g_FacPresetVehicles[i][fpvZ],
+                g_FacPresetVehicles[i][fpvA], g_FacPresetVehicles[i][fpvColor1], g_FacPresetVehicles[i][fpvColor2]) != INVALID_VEHICLE_ID)
+            {
+                added++;
+            }
+        }
+        g_Factions[slot][fcPresetDone] = true;
+        Fac_Save(slot);
+    }
+    if (added > 0)
+    {
+        printf("[FACTIONS] %d preset faction vehicles added.", added);
+    }
+}
+
+// A new faction vehicle, spawned and saved; INVALID_VEHICLE_ID when the server has no room.
+static stock Fac_AddVehicle(slot, model, Float:x, Float:y, Float:z, Float:a, color1, color2)
+{
+    new vdbid = Utils_FreeDbId("Fac_FindVehicleByDbId"), vehicleid = Fac_SpawnVehicle(vdbid, slot, model, x, y, z, a, color1, color2);
+    if (vehicleid == INVALID_VEHICLE_ID)
+    {
+        return INVALID_VEHICLE_ID;
+    }
+    new query[256];
+    mysql_format(g_SQL, query, sizeof(query),
+        "INSERT INTO `faction_vehicles` (`id`, `faction_id`, `model`, `x`, `y`, `z`, `a`, `color1`, `color2`) VALUES (%d, %d, %d, %f, %f, %f, %f, %d, %d)",
+        vdbid, g_Factions[slot][fcDbId], model, x, y, z, a, color1, color2);
+    mysql_tquery(g_SQL, query);
+    return vehicleid;
+}
+
+// The vehicle's current spot and colours become the ones it respawns with, after a restart too.
+static stock Fac_SaveVehicleSpawn(vehicleid, color1, color2)
+{
+    new Float:x, Float:y, Float:z, Float:a, query[200];
+    GetVehiclePos(vehicleid, x, y, z);
+    GetVehicleZAngle(vehicleid, a);
+    SetVehicleSpawnInfo(vehicleid, GetVehicleModel(vehicleid), x, y, z, a, color1, color2);
+    mysql_format(g_SQL, query, sizeof(query), "UPDATE `faction_vehicles` SET `x` = %f, `y` = %f, `z` = %f, `a` = %f, `color1` = %d, `color2` = %d WHERE `id` = %d",
+        x, y, z, a, color1, color2, g_FacVehicleDbId[vehicleid]);
+    mysql_tquery(g_SQL, query);
 }
 
 static stock Fac_SpawnVehicle(dbid, slot, model, Float:x, Float:y, Float:z, Float:a, color1, color2)
@@ -385,7 +526,7 @@ static stock Fac_RankName(playerid)
     new slot = Fac_Of(playerid), name[FAC_RANK_LENGTH + 1];
     if (slot != -1)
     {
-        strcopy(name, g_FacRankName[slot][g_PlayerFacRank[playerid] - 1]);
+        strcopy(name, Fac_RankTitle(slot, g_PlayerFacRank[playerid]));
     }
     return name;
 }
@@ -499,13 +640,6 @@ stock Fac_OnVehicleSpawn(vehicleid)
     }
 }
 
-static stock bool:Fac_IsAtLocker(playerid, slot)
-{
-    return g_Factions[slot][fcHasLocker] && GetPlayerInterior(playerid) == g_Factions[slot][fcLockerInterior]
-        && GetPlayerVirtualWorld(playerid) == g_Factions[slot][fcLockerWorld]
-        && IsPlayerInRangeOfPoint(playerid, FAC_LOCKER_RADIUS, g_Factions[slot][fcLockerX], g_Factions[slot][fcLockerY], g_Factions[slot][fcLockerZ]);
-}
-
 // The player's faction for a leader's command; told what is missing otherwise.
 static stock Fac_RequireLeader(playerid)
 {
@@ -553,7 +687,7 @@ static stock bool:Fac_IsValidText(const text[], min_length, max_length)
 
 static stock Fac_ShowMenu(playerid)
 {
-    new slot = Fac_Of(playerid), body[256], line[64], count;
+    new slot = Fac_Of(playerid), body[128], count;
     if (slot == -1)
     {
         Msg_Error(playerid, "Niste u frakciji.");
@@ -563,20 +697,19 @@ static stock Fac_ShowMenu(playerid)
     g_FacMenuRows[playerid][E_FAC_ROW:count++] = FAC_ROW_INFO;
     strcat(body, "Clanovi\n");
     g_FacMenuRows[playerid][E_FAC_ROW:count++] = FAC_ROW_MEMBERS;
-    if (Fac_IsLeader(playerid))
-    {
-        strcat(body, "Imena rankova\n");
-        g_FacMenuRows[playerid][E_FAC_ROW:count++] = FAC_ROW_RANKS;
-        format(line, sizeof(line), "Budzet: $%d\n", g_Factions[slot][fcBudget]);
-        strcat(body, line);
-        g_FacMenuRows[playerid][E_FAC_ROW:count] = FAC_ROW_BUDGET;
-    }
-    else
+    if (!Fac_IsLeader(playerid))
     {
         strcat(body, C_RED "Napusti frakciju\n");
         g_FacMenuRows[playerid][E_FAC_ROW:count] = FAC_ROW_LEAVE;
     }
     ShowPlayerDialog(playerid, DIALOG_FAC_MENU, DIALOG_STYLE_LIST, g_Factions[slot][fcName], body, "Izaberi", "Zatvori");
+}
+
+static stock Fac_PointStatus(slot, E_FAC_POINT_KIND:kind)
+{
+    new text[32];
+    strcopy(text, g_FacPoint[slot][kind][fpSet] ? ("postavljen") : ("nije postavljen (admin)"));
+    return text;
 }
 
 static stock Fac_ShowInfo(playerid, slot)
@@ -590,10 +723,10 @@ static stock Fac_ShowInfo(playerid, slot)
     {
         strcopy(pay, "nema (plata je samo u legalnim frakcijama)");
     }
-    format(text, sizeof(text), "Frakcija: %s (%s)\nRank: %d - %s\nPlata: %s\nNa duznosti: %s, %d min od poslednje plate\nBudzet: $%d\nOrmaric: %s",
+    format(text, sizeof(text), "Frakcija: %s (%s)\nRank: %d - %s\nPlata: %s\nNa duznosti: %s, %d min od poslednje plate\nOrmaric: %s\nSef: %s, u njemu $%d",
         g_Factions[slot][fcName], g_FacTypeNames[g_Factions[slot][fcType]], g_PlayerFacRank[playerid], Fac_RankName(playerid), pay,
-        g_FacDuty[playerid] ? ("da") : ("ne"), Fac_DutySeconds(playerid) / 60, g_Factions[slot][fcBudget],
-        g_Factions[slot][fcHasLocker] ? ("postavljen") : ("nije postavljen (admin)"));
+        g_FacDuty[playerid] ? ("da") : ("ne"), Fac_DutySeconds(playerid) / 60, Fac_PointStatus(slot, FAC_POINT_LOCKER),
+        Fac_PointStatus(slot, FAC_POINT_SAFE), g_Factions[slot][fcBudget]);
     ShowPlayerDialog(playerid, DIALOG_FAC_INFO, DIALOG_STYLE_MSGBOX, g_Factions[slot][fcName], text, "Nazad", "");
 }
 
@@ -621,7 +754,7 @@ public OnFactionMembers(playerid, race, faction_dbid)
         cache_get_value_name(row, "name", name);
         cache_get_value_name_int(row, "faction_rank", rank);
         rank = clamp(rank, 1, FAC_RANKS);
-        format(line, sizeof(line), "%s\t%d - %s\t%s\n", name, rank, g_FacRankName[slot][rank - 1],
+        format(line, sizeof(line), "%s\t%d - %s\t%s\n", name, rank, Fac_RankTitle(slot, rank),
             Account_FindOnlineByDbId(id) != INVALID_PLAYER_ID ? (C_GREEN "na serveru") : (C_GREY "nije na serveru"));
         strcat(body, line);
         g_FacListed[playerid][row] = id;
@@ -635,23 +768,12 @@ public OnFactionMembers(playerid, race, faction_dbid)
     return 1;
 }
 
-static stock Fac_ShowRanks(playerid, slot)
-{
-    new body[256], line[40];
-    strcopy(body, "Rank\tIme\n");
-    for (new r = 0; r < FAC_RANKS; r++)
-    {
-        format(line, sizeof(line), "%d\t%s\n", r + 1, g_FacRankName[slot][r]);
-        strcat(body, line);
-    }
-    ShowPlayerDialog(playerid, DIALOG_FAC_RANKS, DIALOG_STYLE_TABLIST_HEADERS, "Imena rankova", body, "Izmeni", "Nazad");
-}
-
-static stock Fac_ShowBudget(playerid, slot)
+// Every member sees the money and leaves some; only the leader takes it, as in the reference mods.
+static stock Fac_ShowSafe(playerid, slot)
 {
     new title[48];
-    format(title, sizeof(title), "Budzet: $%d", g_Factions[slot][fcBudget]);
-    ShowPlayerDialog(playerid, DIALOG_FAC_BUDGET, DIALOG_STYLE_LIST, title, "Ostavi novac u budzet\nPodigni novac iz budzeta", "Izaberi", "Nazad");
+    format(title, sizeof(title), "Sef - %s: $%d", g_Factions[slot][fcName], g_Factions[slot][fcBudget]);
+    ShowPlayerDialog(playerid, DIALOG_FAC_SAFE, DIALOG_STYLE_LIST, title, Fac_IsLeader(playerid) ? ("Ostavi novac\nUzmi novac") : ("Ostavi novac"), "Izaberi", "Zatvori");
 }
 
 static stock Fac_Remove(playerid, slot, account_id, const name[])
@@ -673,9 +795,9 @@ static stock Fac_SetRank(playerid, slot, account_id, const name[], rank)
     new targetid = Account_FindOnlineByDbId(account_id);
     if (targetid != INVALID_PLAYER_ID && targetid != playerid)
     {
-        Msg_Info(targetid, "Lider %s vam je dao rank %d: %s.", Account_Name(playerid), rank, g_FacRankName[slot][rank - 1]);
+        Msg_Info(targetid, "Lider %s vam je dao rank %d: %s.", Account_Name(playerid), rank, Fac_RankTitle(slot, rank));
     }
-    Msg_Success(playerid, "%s je sada rank %d: %s.", name, rank, g_FacRankName[slot][rank - 1]);
+    Msg_Success(playerid, "%s je sada rank %d: %s.", name, rank, Fac_RankTitle(slot, rank));
 }
 
 // The name in the first column of a tab list row.
@@ -701,8 +823,6 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
             {
                 case FAC_ROW_INFO: Fac_ShowInfo(playerid, slot);
                 case FAC_ROW_MEMBERS: Fac_ShowMembers(playerid, slot);
-                case FAC_ROW_RANKS: if (Fac_IsLeader(playerid)) Fac_ShowRanks(playerid, slot);
-                case FAC_ROW_BUDGET: if (Fac_IsLeader(playerid)) Fac_ShowBudget(playerid, slot);
                 case FAC_ROW_LEAVE:
                 {
                     ShowPlayerDialog(playerid, DIALOG_FAC_LEAVE, DIALOG_STYLE_MSGBOX, "Napusti frakciju", "Da li sigurno napustate frakciju?", "Napusti", "Odustani");
@@ -788,73 +908,31 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
         case DIALOG_FAC_INFO_PLAIN:
         {
         }
-        case DIALOG_FAC_RANKS:
+        case DIALOG_FAC_SAFE:
         {
-            if (slot == -1 || !Fac_IsLeader(playerid))
+            if (!response || slot == -1 || !Fac_IsAtPoint(playerid, slot, FAC_POINT_SAFE))
             {
                 return true;
             }
-            if (!response || listitem < 0 || listitem >= FAC_RANKS)
-            {
-                Fac_ShowMenu(playerid);
-                return true;
-            }
-            g_FacRankPicked[playerid] = listitem;
-            new title[48];
-            format(title, sizeof(title), "Rank %d: %s", listitem + 1, g_FacRankName[slot][listitem]);
-            ShowPlayerDialog(playerid, DIALOG_FAC_RANK_INPUT, DIALOG_STYLE_INPUT, title, "Novo ime ranka (2-24 znaka):", "Postavi", "Nazad");
-        }
-        case DIALOG_FAC_RANK_INPUT:
-        {
-            if (slot == -1 || !Fac_IsLeader(playerid))
+            if (listitem == 1 && !Fac_IsLeader(playerid))
             {
                 return true;
             }
-            if (!response)
-            {
-                Fac_ShowRanks(playerid, slot);
-                return true;
-            }
-            new rank = g_FacRankPicked[playerid];
-            if (!Fac_IsValidText(inputtext, 2, FAC_RANK_LENGTH))
-            {
-                Msg_Error(playerid, "Ime ranka ima 2-%d znakova, bez { } %% ~ i |.", FAC_RANK_LENGTH);
-                Fac_ShowRanks(playerid, slot);
-                return true;
-            }
-            strcopy(g_FacRankName[slot][rank], inputtext, FAC_RANK_LENGTH + 1);
-            Fac_Save(slot);
-            Msg_Success(playerid, "Rank %d je izmenjen.", rank + 1);
-            Fac_ShowRanks(playerid, slot);
-        }
-        case DIALOG_FAC_BUDGET:
-        {
-            if (slot == -1 || !Fac_IsLeader(playerid))
-            {
-                return true;
-            }
-            if (!response)
-            {
-                Fac_ShowMenu(playerid);
-                return true;
-            }
-            g_FacBudgetIn[playerid] = listitem == 0;
-            ShowPlayerDialog(playerid, DIALOG_FAC_BUDGET_INPUT, DIALOG_STYLE_INPUT, "Budzet", listitem == 0 ? ("Koliko ostavljate (gotovina):") : ("Koliko podizete:"),
+            g_FacSafeDeposit[playerid] = listitem == 0;
+            ShowPlayerDialog(playerid, DIALOG_FAC_SAFE_INPUT, DIALOG_STYLE_INPUT, "Sef", listitem == 0 ? ("Koliko ostavljate (gotovina):") : ("Koliko uzimate:"),
                 "U redu", "Nazad");
         }
-        case DIALOG_FAC_BUDGET_INPUT:
+        case DIALOG_FAC_SAFE_INPUT:
         {
-            if (slot == -1 || !Fac_IsLeader(playerid))
+            if (slot == -1 || !Fac_IsAtPoint(playerid, slot, FAC_POINT_SAFE))
             {
                 return true;
             }
-            if (!response)
+            if (response)
             {
-                Fac_ShowBudget(playerid, slot);
-                return true;
+                Fac_MoveSafeMoney(playerid, slot, strval(inputtext));
             }
-            Fac_MoveBudget(playerid, slot, strval(inputtext));
-            Fac_ShowBudget(playerid, slot);
+            Fac_ShowSafe(playerid, slot);
         }
         case DIALOG_FAC_INVITE:
         {
@@ -914,20 +992,21 @@ static stock Fac_RefreshLooks(slot)
     }
 }
 
-static stock Fac_MoveBudget(playerid, slot, amount)
+// Every move is told to the whole faction, so the members see what the leader takes.
+static stock Fac_MoveSafeMoney(playerid, slot, amount)
 {
     if (amount < 1)
     {
         Msg_Error(playerid, "Unesite iznos veci od 0.");
         return;
     }
-    new reason[48];
-    format(reason, sizeof(reason), "budzet frakcije %s", g_Factions[slot][fcName]);
-    if (g_FacBudgetIn[playerid])
+    new reason[48], message[144];
+    format(reason, sizeof(reason), "sef frakcije %s", g_Factions[slot][fcName]);
+    if (g_FacSafeDeposit[playerid])
     {
         if (g_Factions[slot][fcBudget] + amount > FAC_BUDGET_MAX)
         {
-            Msg_Error(playerid, "Budzet moze imati najvise $%d.", FAC_BUDGET_MAX);
+            Msg_Error(playerid, "U sefu moze biti najvise $%d.", FAC_BUDGET_MAX);
             return;
         }
         if (!Money_Take(playerid, amount, reason))
@@ -935,21 +1014,26 @@ static stock Fac_MoveBudget(playerid, slot, amount)
             return;
         }
         g_Factions[slot][fcBudget] += amount;
-        Msg_Success(playerid, "Ostavili ste $%d u budzet. Budzet: $%d", amount, g_Factions[slot][fcBudget]);
+        format(message, sizeof(message), "[Sef] %s je ostavio $%d. U sefu: $%d", Account_Name(playerid), amount, g_Factions[slot][fcBudget]);
     }
     else
     {
+        if (!Fac_IsLeader(playerid))
+        {
+            return;
+        }
         if (amount > g_Factions[slot][fcBudget])
         {
-            Msg_Error(playerid, "U budzetu ima samo $%d.", g_Factions[slot][fcBudget]);
+            Msg_Error(playerid, "U sefu ima samo $%d.", g_Factions[slot][fcBudget]);
             return;
         }
         g_Factions[slot][fcBudget] -= amount;
         Money_GiveCash(playerid, amount, reason);
-        Msg_Success(playerid, "Podigli ste $%d iz budzeta. Budzet: $%d", amount, g_Factions[slot][fcBudget]);
+        format(message, sizeof(message), "[Sef] Lider %s je uzeo $%d. U sefu: $%d", Account_Name(playerid), amount, g_Factions[slot][fcBudget]);
     }
     Fac_Save(slot);
     Account_Save(playerid);
+    Fac_SendToMembers(slot, g_Factions[slot][fcColor], message);
 }
 
 static stock Fac_AnswerInvite(playerid, bool:accept)
@@ -971,7 +1055,7 @@ static stock Fac_AnswerInvite(playerid, bool:accept)
     }
     Fac_SetMember(playerid, faction_dbid, 1);
     new message[144];
-    format(message, sizeof(message), "[%s] %s je novi clan (rank 1: %s).", g_Factions[slot][fcName], Account_Name(playerid), g_FacRankName[slot][0]);
+    format(message, sizeof(message), "[%s] %s je novi clan (rank 1: %s).", g_Factions[slot][fcName], Account_Name(playerid), Fac_RankTitle(slot, 1));
     Fac_SendToMembers(slot, g_Factions[slot][fcColor], message);
     Msg_Success(playerid, "Postali ste clan frakcije %s. Meni: /frakcija", g_Factions[slot][fcName]);
 }
@@ -1125,7 +1209,7 @@ cmd:duty(playerid, params[])
         Msg_Error(playerid, "Duznost imaju samo clanovi legalnih frakcija.");
         return 1;
     }
-    if (!Fac_IsAtLocker(playerid, slot))
+    if (!Fac_IsAtPoint(playerid, slot, FAC_POINT_LOCKER))
     {
         Msg_Error(playerid, "Na duznost idete kod ormarica svoje frakcije.");
         return 1;
@@ -1145,6 +1229,117 @@ cmd:duty(playerid, params[])
     Fac_StartDuty(playerid);
     Chat_Action(playerid, "oblaci uniformu.");
     Msg_Success(playerid, "Na duznosti ste (%s, %s). Kraj: /duty kod ormarica.", g_Factions[slot][fcName], Fac_RankName(playerid));
+    return 1;
+}
+
+cmd:fsef(playerid, params[])
+{
+    new slot = Fac_Of(playerid);
+    if (slot == -1)
+    {
+        Msg_Error(playerid, "Niste u frakciji.");
+        return 1;
+    }
+    if (!Fac_IsAtPoint(playerid, slot, FAC_POINT_SAFE))
+    {
+        Msg_Error(playerid, "Sef vase frakcije je u sedistu (postavlja ga admin).");
+        return 1;
+    }
+    Fac_ShowSafe(playerid, slot);
+    return 1;
+}
+
+static stock Fac_CreateGates()
+{
+    for (new i = 0; i < sizeof(g_FacGates); i++)
+    {
+        g_FacGateObject[i] = CreateDynamicObject(g_FacGates[i][fgModel], g_FacGates[i][fgClosed][0], g_FacGates[i][fgClosed][1], g_FacGates[i][fgClosed][2],
+            g_FacGates[i][fgClosed][3], g_FacGates[i][fgClosed][4], g_FacGates[i][fgClosed][5], 0, 0, -1, 300.0, 300.0);
+    }
+}
+
+// The gate the player may open within reach; -1 when none.
+static stock Fac_GateInReach(playerid)
+{
+    new slot = Fac_Of(playerid), bool:admin = Staff_IsAdminOnDuty(playerid);
+    if ((slot == -1 && !admin) || GetPlayerInterior(playerid) != 0 || GetPlayerVirtualWorld(playerid) != 0)
+    {
+        return -1;
+    }
+    for (new i = 0; i < sizeof(g_FacGates); i++)
+    {
+        if ((admin || g_Factions[slot][fcType] == g_FacGates[i][fgType])
+            && IsPlayerInRangeOfPoint(playerid, FAC_GATE_RANGE, g_FacGates[i][fgClosed][0], g_FacGates[i][fgClosed][1], g_FacGates[i][fgClosed][2]))
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static stock Fac_MoveGate(gate, bool:open)
+{
+    new Float:pos[6];
+    for (new i = 0; i < 6; i++)
+    {
+        pos[i] = open ? g_FacGates[gate][fgOpen][i] : g_FacGates[gate][fgClosed][i];
+    }
+    MoveDynamicObject(g_FacGateObject[gate], pos[0], pos[1], pos[2], g_FacGates[gate][fgSpeed], pos[3], pos[4], pos[5]);
+}
+
+// A gate opened again while open just stays open longer.
+static stock bool:Fac_OpenGate(gate)
+{
+    new bool:was_open = g_FacGateTimer[gate] != 0;
+    if (was_open)
+    {
+        KillTimer(g_FacGateTimer[gate]);
+    }
+    else
+    {
+        Fac_MoveGate(gate, true);
+    }
+    g_FacGateTimer[gate] = SetTimerEx("Fac_CloseGate", FAC_GATE_OPEN_MS, false, "d", gate);
+    return !was_open;
+}
+
+forward Fac_CloseGate(gate);
+public Fac_CloseGate(gate)
+{
+    g_FacGateTimer[gate] = 0;
+    Fac_MoveGate(gate, false);
+    return 1;
+}
+
+static stock bool:Fac_UseGate(playerid)
+{
+    new gate = Fac_GateInReach(playerid);
+    if (gate == -1)
+    {
+        return false;
+    }
+    if (Fac_OpenGate(gate))
+    {
+        Chat_Action(playerid, "pritiska daljinski i kapija se otvara.");
+    }
+    return true;
+}
+
+// The horn opens the gate from the driver's seat, as in the reference mods.
+stock Fac_OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
+{
+    if ((newkeys & KEY_CROUCH) && !(oldkeys & KEY_CROUCH) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER)
+    {
+        Fac_UseGate(playerid);
+    }
+}
+
+cmd:kapija(playerid, params[])
+{
+    if (!Fac_UseGate(playerid))
+    {
+        Msg_Error(playerid, "U blizini nema kapije vase frakcije.");
+    }
     return 1;
 }
 
@@ -1225,7 +1420,9 @@ static const g_FacEditMenu[][E_MENU_ITEM] =
     { ADMIN_LEVEL_HEAD, "Boja", "izmenifrakciju %s boja", "Boja u obliku RRGGBB (npr. 2641FE):" },
     { ADMIN_LEVEL_HEAD, "Ormaric ovde (gde stojite)", "izmenifrakciju %s ormaric", "" },
     { ADMIN_LEVEL_HEAD, "Idi do ormarica", "izmenifrakciju %s idi", "" },
-    { ADMIN_LEVEL_HEAD, "Budzet (postavi iznos)", "izmenifrakciju %s budzet", "Novi iznos budzeta:" },
+    { ADMIN_LEVEL_HEAD, "Sef ovde (gde stojite)", "izmenifrakciju %s sef", "" },
+    { ADMIN_LEVEL_HEAD, "Idi do sefa", "izmenifrakciju %s idisef", "" },
+    { ADMIN_LEVEL_HEAD, "Novac u sefu (postavi iznos)", "izmenifrakciju %s budzet", "Novi iznos u sefu:" },
     { ADMIN_LEVEL_HEAD, "Obrisi frakciju", "izmenifrakciju %s obrisi", "" }
 };
 
@@ -1333,7 +1530,15 @@ static stock Fac_Delete(slot)
     mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `factions` WHERE `id` = %d", dbid);
     mysql_tquery(g_SQL, query);
     g_Factions[slot][fcUsed] = false;
-    Fac_RefreshLocker(slot);
+    Fac_RefreshPoints(slot);
+}
+
+static stock Fac_SetPointHere(playerid, slot, E_FAC_POINT_KIND:kind)
+{
+    GetPlayerPos(playerid, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
+    g_FacPoint[slot][kind][fpInterior] = GetPlayerInterior(playerid);
+    g_FacPoint[slot][kind][fpWorld] = GetPlayerVirtualWorld(playerid);
+    g_FacPoint[slot][kind][fpSet] = true;
 }
 
 cmd:izmenifrakciju(playerid, params[])
@@ -1398,34 +1603,33 @@ cmd:izmenifrakciju(playerid, params[])
         g_Factions[slot][fcColor] = (color << 8) | 0xFF;
         format(details, sizeof(details), "frakcija %d: boja %s", dbid, value);
     }
-    else if (!strcmp(option, "ormaric", true))
+    else if (!strcmp(option, "ormaric", true) || !strcmp(option, "sef", true))
     {
-        GetPlayerPos(playerid, g_Factions[slot][fcLockerX], g_Factions[slot][fcLockerY], g_Factions[slot][fcLockerZ]);
-        g_Factions[slot][fcLockerInterior] = GetPlayerInterior(playerid);
-        g_Factions[slot][fcLockerWorld] = GetPlayerVirtualWorld(playerid);
-        g_Factions[slot][fcHasLocker] = true;
-        format(details, sizeof(details), "frakcija %d: ormaric postavljen", dbid);
+        new E_FAC_POINT_KIND:kind = option[0] == 's' || option[0] == 'S' ? FAC_POINT_SAFE : FAC_POINT_LOCKER;
+        Fac_SetPointHere(playerid, slot, kind);
+        format(details, sizeof(details), "frakcija %d: %s postavljen", dbid, kind == FAC_POINT_SAFE ? ("sef") : ("ormaric"));
     }
-    else if (!strcmp(option, "idi", true))
+    else if (!strcmp(option, "idi", true) || !strcmp(option, "idisef", true))
     {
-        if (!g_Factions[slot][fcHasLocker])
+        new E_FAC_POINT_KIND:kind = strlen(option) > 3 ? FAC_POINT_SAFE : FAC_POINT_LOCKER;
+        if (!g_FacPoint[slot][kind][fpSet])
         {
-            Msg_Error(playerid, "Ormaric nije postavljen.");
+            Msg_Error(playerid, "%s nije postavljen.", kind == FAC_POINT_SAFE ? ("Sef") : ("Ormaric"));
             return 1;
         }
-        Staff_TeleportTo(playerid, g_Factions[slot][fcLockerX], g_Factions[slot][fcLockerY], g_Factions[slot][fcLockerZ], g_Factions[slot][fcLockerInterior],
-            g_Factions[slot][fcLockerWorld]);
+        Staff_TeleportTo(playerid, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ], g_FacPoint[slot][kind][fpInterior],
+            g_FacPoint[slot][kind][fpWorld]);
         return 1;
     }
     else if (!strcmp(option, "budzet", true))
     {
         if (isnull(value) || number < 0 || number > FAC_BUDGET_MAX)
         {
-            Msg_Error(playerid, "Budzet je od 0 do $%d.", FAC_BUDGET_MAX);
+            Msg_Error(playerid, "U sefu moze biti od 0 do $%d.", FAC_BUDGET_MAX);
             return 1;
         }
         g_Factions[slot][fcBudget] = number;
-        format(details, sizeof(details), "frakcija %d: budzet $%d", dbid, number);
+        format(details, sizeof(details), "frakcija %d: u sefu $%d", dbid, number);
     }
     else if (!strcmp(option, "obrisi", true))
     {
@@ -1441,7 +1645,7 @@ cmd:izmenifrakciju(playerid, params[])
         return 1;
     }
     Fac_Save(slot);
-    Fac_RefreshLocker(slot);
+    Fac_RefreshPoints(slot);
     Fac_RefreshLooks(slot);
     for (new v = 1; v < MAX_VEHICLES; v++)
     {
@@ -1467,8 +1671,8 @@ static stock Fac_AdminSet(playerid, targetid, faction_dbid, rank)
     }
     else
     {
-        format(details, sizeof(details), "frakcija %s, rank %d (%s)", g_Factions[slot][fcName], rank, g_FacRankName[slot][rank - 1]);
-        Msg_Info(targetid, "Admin %s vas je postavio u frakciju %s, rank %d: %s.", Account_Name(playerid), g_Factions[slot][fcName], rank, g_FacRankName[slot][rank - 1]);
+        format(details, sizeof(details), "frakcija %s, rank %d (%s)", g_Factions[slot][fcName], rank, Fac_RankTitle(slot, rank));
+        Msg_Info(targetid, "Admin %s vas je postavio u frakciju %s, rank %d: %s.", Account_Name(playerid), g_Factions[slot][fcName], rank, Fac_RankTitle(slot, rank));
     }
     Staff_Log(playerid, "setfaction", targetid, details);
     Msg_Admin(playerid, "%s: %s.", Account_Name(targetid), details);
@@ -1549,25 +1753,31 @@ cmd:fvozilo(playerid, params[])
         Msg_Error(playerid, "Vozilo frakcije mora biti napolju.");
         return 1;
     }
-    new Float:x, Float:y, Float:z, Float:a, vdbid = Utils_FreeDbId("Fac_FindVehicleByDbId");
+    new Float:x, Float:y, Float:z, Float:a;
     GetPlayerPos(playerid, x, y, z);
     GetPlayerFacingAngle(playerid, a);
-    new vehicleid = Fac_SpawnVehicle(vdbid, slot, model, x, y, z + 1.0, a, color1, color2);
+    new vehicleid = Fac_AddVehicle(slot, model, x, y, z + 1.0, a, color1, color2);
     if (vehicleid == INVALID_VEHICLE_ID)
     {
         Msg_Error(playerid, "Vozilo nije moguce napraviti.");
         return 1;
     }
-    new query[256];
-    mysql_format(g_SQL, query, sizeof(query),
-        "INSERT INTO `faction_vehicles` (`id`, `faction_id`, `model`, `x`, `y`, `z`, `a`, `color1`, `color2`) VALUES (%d, %d, %d, %f, %f, %f, %f, %d, %d)",
-        vdbid, dbid, model, x, y, z + 1.0, a, color1, color2);
-    mysql_tquery(g_SQL, query);
     new details[80];
-    format(details, sizeof(details), "vozilo frakcije %d: model %d, %s", vdbid, model, g_Factions[slot][fcName]);
+    format(details, sizeof(details), "vozilo frakcije %d: model %d, %s", g_FacVehicleDbId[vehicleid], model, g_Factions[slot][fcName]);
     Staff_Log(playerid, "faction_vehicle", INVALID_PLAYER_ID, details);
-    Msg_Admin(playerid, "Napravljeno je %s. Brisanje: /obrisifvozilo u njemu.", details);
+    Msg_Admin(playerid, "Napravljeno je %s (ID %d). Drugo mesto ili brisanje: /izmenivozilo %d", details, vehicleid, vehicleid);
     return 1;
+}
+
+static stock Fac_DeleteVehicle(playerid, vehicleid)
+{
+    new query[96], details[80], vdbid = g_FacVehicleDbId[vehicleid];
+    format(details, sizeof(details), "vozilo frakcije %d obrisano (%s)", vdbid, g_Factions[g_FacVehicle[vehicleid]][fcName]);
+    mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `faction_vehicles` WHERE `id` = %d", vdbid);
+    mysql_tquery(g_SQL, query);
+    Fac_DestroyVehicle(vehicleid);
+    Staff_Log(playerid, "faction_vehicle", INVALID_PLAYER_ID, details);
+    Msg_Admin(playerid, "Obrisano je %s.", details);
 }
 
 cmd:obrisifvozilo(playerid, params[])
@@ -1577,17 +1787,80 @@ cmd:obrisifvozilo(playerid, params[])
         return 1;
     }
     new vehicleid = GetPlayerVehicleID(playerid);
-    if (vehicleid == 0 || g_FacVehicle[vehicleid] == -1)
+    if (!Fac_IsVehicle(vehicleid))
     {
-        Msg_Error(playerid, "Sedite u vozilo frakcije koje brisete.");
+        Msg_Error(playerid, "Sedite u vozilo frakcije koje brisete (ili /izmenivozilo [id] obrisi).");
         return 1;
     }
-    new query[96], details[80], vdbid = g_FacVehicleDbId[vehicleid];
-    format(details, sizeof(details), "vozilo frakcije %d obrisano (%s)", vdbid, g_Factions[g_FacVehicle[vehicleid]][fcName]);
-    mysql_format(g_SQL, query, sizeof(query), "DELETE FROM `faction_vehicles` WHERE `id` = %d", vdbid);
-    mysql_tquery(g_SQL, query);
-    Fac_DestroyVehicle(vehicleid);
-    Staff_Log(playerid, "faction_vehicle", INVALID_PLAYER_ID, details);
-    Msg_Admin(playerid, "Obrisano je %s.", details);
+    Fac_DeleteVehicle(playerid, vehicleid);
     return 1;
+}
+
+static const g_FacVehEditMenu[][E_MENU_ITEM] =
+{
+    { ADMIN_LEVEL_HEAD, "Parking: tamo gde vozilo sada stoji", "izmenivozilo %s parking", "" },
+    { ADMIN_LEVEL_HEAD, "Boja", "izmenivozilo %s boja", "Dve boje (0-255), npr: 0 1" },
+    { ADMIN_LEVEL_TRIAL, "Teleport do vozila", "gotoveh %s", "" },
+    { ADMIN_LEVEL_ADMIN, "Dovedi vozilo", "getveh %s", "" },
+    { ADMIN_LEVEL_ADMIN, "Vrati na parking", "respawnveh %s", "" },
+    { ADMIN_LEVEL_HEAD, "Obrisi zauvek", "izmenivozilo %s obrisi", "Upisite DA za potvrdu:" }
+};
+
+// /izmenivozilo for a faction vehicle: its spot, colours and deletion.
+stock Fac_EditVehicle(playerid, vehicleid, const option[], const value[])
+{
+    new slot = g_FacVehicle[vehicleid];
+    if (isnull(option))
+    {
+        new title[64], subject[8];
+        format(title, sizeof(title), "%s, vozilo frakcije %s", Veh_ModelName(GetVehicleModel(vehicleid)), g_Factions[slot][fcName]);
+        valstr(subject, vehicleid);
+        Menu_Show(playerid, title, g_FacVehEditMenu, sizeof(g_FacVehEditMenu), subject);
+        return;
+    }
+    if (!Staff_CheckAdmin(playerid, ADMIN_LEVEL_HEAD))
+    {
+        return;
+    }
+    new color1, color2, details[80];
+    GetVehicleColours(vehicleid, color1, color2);
+    if (!strcmp(option, "parking", true))
+    {
+        Fac_SaveVehicleSpawn(vehicleid, color1, color2);
+        strcopy(details, "parking tamo gde sada stoji");
+    }
+    else if (!strcmp(option, "boja", true))
+    {
+        if (sscanf(value, "dd", color1, color2) || color1 < 0 || color1 > 255 || color2 < 0 || color2 > 255)
+        {
+            Msg_Error(playerid, "Upisite dve boje od 0 do 255.");
+            return;
+        }
+        new Float:x, Float:y, Float:z, Float:a, query[128];
+        ChangeVehicleColours(vehicleid, color1, color2);
+        GetVehicleSpawnInfo(vehicleid, x, y, z, a);
+        SetVehicleSpawnInfo(vehicleid, GetVehicleModel(vehicleid), x, y, z, a, color1, color2);
+        mysql_format(g_SQL, query, sizeof(query), "UPDATE `faction_vehicles` SET `color1` = %d, `color2` = %d WHERE `id` = %d", color1, color2, g_FacVehicleDbId[vehicleid]);
+        mysql_tquery(g_SQL, query);
+        format(details, sizeof(details), "boja %d %d", color1, color2);
+    }
+    else if (!strcmp(option, "obrisi", true))
+    {
+        if (isnull(value) || strcmp(value, "DA", true))
+        {
+            Msg_Error(playerid, "Nije potvrdjeno (upisite DA).");
+            return;
+        }
+        Fac_DeleteVehicle(playerid, vehicleid);
+        return;
+    }
+    else
+    {
+        Msg_Error(playerid, "Opcije za vozilo frakcije: parking, boja, obrisi.");
+        return;
+    }
+    new log[120];
+    format(log, sizeof(log), "vozilo frakcije %d (%s): %s", g_FacVehicleDbId[vehicleid], g_Factions[slot][fcName], details);
+    Staff_Log(playerid, "faction_vehicle", INVALID_PLAYER_ID, log);
+    Msg_Admin(playerid, "Vozilo %d: %s.", vehicleid, details);
 }

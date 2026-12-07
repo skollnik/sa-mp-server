@@ -4,8 +4,11 @@
 #define FAC_RANK_LENGTH         (24)
 #define MAX_FAC_VEHICLES        (150)
 #define MAX_FAC_LISTED          (60)
-#define FAC_LOCKER_RADIUS       (2.5)
+#define FAC_POINT_RADIUS        (2.5)
 #define FAC_LOCKER_PICKUP       (1275)
+#define FAC_SAFE_PICKUP         (1274)
+#define FAC_GATE_RANGE          (15.0)
+#define FAC_GATE_OPEN_MS        (10000)
 #define FAC_VEHICLE_RESPAWN_S   (600)
 #define FAC_INVITE_SECONDS      (60)
 // A legal faction pays on payday only to members who were on duty this long since the last one.
@@ -31,7 +34,8 @@ new const g_FacTypeNames[E_FAC_TYPE][] =
 // Pay per rank on payday for legal factions, from the state until the government keeps a budget.
 new const g_FacPay[FAC_RANKS] = { 1000, 1400, 1800, 2200, 2600, 3000 };
 
-new const g_FacDefaultRanks[E_FAC_TYPE][FAC_RANKS][FAC_RANK_LENGTH + 1] =
+// Rank names are fixed by the faction type, as in the reference mods; leaders do not rename them.
+new const g_FacRankNames[E_FAC_TYPE][FAC_RANKS][FAC_RANK_LENGTH + 1] =
 {
     { "Kadet", "Policajac", "Narednik", "Porucnik", "Kapetan", "Nacelnik" },
     { "Pripravnik", "Bolnicar", "Med. tehnicar", "Lekar", "Specijalista", "Direktor" },
@@ -66,19 +70,41 @@ enum E_FACTION
     fcName[FAC_NAME_LENGTH + 1],
     E_FAC_TYPE:fcType,
     fcColor,
+    // The money in the faction's safe.
     fcBudget,
-    bool:fcHasLocker,
-    Float:fcLockerX,
-    Float:fcLockerY,
-    Float:fcLockerZ,
-    fcLockerInterior,
-    fcLockerWorld,
-    STREAMER_TAG_PICKUP:fcLockerPickup,
-    STREAMER_TAG_3D_TEXT_LABEL:fcLockerLabel
+    // The default factions get their vehicles from the reference mods once; the flag keeps deleted ones from coming back.
+    bool:fcPresetDone
 }
 
 new g_Factions[MAX_FACTIONS][E_FACTION];
-new g_FacRankName[MAX_FACTIONS][FAC_RANKS][FAC_RANK_LENGTH + 1];
+
+// Spots an admin places in the headquarters; each has a pickup and a label.
+enum E_FAC_POINT_KIND
+{
+    FAC_POINT_LOCKER,
+    FAC_POINT_SAFE
+}
+
+enum E_FAC_POINT
+{
+    bool:fpSet,
+    Float:fpX,
+    Float:fpY,
+    Float:fpZ,
+    fpInterior,
+    fpWorld,
+    STREAMER_TAG_PICKUP:fpPickup,
+    STREAMER_TAG_3D_TEXT_LABEL:fpLabel
+}
+
+// The DB columns of a point are its prefix with _set, _x, _y, _z, _interior and _world.
+new const g_FacPointColumn[E_FAC_POINT_KIND][] = { "locker", "safe" };
+
+new g_FacPoint[MAX_FACTIONS][E_FAC_POINT_KIND][E_FAC_POINT];
+
+// The faction slot of each faction vehicle, -1 for other vehicles; declared here so the vehicle module sees them.
+new g_FacVehicle[MAX_VEHICLES] = { -1, ... };
+new g_FacVehicleDbId[MAX_VEHICLES];
 
 forward bool:Fac_IsOnDuty(playerid);
 forward bool:Fac_IsVehicle(vehicleid);

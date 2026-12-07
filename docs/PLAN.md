@@ -115,7 +115,7 @@ Pitanja koja moraju da se reše pre faze kojoj pripadaju:
 
 | Faza | Pitanje |
 |------|---------|
-| ✅ 5 | Taksi: posao, kao u referentnim modovima (odluka 05.12.2026.) |
+| ✅ 5 | Taksi: frakcija (odluka 07.12.2026.; ranije je bio posao) |
 
 ---
 
@@ -234,4 +234,4 @@ Questions that must be answered before the phase they belong to:
 
 | Phase | Question |
 |-------|----------|
-| ✅ 5 | Taxi: a job, as in the reference mods (decided 2026-12-05) |
+| ✅ 5 | Taxi: a faction (decided 2026-12-07; it was a job before) |

@@ -162,9 +162,19 @@ cmd:izmenivozilo(playerid, params[])
         return 1;
     }
     new vehicleid, option[16], value[32];
-    if (sscanf(params, "dS()[16]S()[32]", vehicleid, option, value) || vehicleid < 1 || vehicleid >= MAX_VEHICLES || g_VehSlotOf[vehicleid] == -1)
+    if (sscanf(params, "dS()[16]S()[32]", vehicleid, option, value) || vehicleid < 1 || vehicleid >= MAX_VEHICLES)
     {
-        Msg_Usage(playerid, "/izmenivozilo [id vozila] (meni za licno vozilo; ID se vidi sa /vinfo)");
+        Msg_Usage(playerid, "/izmenivozilo [id vozila] (meni za licno vozilo ili vozilo frakcije; ID se vidi sa /vinfo)");
+        return 1;
+    }
+    if (Fac_IsVehicle(vehicleid))
+    {
+        Fac_EditVehicle(playerid, vehicleid, option, value);
+        return 1;
+    }
+    if (g_VehSlotOf[vehicleid] == -1)
+    {
+        Msg_Error(playerid, "Vozilo %d nije licno ni vozilo frakcije (vrsta: /vinfo %d).", vehicleid, vehicleid);
         return 1;
     }
     new slot = g_VehSlotOf[vehicleid];
@@ -421,6 +431,11 @@ cmd:vinfo(playerid, params[])
     else if (g_JobVehicle[vehicleid] != JOB_NONE)
     {
         Staff_InfoRow(body, sizeof(body), "Vrsta", "vozilo posla");
+    }
+    else if (Fac_IsVehicle(vehicleid))
+    {
+        format(value, sizeof(value), "vozilo frakcije %s (broj u bazi %d; meni: /izmenivozilo %d)", g_Factions[g_FacVehicle[vehicleid]][fcName], g_FacVehicleDbId[vehicleid], vehicleid);
+        Staff_InfoRow(body, sizeof(body), "Vrsta", value);
     }
     new title[48];
     format(title, sizeof(title), "Vozilo %d - podaci", vehicleid);

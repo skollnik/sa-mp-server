@@ -450,6 +450,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
     {
         Fuel_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         Staff_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
+        Fac_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         if (!Veh_OnPlayerKeyStateChange(playerid, newkeys, oldkeys) && !Inv_OnPlayerKeyStateChange(playerid, newkeys, oldkeys))
         {
             Door_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
