@@ -695,6 +695,27 @@ stock Fac_OnPlayerStateChange(playerid, PLAYER_STATE:newstate)
     Msg_Error(playerid, "Ovo vozilo voze samo clanovi frakcije %s.", g_Factions[g_FacVehicle[vehicleid]][fcName]);
 }
 
+// F at a faction vehicle with someone at the wheel pulls them out: a taxi driver lost the shift that way to the passenger
+// who called him. The attempt is stopped where the player stands; passengers get in with G.
+stock Fac_OnPlayerEnterVehicle(playerid, vehicleid, bool:ispassenger)
+{
+    if (ispassenger || !Fac_IsVehicle(vehicleid))
+    {
+        return;
+    }
+    for (new i = 0; i < MAX_PLAYERS; i++)
+    {
+        if (i != playerid && IsPlayerConnected(i) && GetPlayerVehicleID(i) == vehicleid && GetPlayerState(i) == PLAYER_STATE_DRIVER)
+        {
+            new Float:x, Float:y, Float:z;
+            GetPlayerPos(playerid, x, y, z);
+            AC_SetPlayerPos(playerid, x, y, z);
+            Msg_Info(playerid, "Za volanom vec neko sedi; kao putnik ulazite sa G.");
+            return;
+        }
+    }
+}
+
 stock Fac_OnVehicleSpawn(vehicleid)
 {
     if (g_FacVehicle[vehicleid] != -1)

@@ -344,6 +344,7 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Spam poziva na 444 | ✅ | Jedan poziv u minutu po igraču, do 64 slova; poziv važi 10 min i prihvata ga samo jedan taksista |
 | Obrisana unapred postavljena vozila se vraćaju posle restarta | ✅ | Frakcija pamti da je vozila već dobila (`preset_done`), pa se dodaju samo jednom |
 | Ne-član vozi vozilo frakcije | ✅ | Izbacuje se iz vozila i ne može da upali motor; admin na dužnosti ga može pomeriti |
+| Igrač pritisne F na vozilu frakcije i izbaci vozača (otmica) | ✅ | Ulazak za volan se zaustavlja kad neko već vozi; putnici ulaze sa G (ranije je putnik tako prekinuo smenu taksisti) |
 | Član van dužnosti koristi vozilo frakcije za svoje stvari | ⚠️ | Izbor vlasnika; vozilo nosi natpis frakcije, pa se vidi čije je, a lider može da izbaci člana |
 | Boja frakcije veća od 0x7FFFFFFF se izgubi u bazi | ✅ | Kolona je obična INT (Pawn čuva boje kao broj sa znakom); frakcija sa bojom 0 dobija boju svog tipa |
 | Prodaja artikla koga firma nema | ✅ | Svaki artikal ima svoje stanje; meni pokazuje "ima N" ili "nema", a kupovina bez stanja se odbija i vlasnik dobija poruku |
@@ -749,6 +750,7 @@ Every new system or change goes through these questions, against all existing sy
 | Spamming the 444 call | ✅ | One call a minute per player, up to 64 letters; a call lasts 10 min and only one driver takes it |
 | Deleted preset vehicles come back after a restart | ✅ | The faction remembers it got them (`preset_done`), so they are added only once |
 | A non-member drives a faction vehicle | ✅ | Removed from the vehicle and cannot start the engine; an admin on duty may move it |
+| A player presses F at a faction vehicle and pulls the driver out (carjacking) | ✅ | Getting in at the wheel is stopped when someone already drives; passengers use G (a passenger once ended a taxi driver's shift that way) |
 | A member off duty uses a faction vehicle for private things | ⚠️ | The owner's pick; the vehicle carries the faction label, so it is clear whose it is, and the leader can remove the member |
 | A faction colour above 0x7FFFFFFF is lost in the DB | ✅ | The column is a plain INT (Pawn keeps colours signed); a faction with colour 0 gets its type's |
 | Selling an item the business does not have | ✅ | Each item has its own stock; the menu shows "ima N" or "nema", a purchase without stock is refused and the owner is told |

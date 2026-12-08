@@ -343,6 +343,12 @@ public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
     return 1;
 }
 
+public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger)
+{
+    Fac_OnPlayerEnterVehicle(playerid, vehicleid, bool:ispassenger);
+    return 1;
+}
+
 public OnPlayerExitVehicle(playerid, vehicleid)
 {
     Veh_OnPlayerExitVehicle(playerid, vehicleid);

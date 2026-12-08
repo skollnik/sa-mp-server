@@ -88,7 +88,8 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 - [ ] LIC-3: dozvola za oružje, INV-3: oružje kao predmet
 - [ ] EMS-1 – EMS-3: hitna i vatrogasci
 - [ ] VEH-10, VEH-11: frakcijska vozila, pauk
-- [ ] GOV-1, GOV-2: vlada
+- [x] GOV-1: vlada (gradska kasa, porez, `/gov`; 08.12.2026.)
+- [ ] GOV-2: sud i advokati
 - [ ] NEWS-1, ARMY-1: novinari, vojska (TAXI-1 urađen 08.12.2026.)
 
 ### Faza 6: Kriminal
@@ -207,7 +208,8 @@ Goal: a player can register, create a character, play and quit, and everything i
 - [ ] LIC-3: weapon license, INV-3: weapons as items
 - [ ] EMS-1 – EMS-3: medical and fire
 - [ ] VEH-10, VEH-11: faction vehicles, impound
-- [ ] GOV-1, GOV-2: government
+- [x] GOV-1: government (city budget, tax, `/gov`; 2026-12-08)
+- [ ] GOV-2: court and lawyers
 - [ ] NEWS-1, ARMY-1: news, army (TAXI-1 done 2026-12-08)
 
 ### Phase 6: Crime
