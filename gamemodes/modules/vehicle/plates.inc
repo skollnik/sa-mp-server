@@ -169,10 +169,12 @@ public OnPlateChecked(playerid, race, dbid, purpose, const plate[])
 
     new reason[48];
     format(reason, sizeof(reason), "tablice %s (vozilo %d)", plate, dbid);
-    if (!Money_Take(playerid, Plate_Price(playerid, kind), reason))
+    new price = Plate_Price(playerid, kind);
+    if (!Money_Take(playerid, price, reason))
     {
         return 1;
     }
+    City_AddIncome(price);
     strcopy(g_Veh[slot][vPendingPlate], plate, VEH_PLATE_LENGTH);
     new query[128];
     mysql_format(g_SQL, query, sizeof(query), "UPDATE `vehicles` SET `pending_plate` = '%e' WHERE `id` = %d", plate, dbid);

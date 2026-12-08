@@ -126,7 +126,7 @@ cmd:fare(playerid, params[])
     g_TaxiEarned[playerid] = 0;
     format(label, sizeof(label), "[%s]\nVoznja: $%d", g_Factions[slot][fcName], fare);
     Veh_SetLabel(vehicleid, label, g_Factions[slot][fcColor]);
-    format(message, sizeof(message), "[Taksi] Taksista %s je na duznosti, voznja $%d. Poziv: /pozovi 444 [gde ste]", Account_Name(playerid), fare);
+    format(message, sizeof(message), "[Taxi] Taksista %s je na duznosti, voznja $%d. Poziv: /pozovi 444 [gde ste]", Account_Name(playerid), fare);
     Chat_SendToAll(g_Factions[slot][fcColor], message);
     return 1;
 }

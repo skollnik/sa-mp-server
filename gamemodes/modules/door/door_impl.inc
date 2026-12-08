@@ -156,7 +156,14 @@ stock Door_SetInside(slot, playerid)
 {
     Door_GetPlayerSpot(playerid, g_Doors[slot][dInX], g_Doors[slot][dInY], g_Doors[slot][dInZ], g_Doors[slot][dInA]);
     g_Doors[slot][dInInterior] = GetPlayerInterior(playerid);
-    if (!g_Doors[slot][dHasExit])
+    // An exit set inside another door's interior shares it (a roof door into the station); otherwise the door gets its own world,
+    // which once sent the admin into an empty copy of the station without its main exit.
+    new world = GetPlayerVirtualWorld(playerid);
+    if (world != 0)
+    {
+        g_Doors[slot][dInWorld] = world;
+    }
+    else if (!g_Doors[slot][dHasExit])
     {
         g_Doors[slot][dInWorld] = DOOR_WORLD_BASE + g_Doors[slot][dDbId];
     }

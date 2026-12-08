@@ -208,6 +208,7 @@ stock bool:Fine_OnDialogResponse(playerid, dialogid, response)
     {
         return true;
     }
+    City_AddIncome(total);
     new query[192];
     mysql_format(g_SQL, query, sizeof(query), "UPDATE `fines` SET `paid_at` = NOW() WHERE `account_id` = %d AND `paid_at` IS NULL AND `id` <= %d",
         g_Player[playerid][pDbId], g_FineShownMaxId[playerid]);

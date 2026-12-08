@@ -35,6 +35,7 @@ stock bool:CityHall_OnDialogResponse(playerid, dialogid, response, listitem)
         {
             return true;
         }
+        City_AddIncome(ID_CARD_PRICE);
         g_Player[playerid][pHasIdCard] = true;
         Account_Save(playerid);
         Msg_Success(playerid, "Izvadili ste licnu kartu za $%d. Pokazujete je sa /licna [id].", ID_CARD_PRICE);

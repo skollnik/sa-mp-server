@@ -122,6 +122,7 @@
 #include "modules/job/trucker.inc"
 #include "modules/faction/faction.inc"
 #include "modules/faction/taxi.inc"
+#include "modules/faction/government.inc"
 #include "modules/house/house.inc"
 #include "modules/house/house_safe.inc"
 #include "modules/house/house_room.inc"
@@ -190,6 +191,7 @@ public OnGameModeInit()
     Mech_Init();
     Truck_Init();
     Fac_Init();
+    City_Init();
     House_Init();
     Biz_Init();
     Rent_Init();

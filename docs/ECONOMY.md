@@ -16,6 +16,7 @@
 | Stručni poslovi (mehaničar, kamiondžija...) | ~$1.200–2.000 po satu |
 | Kamiondžija po turi (skill 1; svaki nivo +10%, do +40%) | po LS-u $200, Las Venturas $450, San Fierro $550 (admin menja, `/ture`) |
 | Plata u legalnoj frakciji (payday, uz bar 15 min dužnosti od prošle plate) | $1.000 / 1.400 / 1.800 / 2.200 / 2.600 / $3.000 po ranku 1–6; bande i mafije nemaju platu |
+| Gradska kasa | Prima porez na kuće i firme, kazne sa kamera, ličnu kartu, dozvole, registraciju i tablice; isplaćuje plate legalnih frakcija (bez novca u kasi nema plate); početno .000; porez 50–150% osnovice po izboru gradonačelnika |
 | Sef frakcije | Novac ostavljaju članovi, uzima samo lider; država ništa ne dodaje |
 | Taksi | Putnik plaća vozaču cenu koju vozač postavi (–200) kad uđe; plate od države nema |
 | Socijalna pomoć, nezaposleni (payday) | $100 |
@@ -191,6 +192,7 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 | Skilled jobs (mechanic, trucker...) | ~$1,200–2,000 per hour |
 | Trucker per tour (skill 1; each level +10%, up to +40%) | around LS $200, Las Venturas $450, San Fierro $550 (admins change it, `/ture`) |
 | Legal faction salary (payday, with at least 15 min on duty since the last one) | $1,000 / 1,400 / 1,800 / 2,200 / 2,600 / $3,000 by rank 1–6; gangs and mafias get none |
+| City budget | Takes the house and business tax, camera fines, the ID card, licenses, registration and plates; pays the legal factions' salaries (no money in it, no salary); starts at ,000; tax 50–150% of the base as the mayor picks |
 | Faction safe | Members leave money, only the leader takes it; the state adds nothing |
 | Taxi | The passenger pays the driver the price the driver sets (–200) on getting in; no state salary |
 | Welfare, unemployed (payday) | $100 |

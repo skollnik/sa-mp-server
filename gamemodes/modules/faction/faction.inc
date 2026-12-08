@@ -98,6 +98,12 @@ static stock bool:Fac_IsLegal(slot)
     return g_Factions[slot][fcType] <= FAC_TYPE_ARMY;
 }
 
+// The legal factions and the taxi have a locker, duty and a uniform; the taxi gets no salary or radio.
+static stock bool:Fac_HasDuty(slot)
+{
+    return Fac_IsLegal(slot) || g_Factions[slot][fcType] == FAC_TYPE_TAXI;
+}
+
 stock Fac_Of(playerid)
 {
     return g_PlayerFac[playerid] != 0 ? Fac_FindSlotByDbId(g_PlayerFac[playerid]) : -1;
@@ -228,7 +234,7 @@ public OnFactionsLoaded()
 forward OnTaxiFactionChecked();
 public OnTaxiFactionChecked()
 {
-    if (cache_num_rows() == 0 && Fac_Create(FAC_TYPE_TAXI, "Taksi", true) != -1)
+    if (cache_num_rows() == 0 && Fac_Create(FAC_TYPE_TAXI, "Taxi", true) != -1)
     {
         mysql_tquery(g_SQL, "INSERT INTO `server_vars` (`name`, `value`) VALUES ('taxi_faction_v1', 1)");
         print("[FACTIONS] Taxi faction created.");
@@ -333,7 +339,7 @@ static stock Fac_RefreshPoint(slot, E_FAC_POINT_KIND:kind)
         world = g_FacPoint[slot][kind][fpWorld], interior = g_FacPoint[slot][kind][fpInterior];
     if (kind == FAC_POINT_LOCKER)
     {
-        format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName], Fac_IsLegal(slot) ? ("/duty") : ("/frakcija"));
+        format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName], Fac_HasDuty(slot) ? ("/duty") : ("/frakcija"));
         g_FacPoint[slot][kind][fpPickup] = CreateDynamicPickup(FAC_LOCKER_PICKUP, 1, x, y, z, world, interior);
         z += 0.6;
     }
@@ -667,6 +673,11 @@ stock Fac_OnPayday(playerid)
         return;
     }
     new pay = g_FacPay[g_PlayerFacRank[playerid] - 1], reason[48];
+    if (!City_Spend(pay))
+    {
+        SendClientMessage(playerid, COLOR_WHITE, "Plata frakcije ($%d): " C_RED "gradska kasa nema dovoljno novca" C_WHITE " ($%d), plata nije isplacena.", pay, City_Budget());
+        return;
+    }
     format(reason, sizeof(reason), "plata frakcije %s", g_Factions[slot][fcName]);
     Money_PayToBank(playerid, pay, reason);
     SendClientMessage(playerid, COLOR_WHITE, "Plata frakcije (%s, %s): " C_GREEN "$%d" C_WHITE " (na duznosti %d min).", g_Factions[slot][fcName], Fac_RankName(playerid), pay, seconds / 60);
@@ -1256,9 +1267,9 @@ cmd:lideri(playerid, params[])
 cmd:duty(playerid, params[])
 {
     new slot = Fac_Of(playerid);
-    if (slot == -1 || !Fac_IsLegal(slot))
+    if (slot == -1 || !Fac_HasDuty(slot))
     {
-        Msg_Error(playerid, "Duznost imaju samo clanovi legalnih frakcija.");
+        Msg_Error(playerid, "Duznost imaju clanovi legalnih frakcija i taksija.");
         return 1;
     }
     if (!Fac_IsAtPoint(playerid, slot, FAC_POINT_LOCKER))
@@ -1609,6 +1620,7 @@ static stock Fac_SetPointHere(playerid, slot, E_FAC_POINT_KIND:kind)
     if (kind == FAC_POINT_SAFE)
     {
         Place_InFront(playerid, FAC_SAFE_MODEL, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ], g_FacPoint[slot][kind][fpA]);
+        g_FacPoint[slot][kind][fpZ] = Fac_SafeFloorZ(playerid, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
     }
     else
     {
@@ -1663,7 +1675,7 @@ cmd:izmenifrakciju(playerid, params[])
         g_Factions[slot][fcType] = E_FAC_TYPE:(number - 1);
         for (new i = 0; i < MAX_PLAYERS; i++)
         {
-            if (Account_IsLoggedIn(i) && g_PlayerFac[i] == dbid && !Fac_IsLegal(slot))
+            if (Account_IsLoggedIn(i) && g_PlayerFac[i] == dbid && !Fac_HasDuty(slot))
             {
                 Fac_EndDuty(i);
             }
@@ -1772,16 +1784,22 @@ stock bool:Fac_StartSafeEdit(playerid, slot)
 }
 
 // The map's own objects are not in the collision data, so a floor found far from the admin's feet is the GTA world
-// under the map; then the safe stands at the admin's feet.
-static stock Float:Fac_SafeFloorZ(playerid, Float:x, Float:y, Float:z)
+// under the map; then the safe stands at the admin's feet. The model's origin is in its middle, so the height is
+// raised by the part below it; without that the safe sank halfway into the floor.
+stock Float:Fac_SafeFloorZ(playerid, Float:x, Float:y, Float:z)
 {
-    new Float:px, Float:py, Float:pz, Float:floorz;
+    new Float:px, Float:py, Float:pz, Float:originz, Float:box[6], Float:feet;
     GetPlayerPos(playerid, px, py, pz);
-    if (Place_FloorZ(FAC_SAFE_MODEL, x, y, z + 1.0, floorz) && floatabs(floorz - (pz - 1.0)) < 0.6)
+    feet = pz - 1.0;
+    if (Collision_ModelBox(FAC_SAFE_MODEL, box))
     {
-        return floorz;
+        feet -= box[2];
     }
-    return pz - 1.0;
+    if (Place_FloorZ(FAC_SAFE_MODEL, x, y, z + 1.0, originz) && floatabs(originz - feet) < 0.6)
+    {
+        return originz;
+    }
+    return feet;
 }
 
 // The safe stays upright and turns only around itself, like a house safe.

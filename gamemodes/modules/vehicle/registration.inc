@@ -168,6 +168,7 @@ public Veh_FinishInspection(playerid, dbid, race)
     {
         return 1;
     }
+    City_AddIncome(price);
     new now = gettime();
     g_Veh[slot][vRegisteredUntil] = (g_Veh[slot][vRegisteredUntil] > now ? g_Veh[slot][vRegisteredUntil] : now) + VEH_REGISTRATION_DAYS * 86400;
     Veh_SaveState(slot);

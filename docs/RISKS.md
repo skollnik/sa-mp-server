@@ -332,6 +332,9 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Više granice za mrežu olakšavaju napad poplavom paketa | ⚠️ | Granice su i dalje konačne, a `messages_limit` (500) je isti; zabrana od 60 s posle prekoračenja ostaje |
 | Admin promeni skill igraču koji je u međuvremenu izašao, pa novi igrač sa istim ID-jem dobije taj skill | ✅ | `/setskill` pamti nalog igrača i proverava ga pre upisa |
 | Član frakcije dobija platu dok je AFK ili van dužnosti | ✅ | Plata samo uz bar 15 min dužnosti od prošle plate; payday i dalje traži aktivne minute |
+| Gradonačelnik digne porez do kraja | ✅ | Samo u granicama koje postavi admin (podrazumevano 50–150%), a svaka promena se objavljuje celom serveru |
+| Gradska kasa se isprazni i službe ostanu bez plate | ⚠️ | Namerno (kao u modovima sa kasom); kasa počinje sa .000, admin je dopunjuje sa `/setbudzet`, gradonačelnik može da digne porez |
+| Policija vozi prebrzo sa sirenom samo da izbegne kaznu | ⚠️ | Sirena se vidi i čuje; zloupotreba je RP prekršaj i prijava lideru ili adminu |
 | Lider izbaci drugog lidera ili sebi da rank 6 | ✅ | Lider menja samo rankove 1–5 i ne dira rank 6; lidera postavlja i skida admin |
 | Igrač prihvati stari poziv ili poziv frakcije koja više ne postoji | ✅ | Poziv važi 60 s i proverava se frakcija i da igrač nije već u nekoj |
 | Lider prazni sef frakcije | ⚠️ | Novac uzima samo lider i samo kod sefa; svako ostavljanje i uzimanje vidi cela frakcija i ide u log novca; admin vidi i postavlja iznos |
@@ -734,6 +737,9 @@ Every new system or change goes through these questions, against all existing sy
 | Higher network limits make a packet flood easier | ⚠️ | The limits are still finite and `messages_limit` (500) is the same; the 60 s ban after exceeding them stays |
 | An admin sets the skill of a player who left meanwhile, and a new player with the same ID gets it | ✅ | `/setskill` remembers the player's account and checks it before saving |
 | A faction member is paid while AFK or off duty | ✅ | Pay only with at least 15 min on duty since the last payday; payday still needs active minutes |
+| The mayor raises the tax to the maximum | ✅ | Only within the limits an admin sets (50–150% by default), and every change is announced to the whole server |
+| The city budget runs dry and the services go unpaid | ⚠️ | On purpose (as in the mods with a budget); it starts at $100,000, an admin tops it up with `/setbudzet`, the mayor can raise the tax |
+| Police speed with the siren on only to dodge fines | ⚠️ | The siren is seen and heard; abuse is an RP offence to report to the leader or an admin |
 | A leader removes another leader or gives themselves rank 6 | ✅ | A leader changes only ranks 1–5 and never touches rank 6; admins set and remove leaders |
 | A player accepts an old invite or one from a faction that no longer exists | ✅ | An invite lasts 60 s and checks the faction and that the player is in none |
 | A leader empties the faction safe | ⚠️ | Only the leader takes money, and only at the safe; the whole faction sees every deposit and withdrawal, and they go to the money log; admins see and set the amount |

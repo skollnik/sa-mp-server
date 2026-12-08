@@ -183,7 +183,7 @@ static stock Cam_SpeedFine(over)
     return over <= 40 ? FINE_SPEED_MID : FINE_SPEED_HIGH;
 }
 
-// Personal vehicles, rentals and job vehicles are photographed; faction vehicles get their own rules when they exist.
+// Every vehicle with an engine is photographed; a faction vehicle with its siren on is on a call and is not fined for speed.
 stock Cam_OnPlayerEnterArea(playerid, STREAMER_TAG_AREA:areaid)
 {
     if (GetPlayerState(playerid) != PLAYER_STATE_DRIVER)
@@ -207,7 +207,7 @@ stock Cam_OnPlayerEnterArea(playerid, STREAMER_TAG_AREA:areaid)
     }
 
     new speed = floatround(Veh_SpeedKmh(vehicleid)), over = speed - g_Cameras[cam][camLimit];
-    new bool:speeding = over > CAMERA_SPEED_TOLERANCE, bool:unregistered = slot != -1 && !Veh_IsRegistered(slot), bool:unprotected = !Safety_IsProtected(playerid, vehicleid);
+    new bool:speeding = over > CAMERA_SPEED_TOLERANCE && !(Fac_IsVehicle(vehicleid) && GetVehicleSirenState(vehicleid)), bool:unregistered = slot != -1 && !Veh_IsRegistered(slot), bool:unprotected = !Safety_IsProtected(playerid, vehicleid);
     if (!speeding && !unregistered && !unprotected)
     {
         return;
@@ -237,7 +237,7 @@ stock Cam_OnPlayerEnterArea(playerid, STREAMER_TAG_AREA:areaid)
 }
 
 // One line per fine: both reasons in one line ran past the 144-character chat limit and the client dropped it.
-// Who pays: the owner of a personal vehicle, whoever rented a rental, and the driver of a job vehicle; 0 for nobody.
+// Who pays: the owner of a personal vehicle, whoever rented a rental, and the driver of a job or faction vehicle; 0 for nobody.
 static stock Cam_PayerDbId(playerid, vehicleid)
 {
     new slot = g_VehSlotOf[vehicleid];
@@ -249,7 +249,7 @@ static stock Cam_PayerDbId(playerid, vehicleid)
     {
         return Rent_RenterDbId(vehicleid);
     }
-    return g_JobVehicle[vehicleid] != JOB_NONE ? g_Player[playerid][pDbId] : 0;
+    return g_JobVehicle[vehicleid] != JOB_NONE || Fac_IsVehicle(vehicleid) ? g_Player[playerid][pDbId] : 0;
 }
 
 static stock Cam_Fine(playerid, vehicleid, const reason[], amount)
@@ -264,6 +264,11 @@ static stock Cam_Fine(playerid, vehicleid, const reason[], amount)
     {
         ownerid = Fine_Add(payer, 0, "RENT", reason, amount);
         format(name, sizeof(name), "rent vozilo %s", Veh_ModelName(GetVehicleModel(vehicleid)));
+    }
+    else if (Fac_IsVehicle(vehicleid))
+    {
+        ownerid = Fine_Add(payer, 0, "FRAKCIJA", reason, amount);
+        format(name, sizeof(name), "vozilo frakcije %s", g_Factions[g_FacVehicle[vehicleid]][fcName]);
     }
     else
     {

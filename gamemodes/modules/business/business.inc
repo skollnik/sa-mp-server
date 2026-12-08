@@ -339,7 +339,7 @@ static stock Biz_StockCost(slot, row, amount)
 
 static stock Biz_Tax(slot)
 {
-    return max(1, g_Biz[slot][bPrice] / 10000 * BIZ_TAX_PER_10000);
+    return max(1, g_Biz[slot][bPrice] / 10000 * BIZ_TAX_PER_10000 * City_TaxPercent() / 100);
 }
 
 static stock Biz_DestroyVisuals(slot)
@@ -1011,6 +1011,7 @@ stock Biz_ChargeTax(playerid)
             Money_GiveBank(playerid, -from_bank, "porez za firmu");
         }
         g_Biz[slot][bTaxDebt] += tax - from_till - from_bank;
+        City_AddIncome(from_till + from_bank);
         if (g_Biz[slot][bTaxDebt] > 0)
         {
             SendClientMessage(playerid, COLOR_WHITE, "Porez za firmu: $%d (kasa $%d, racun $%d). " C_RED "Dug: $%d" C_WHITE " (oduzima se preko $%d).",

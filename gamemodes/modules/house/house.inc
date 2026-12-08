@@ -408,7 +408,7 @@ static stock House_Release(slot)
 
 static stock House_Tax(slot)
 {
-    return max(1, g_Houses[slot][hPrice] / 10000 * HOUSE_TAX_PER_10000);
+    return max(1, g_Houses[slot][hPrice] / 10000 * HOUSE_TAX_PER_10000 * City_TaxPercent() / 100);
 }
 
 static stock House_DebtLimit(slot)
@@ -451,6 +451,7 @@ stock House_ChargeTax(playerid)
         if (paid > 0)
         {
             Money_GiveBank(playerid, -paid, "porez za kucu");
+            City_AddIncome(paid);
         }
         g_Houses[slot][hTaxDebt] = due - paid;
         if (g_Houses[slot][hTaxDebt] > 0)

@@ -111,7 +111,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **HEALTH-6 Droga i alkohol** imaju vizuelne efekte (vremenske prilike, kretanje kamere).
 
 ### FAC — Frakcije (okvir)
-- **FAC-1 Dinamičke frakcije** (urađeno): pravi ih admin iz igre (`/napravifrakciju`, `/frakcije`). Tip određuje mogućnosti: policija, hitna, vlada, novinari, vojska, banda, mafija. Taksi je frakcija (tip 8, urađeno 08.12.2026.).
+- **FAC-1 Dinamičke frakcije** (urađeno): pravi ih admin iz igre (`/napravifrakciju`, `/frakcije`). Tip određuje mogućnosti: policija, hitna, vlada, novinari, vojska, banda, mafija. Taksi je frakcija „Taxi“ (tip 8, urađeno 08.12.2026.), sa dužnošću i uniformom (skin 255) kod ormarića, bez plate.
 - **FAC-2 Rankovi** (urađeno): 6, sa imenima stalnim po tipu frakcije (lider ih ne menja); rank 6 je lider i daje ga admin.
 - **FAC-3 Liderske komande:** invite, uninvite, giverank; novac iz sefa frakcije uzima samo lider.
 - **FAC-4 Sedište (HQ):** ulaz, ormarić za opremu, duty, uniforme po ranku (stalne po tipu frakcije, lider ih ne menja); na dužnosti je ime u boji frakcije, i u TAB listi.
@@ -136,7 +136,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **EMS-3 Požari** (dinamički, gase se crevom/vozilom), opciono.
 
 ### GOV — Vlada
-- **GOV-1 Gradonačelnik i vlada:** postavljanje poreza, budžet, dozvole.
+- **GOV-1 Gradonačelnik i vlada** (urađeno 08.12.2026.): gradska kasa prima porez na kuće i firme, kazne sa kamera i državne takse (lična karta, dozvole, registracija, tablice), a iz nje idu plate legalnih frakcija; kad kasa nema dovoljno, plata se ne isplaćuje. Kasa počinje sa $100.000. Gradonačelnik (lider vlade) menja porez sa `/porez` u granicama koje postavi admin (`/porezgranice`, podrazumevano 50–150% osnovice); stanje vidi svako sa `/budzet`. Objave celom gradu `/gov` imaju vlada na dužnosti i rukovodstvo (rank 5–6) policije i hitne na dužnosti.
 - **GOV-2 Sud / advokati** (RP, bez posebnog skripta ili sa osnovnim komandama).
 
 ### NEWS — Novinari (SAN News)
@@ -283,7 +283,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **HEALTH-6 Drugs and alcohol** have visual effects (weather, camera sway).
 
 ### FAC — Factions (framework)
-- **FAC-1 Dynamic factions** (done): an admin creates them in-game (`/napravifrakciju`, `/frakcije`). The type sets the capabilities: police, medical, government, news, army, gang, mafia. Taxi is a faction (type 8, done 2026-12-08).
+- **FAC-1 Dynamic factions** (done): an admin creates them in-game (`/napravifrakciju`, `/frakcije`). The type sets the capabilities: police, medical, government, news, army, gang, mafia. Taxi is the faction "Taxi" (type 8, done 2026-12-08), with duty and a uniform (skin 255) at the locker, without a salary.
 - **FAC-2 Ranks** (done): 6, with names fixed by the faction type (the leader does not change them); rank 6 is the leader and an admin gives it.
 - **FAC-3 Leader commands:** invite, uninvite, giverank; only the leader takes money from the faction safe.
 - **FAC-4 Headquarters:** entrance, equipment locker, duty, uniforms per rank (fixed by the faction type, the leader does not change them); on duty the name is in the faction colour, in the TAB list too.
@@ -308,7 +308,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **EMS-3 Fires** (dynamic, extinguished with a hose or truck), optional.
 
 ### GOV — Government
-- **GOV-1 Mayor and government:** sets taxes, budget, licenses.
+- **GOV-1 Mayor and government** (done 2026-12-08): the city budget takes the house and business tax, camera fines and state fees (ID card, licenses, registration, plates), and pays the legal factions' salaries; when it is short, the salary is not paid. It starts with $100,000. The mayor (the government's leader) changes the tax with `/porez` within the limits an admin sets (`/porezgranice`, by default 50–150% of the base); anyone sees it with `/budzet`. City-wide announcements `/gov` belong to the government on duty and the heads (rank 5–6) of the police and the hospital on duty.
 - **GOV-2 Court / lawyers** (RP only, or with basic commands).
 
 ### NEWS — News (SAN News)

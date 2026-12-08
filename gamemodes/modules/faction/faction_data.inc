@@ -34,10 +34,10 @@ enum E_FAC_TYPE
 
 new const g_FacTypeNames[E_FAC_TYPE][] =
 {
-    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija", "Taksi"
+    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija", "Taxi"
 };
 
-// Pay per rank on payday for legal factions, from the state until the government keeps a budget.
+// Pay per rank on payday for legal factions, taken from the city budget (government.inc).
 new const g_FacPay[FAC_RANKS] = { 1000, 1400, 1800, 2200, 2600, 3000 };
 
 // Rank names are fixed by the faction type, as in the reference mods; leaders do not rename them.
@@ -63,7 +63,7 @@ new const g_FacDefaultSkins[E_FAC_TYPE][FAC_RANKS + 1] =
     { 287, 287, 287, 287, 287, 287, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 0, 0, 0, 0, 0, 0, 0 }
+    { 255, 255, 255, 255, 255, 255, 0 }
 };
 
 new const g_FacDefaultColors[E_FAC_TYPE] =
@@ -122,4 +122,6 @@ forward bool:Fac_IsVehicle(vehicleid);
 forward bool:Fac_HasVehicleKey(playerid, vehicleid);
 forward bool:Fac_TryUse(playerid);
 forward bool:Fac_StartSafeEdit(playerid, slot);
+forward Float:Fac_SafeFloorZ(playerid, Float:x, Float:y, Float:z);
+forward bool:City_Spend(amount);
 forward bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[]);

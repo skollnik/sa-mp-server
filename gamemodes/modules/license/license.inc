@@ -776,6 +776,7 @@ stock bool:Lic_OnDialogResponse(playerid, dialogid, response, listitem)
             {
                 return true;
             }
+            City_AddIncome(g_LicInfo[license][liPrice]);
             if (!Lic_HasTest(license))
             {
                 Lic_Grant(playerid, license);
