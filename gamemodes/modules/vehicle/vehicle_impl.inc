@@ -259,10 +259,11 @@ stock Veh_Condition(vehicleid)
     return Veh_ConditionOf(health);
 }
 
+// The line-of-sight test hides the label behind walls and ground, e.g. above a vehicle in an underground garage.
 stock Veh_SetLabel(vehicleid, const text[], colour)
 {
     Veh_ClearLabel(vehicleid);
-    g_VehLabel[vehicleid] = CreateDynamic3DTextLabel(text, colour, 0.0, 0.0, VEH_LABEL_OFFSET_Z, VEH_LABEL_DISTANCE, INVALID_PLAYER_ID, vehicleid, 0);
+    g_VehLabel[vehicleid] = CreateDynamic3DTextLabel(text, colour, 0.0, 0.0, VEH_LABEL_OFFSET_Z, VEH_LABEL_DISTANCE, INVALID_PLAYER_ID, vehicleid, 1);
 }
 
 // Called before the vehicle is destroyed, since a label left behind would hang where the vehicle was.

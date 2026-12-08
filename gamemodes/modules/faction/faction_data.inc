@@ -6,8 +6,8 @@
 #define MAX_FAC_LISTED          (60)
 #define FAC_POINT_RADIUS        (2.5)
 #define FAC_LOCKER_PICKUP       (1275)
-#define FAC_SAFE_PICKUP         (1274)
-#define FAC_GATE_RANGE          (15.0)
+// The same safe model houses use.
+#define FAC_SAFE_MODEL          (2332)
 #define FAC_GATE_OPEN_MS        (10000)
 #define FAC_VEHICLE_RESPAWN_S   (600)
 #define FAC_INVITE_SECONDS      (60)
@@ -91,13 +91,16 @@ enum E_FAC_POINT
     Float:fpX,
     Float:fpY,
     Float:fpZ,
+    // Only the safe is an object and keeps its facing.
+    Float:fpA,
     fpInterior,
     fpWorld,
     STREAMER_TAG_PICKUP:fpPickup,
-    STREAMER_TAG_3D_TEXT_LABEL:fpLabel
+    STREAMER_TAG_3D_TEXT_LABEL:fpLabel,
+    STREAMER_TAG_OBJECT:fpObject
 }
 
-// The DB columns of a point are its prefix with _set, _x, _y, _z, _interior and _world.
+// The DB columns of a point are its prefix with _set, _x, _y, _z, _a, _interior and _world.
 new const g_FacPointColumn[E_FAC_POINT_KIND][] = { "locker", "safe" };
 
 new g_FacPoint[MAX_FACTIONS][E_FAC_POINT_KIND][E_FAC_POINT];
@@ -109,4 +112,5 @@ new g_FacVehicleDbId[MAX_VEHICLES];
 forward bool:Fac_IsOnDuty(playerid);
 forward bool:Fac_IsVehicle(vehicleid);
 forward bool:Fac_HasVehicleKey(playerid, vehicleid);
+forward bool:Fac_TryUse(playerid);
 forward bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[]);

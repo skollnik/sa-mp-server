@@ -44,16 +44,23 @@ enum E_FAC_GATE
 {
     E_FAC_TYPE:fgType,
     fgModel,
+    // 0 outside; otherwise the map interior, where the gate is in every virtual world.
+    fgInterior,
+    Float:fgRange,
     Float:fgClosed[6],
     Float:fgOpen[6],
     Float:fgSpeed
 }
 
 // The LSPD garage gate and the barrier of the yard, where most reference mods put them; the barrier opens by turning.
+// The three leaves of the police interior turnstiles stood low enough to jump over; they now drop into the floor for the police.
 static const g_FacGates[][E_FAC_GATE] =
 {
-    { FAC_TYPE_POLICE, 971, { 1589.053344, -1638.123168, 14.122960, 0.0, 0.0, 180.0 }, { 1599.053344, -1638.123168, 14.122960, 0.0, 0.0, 180.0 }, 2.0 },
-    { FAC_TYPE_POLICE, 968, { 1544.700317, -1630.735717, 13.096980, -1.0, -91.0, 269.972869 }, { 1544.700317, -1630.735717, 12.924660, 0.0, 0.0, 270.972869 }, 0.1 }
+    { FAC_TYPE_POLICE, 971, 0, 15.0, { 1589.053344, -1638.123168, 14.122960, 0.0, 0.0, 180.0 }, { 1599.053344, -1638.123168, 14.122960, 0.0, 0.0, 180.0 }, 2.0 },
+    { FAC_TYPE_POLICE, 968, 0, 15.0, { 1544.700317, -1630.735717, 13.096980, -1.0, -91.0, 269.972869 }, { 1544.700317, -1630.735717, 12.924660, 0.0, 0.0, 270.972869 }, 0.1 },
+    { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1795.321899, -15.746219, 999.549377, 0.0, 0.0, 0.0 }, { 1795.321899, -15.746219, 998.049377, 0.0, 0.0, 0.0 }, 2.0 },
+    { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1790.687134, -29.302055, 999.549377, 0.0, 0.0, 90.0 }, { 1790.687134, -29.302055, 998.049377, 0.0, 0.0, 90.0 }, 2.0 },
+    { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1793.962280, -16.175106, 999.549377, 0.0, 0.0, 180.0 }, { 1793.962280, -16.175106, 998.049377, 0.0, 0.0, 180.0 }, 2.0 }
 };
 
 static STREAMER_TAG_OBJECT:g_FacGateObject[sizeof(g_FacGates)];
@@ -126,8 +133,9 @@ static stock Fac_AddPointColumns()
         mysql_format(g_SQL, query, sizeof(query),
             "ALTER TABLE `factions` ADD COLUMN IF NOT EXISTS `%s_set` TINYINT(1) NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_x` FLOAT NOT NULL DEFAULT 0," \
             "ADD COLUMN IF NOT EXISTS `%s_y` FLOAT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_z` FLOAT NOT NULL DEFAULT 0," \
-            "ADD COLUMN IF NOT EXISTS `%s_interior` INT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_world` INT NOT NULL DEFAULT 0",
-            column, column, column, column, column, column);
+            "ADD COLUMN IF NOT EXISTS `%s_interior` INT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS `%s_world` INT NOT NULL DEFAULT 0," \
+            "ADD COLUMN IF NOT EXISTS `%s_a` FLOAT NOT NULL DEFAULT 0",
+            column, column, column, column, column, column, column);
         mysql_tquery(g_SQL, query);
     }
 }
@@ -140,6 +148,7 @@ static stock Fac_ResetPoints(slot)
         g_FacPoint[slot][kind] = empty;
         g_FacPoint[slot][kind][fpPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
         g_FacPoint[slot][kind][fpLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
+        g_FacPoint[slot][kind][fpObject] = STREAMER_TAG_OBJECT:INVALID_STREAMER_ID;
     }
 }
 
@@ -158,6 +167,8 @@ static stock Fac_LoadPoints(row)
         cache_get_value_name_float(row, column, g_FacPoint[row][kind][fpY]);
         format(column, sizeof(column), "%s_z", g_FacPointColumn[kind]);
         cache_get_value_name_float(row, column, g_FacPoint[row][kind][fpZ]);
+        format(column, sizeof(column), "%s_a", g_FacPointColumn[kind]);
+        cache_get_value_name_float(row, column, g_FacPoint[row][kind][fpA]);
         format(column, sizeof(column), "%s_interior", g_FacPointColumn[kind]);
         cache_get_value_name_int(row, column, g_FacPoint[row][kind][fpInterior]);
         format(column, sizeof(column), "%s_world", g_FacPointColumn[kind]);
@@ -222,9 +233,10 @@ static stock Fac_Save(slot)
     {
         strcopy(column, g_FacPointColumn[kind]);
         mysql_format(g_SQL, query, sizeof(query),
-            "UPDATE `factions` SET `%s_set` = %d, `%s_x` = %f, `%s_y` = %f, `%s_z` = %f, `%s_interior` = %d, `%s_world` = %d WHERE `id` = %d",
+            "UPDATE `factions` SET `%s_set` = %d, `%s_x` = %f, `%s_y` = %f, `%s_z` = %f, `%s_a` = %f, `%s_interior` = %d, `%s_world` = %d WHERE `id` = %d",
             column, g_FacPoint[slot][kind][fpSet] ? 1 : 0, column, g_FacPoint[slot][kind][fpX], column, g_FacPoint[slot][kind][fpY],
-            column, g_FacPoint[slot][kind][fpZ], column, g_FacPoint[slot][kind][fpInterior], column, g_FacPoint[slot][kind][fpWorld], g_Factions[slot][fcDbId]);
+            column, g_FacPoint[slot][kind][fpZ], column, g_FacPoint[slot][kind][fpA], column, g_FacPoint[slot][kind][fpInterior], column, g_FacPoint[slot][kind][fpWorld],
+            g_Factions[slot][fcDbId]);
         mysql_tquery(g_SQL, query);
     }
 }
@@ -285,25 +297,30 @@ static stock Fac_RefreshPoint(slot, E_FAC_POINT_KIND:kind)
 {
     if (IsValidDynamicPickup(g_FacPoint[slot][kind][fpPickup])) DestroyDynamicPickup(g_FacPoint[slot][kind][fpPickup]);
     if (IsValidDynamic3DTextLabel(g_FacPoint[slot][kind][fpLabel])) DestroyDynamic3DTextLabel(g_FacPoint[slot][kind][fpLabel]);
+    if (IsValidDynamicObject(g_FacPoint[slot][kind][fpObject])) DestroyDynamicObject(g_FacPoint[slot][kind][fpObject]);
     g_FacPoint[slot][kind][fpPickup] = STREAMER_TAG_PICKUP:INVALID_STREAMER_ID;
     g_FacPoint[slot][kind][fpLabel] = STREAMER_TAG_3D_TEXT_LABEL:INVALID_STREAMER_ID;
+    g_FacPoint[slot][kind][fpObject] = STREAMER_TAG_OBJECT:INVALID_STREAMER_ID;
     if (!g_Factions[slot][fcUsed] || !g_FacPoint[slot][kind][fpSet])
     {
         return;
     }
-    new text[96], model = FAC_SAFE_PICKUP, Float:x = g_FacPoint[slot][kind][fpX], Float:y = g_FacPoint[slot][kind][fpY], Float:z = g_FacPoint[slot][kind][fpZ];
+    new text[96], Float:x = g_FacPoint[slot][kind][fpX], Float:y = g_FacPoint[slot][kind][fpY], Float:z = g_FacPoint[slot][kind][fpZ],
+        world = g_FacPoint[slot][kind][fpWorld], interior = g_FacPoint[slot][kind][fpInterior];
     if (kind == FAC_POINT_LOCKER)
     {
-        model = FAC_LOCKER_PICKUP;
         format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName], Fac_IsLegal(slot) ? ("/duty") : ("/frakcija"));
+        g_FacPoint[slot][kind][fpPickup] = CreateDynamicPickup(FAC_LOCKER_PICKUP, 1, x, y, z, world, interior);
+        z += 0.6;
     }
     else
     {
-        format(text, sizeof(text), "Sef - %s\n" C_WHITE "/fsef", g_Factions[slot][fcName]);
+        // The safe is the object itself standing on the floor, as in houses; its spot is the object's origin.
+        format(text, sizeof(text), "Sef - %s\n" C_WHITE "/fsef ili F", g_Factions[slot][fcName]);
+        g_FacPoint[slot][kind][fpObject] = CreateDynamicObject(FAC_SAFE_MODEL, x, y, z, 0.0, 0.0, g_FacPoint[slot][kind][fpA], world, interior);
+        z += 1.4;
     }
-    g_FacPoint[slot][kind][fpPickup] = CreateDynamicPickup(model, 1, x, y, z, g_FacPoint[slot][kind][fpWorld], g_FacPoint[slot][kind][fpInterior]);
-    g_FacPoint[slot][kind][fpLabel] = CreateDynamic3DTextLabel(text, g_Factions[slot][fcColor], x, y, z + 0.6, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1,
-        g_FacPoint[slot][kind][fpWorld], g_FacPoint[slot][kind][fpInterior]);
+    g_FacPoint[slot][kind][fpLabel] = CreateDynamic3DTextLabel(text, g_Factions[slot][fcColor], x, y, z, 10.0, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, world, interior);
 }
 
 static stock Fac_RefreshPoints(slot)
@@ -1254,27 +1271,25 @@ static stock Fac_CreateGates()
     for (new i = 0; i < sizeof(g_FacGates); i++)
     {
         g_FacGateObject[i] = CreateDynamicObject(g_FacGates[i][fgModel], g_FacGates[i][fgClosed][0], g_FacGates[i][fgClosed][1], g_FacGates[i][fgClosed][2],
-            g_FacGates[i][fgClosed][3], g_FacGates[i][fgClosed][4], g_FacGates[i][fgClosed][5], 0, 0, -1, 300.0, 300.0);
+            g_FacGates[i][fgClosed][3], g_FacGates[i][fgClosed][4], g_FacGates[i][fgClosed][5],
+            g_FacGates[i][fgInterior] == 0 ? 0 : -1, g_FacGates[i][fgInterior], -1, 300.0, 300.0);
+        // The interior leaves keep the texture they had in the map.
+        if (g_FacGates[i][fgModel] == 2412)
+        {
+            SetDynamicObjectMaterial(g_FacGateObject[i], 0, 4829, "airport_las", "liftdoorsac256", -1);
+        }
     }
 }
 
-// The gate the player may open within reach; -1 when none.
-static stock Fac_GateInReach(playerid)
+static stock bool:Fac_CanOpenGate(playerid, gate)
 {
-    new slot = Fac_Of(playerid), bool:admin = Staff_IsAdminOnDuty(playerid);
-    if ((slot == -1 && !admin) || GetPlayerInterior(playerid) != 0 || GetPlayerVirtualWorld(playerid) != 0)
+    new slot = Fac_Of(playerid), interior = g_FacGates[gate][fgInterior];
+    if (!Staff_IsAdminOnDuty(playerid) && (slot == -1 || g_Factions[slot][fcType] != g_FacGates[gate][fgType]))
     {
-        return -1;
+        return false;
     }
-    for (new i = 0; i < sizeof(g_FacGates); i++)
-    {
-        if ((admin || g_Factions[slot][fcType] == g_FacGates[i][fgType])
-            && IsPlayerInRangeOfPoint(playerid, FAC_GATE_RANGE, g_FacGates[i][fgClosed][0], g_FacGates[i][fgClosed][1], g_FacGates[i][fgClosed][2]))
-        {
-            return i;
-        }
-    }
-    return -1;
+    return GetPlayerInterior(playerid) == interior && (interior != 0 || GetPlayerVirtualWorld(playerid) == 0)
+        && IsPlayerInRangeOfPoint(playerid, g_FacGates[gate][fgRange], g_FacGates[gate][fgClosed][0], g_FacGates[gate][fgClosed][1], g_FacGates[gate][fgClosed][2]);
 }
 
 static stock Fac_MoveGate(gate, bool:open)
@@ -1311,18 +1326,38 @@ public Fac_CloseGate(gate)
     return 1;
 }
 
+// Every gate in reach opens, so both turnstile leaves side by side go down together.
 static stock bool:Fac_UseGate(playerid)
 {
-    new gate = Fac_GateInReach(playerid);
-    if (gate == -1)
+    new bool:found, bool:opened;
+    for (new i = 0; i < sizeof(g_FacGates); i++)
     {
-        return false;
+        if (Fac_CanOpenGate(playerid, i))
+        {
+            found = true;
+            if (Fac_OpenGate(i))
+            {
+                opened = true;
+            }
+        }
     }
-    if (Fac_OpenGate(gate))
+    if (opened)
     {
         Chat_Action(playerid, "pritiska daljinski i kapija se otvara.");
     }
-    return true;
+    return found;
+}
+
+// F next to the faction's safe or a gate, when no door, house or business took it.
+stock bool:Fac_TryUse(playerid)
+{
+    new slot = Fac_Of(playerid);
+    if (slot != -1 && Fac_IsAtPoint(playerid, slot, FAC_POINT_SAFE))
+    {
+        Fac_ShowSafe(playerid, slot);
+        return true;
+    }
+    return Fac_UseGate(playerid);
 }
 
 // The horn opens the gate from the driver's seat, as in the reference mods.
@@ -1420,7 +1455,7 @@ static const g_FacEditMenu[][E_MENU_ITEM] =
     { ADMIN_LEVEL_HEAD, "Boja", "izmenifrakciju %s boja", "Boja u obliku RRGGBB (npr. 2641FE):" },
     { ADMIN_LEVEL_HEAD, "Ormaric ovde (gde stojite)", "izmenifrakciju %s ormaric", "" },
     { ADMIN_LEVEL_HEAD, "Idi do ormarica", "izmenifrakciju %s idi", "" },
-    { ADMIN_LEVEL_HEAD, "Sef ovde (gde stojite)", "izmenifrakciju %s sef", "" },
+    { ADMIN_LEVEL_HEAD, "Sef ispred vas (postavi ili pomeri)", "izmenifrakciju %s sef", "" },
     { ADMIN_LEVEL_HEAD, "Idi do sefa", "izmenifrakciju %s idisef", "" },
     { ADMIN_LEVEL_HEAD, "Novac u sefu (postavi iznos)", "izmenifrakciju %s budzet", "Novi iznos u sefu:" },
     { ADMIN_LEVEL_HEAD, "Obrisi frakciju", "izmenifrakciju %s obrisi", "" }
@@ -1535,7 +1570,14 @@ static stock Fac_Delete(slot)
 
 static stock Fac_SetPointHere(playerid, slot, E_FAC_POINT_KIND:kind)
 {
-    GetPlayerPos(playerid, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
+    if (kind == FAC_POINT_SAFE)
+    {
+        Place_InFront(playerid, FAC_SAFE_MODEL, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ], g_FacPoint[slot][kind][fpA]);
+    }
+    else
+    {
+        GetPlayerPos(playerid, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
+    }
     g_FacPoint[slot][kind][fpInterior] = GetPlayerInterior(playerid);
     g_FacPoint[slot][kind][fpWorld] = GetPlayerVirtualWorld(playerid);
     g_FacPoint[slot][kind][fpSet] = true;
@@ -1769,7 +1811,7 @@ cmd:fvozilo(playerid, params[])
     return 1;
 }
 
-static stock Fac_DeleteVehicle(playerid, vehicleid)
+stock Fac_DeleteVehicle(playerid, vehicleid)
 {
     new query[96], details[80], vdbid = g_FacVehicleDbId[vehicleid];
     format(details, sizeof(details), "vozilo frakcije %d obrisano (%s)", vdbid, g_Factions[g_FacVehicle[vehicleid]][fcName]);

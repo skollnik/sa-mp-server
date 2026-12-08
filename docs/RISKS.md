@@ -336,6 +336,7 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Igrač prihvati stari poziv ili poziv frakcije koja više ne postoji | ✅ | Poziv važi 60 s i proverava se frakcija i da igrač nije već u nekoj |
 | Lider prazni sef frakcije | ⚠️ | Novac uzima samo lider i samo kod sefa; svako ostavljanje i uzimanje vidi cela frakcija i ide u log novca; admin vidi i postavlja iznos |
 | Neko otvara kapiju LSPD-a da uđe u garažu | ✅ | Kapiju i rampu otvaraju samo članovi policije i admin na dužnosti, do 15 m, i same se zatvaraju posle 10 s |
+| Neko preskače krila prolaza u stanici | ✅ | Krila su sada visoka kapija koju spuštaju samo policija i admin na dužnosti (do 2,5 m) i sama se dižu posle 10 s |
 | Obrisana unapred postavljena vozila se vraćaju posle restarta | ✅ | Frakcija pamti da je vozila već dobila (`preset_done`), pa se dodaju samo jednom |
 | Ne-član vozi vozilo frakcije | ✅ | Izbacuje se iz vozila i ne može da upali motor; admin na dužnosti ga može pomeriti |
 | Član van dužnosti koristi vozilo frakcije za svoje stvari | ⚠️ | Izbor vlasnika; vozilo nosi natpis frakcije, pa se vidi čije je, a lider može da izbaci člana |
@@ -735,6 +736,7 @@ Every new system or change goes through these questions, against all existing sy
 | A player accepts an old invite or one from a faction that no longer exists | ✅ | An invite lasts 60 s and checks the faction and that the player is in none |
 | A leader empties the faction safe | ⚠️ | Only the leader takes money, and only at the safe; the whole faction sees every deposit and withdrawal, and they go to the money log; admins see and set the amount |
 | Someone opens the LSPD gate to get into the garage | ✅ | Only police members and admins on duty open the gate and barrier, within 15 m, and they close by themselves after 10 s |
+| Someone jumps over the turnstile leaves in the station | ✅ | The leaves are now a gate only the police and admins on duty drop (within 2.5 m), and it rises by itself after 10 s |
 | Deleted preset vehicles come back after a restart | ✅ | The faction remembers it got them (`preset_done`), so they are added only once |
 | A non-member drives a faction vehicle | ✅ | Removed from the vehicle and cannot start the engine; an admin on duty may move it |
 | A member off duty uses a faction vehicle for private things | ⚠️ | The owner's pick; the vehicle carries the faction label, so it is clear whose it is, and the leader can remove the member |

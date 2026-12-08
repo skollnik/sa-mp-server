@@ -96,7 +96,7 @@ static stock Help_ShowTopic(playerid, topic)
             strcat(body, C_WHITE "/frakcija - meni: informacije, clanovi    /clanovi - ko je na serveru    /fsef - sef u sedistu (ostavlja svako, uzima lider)\n");
             strcat(body, "/duty - duznost kod ormarica (legalne frakcije; plata uz bar 15 min duznosti)    /lideri\n");
             strcat(body, "/f - OOC chat frakcije    /r - radio (na duznosti)    /d - kanal policije, hitne, vlade i vojske\n");
-            strcat(body, "/kapija ili sirena (H) u vozilu - kapija i rampa kod LSPD-a (policija)\n");
+            strcat(body, "/kapija, sirena (H) u vozilu ili F - kapija i rampa kod LSPD-a i prolaz u stanici (policija)    /fsef ili F kod sefa\n");
             strcat(body, "Lider: /fpozovi [id]    /izbaciclana [id]    /giverank [id] [1-5]    /napustifrakciju (clan)");
         }
         default:

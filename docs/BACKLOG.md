@@ -72,9 +72,9 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Vlasnik postavlja GPS lokaciju depoa kamiondžija (mesto `kamion` je postavljeno) (05.12.2026.) |
 | Vlasnik postavlja sefove frakcija (`/izmenifrakciju [id]` → Sef ovde) i lidere (`/makeleader`); ormarići su postavljeni, vozila LSPD-a i hitne su dodata (07.12.2026.) |
 | Megafon (`/m`) dolazi sa policijskim vozilima (korak policije) |
-| Taksi kao frakcija: taksimetar, pozivi i sedište (predlog čeka odobrenje) (07.12.2026.) |
+| Taksi kao frakcija: predlog odobren, sedište kod Unity stanice (referentni mod ima taksije ispred stanice i na parkingu), čeka potvrdu mesta (08.12.2026.) |
+| Put do krova LSPD-a sa helikopterima: vrata sa krova u stanicu (`/napraviulaz`) ili komanda za policiju, kao u referentnim modovima (08.12.2026.) |
 | Vozila vlade, ako vlada ostaje (modeli iz referentnog moda, mesta na parkingu opštine) (07.12.2026.) |
-| Deo u enterijeru policije koji se ne prolazi nego preskače: vlasnik javlja mesto (`/mypos`), referentni mod tu nema vrata koja se otvaraju (07.12.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
 | Uniforme frakcija: ne pakuju se u kesu i ne idu u ormar (`Clothes_CanBag` zna samo za svakodnevnu odeću) |
 
@@ -330,6 +330,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 05.12.2026. | Korak 5.1, frakcije: 6 rankova, lider i admin upravljaju članovima, dužnost i uniforme kod ormarića, `/f` `/r` `/d`, vozila frakcija, plata po ranku uz dužnost, budžet; LSPD, Bolnica Los Santos i Vlada napravljene |
 | 06.12.2026. | Vozilo frakcije više ne traži ključ (pali ga svaki član) i vozi se i van dužnosti; ime u boji frakcije na dužnosti (i u TAB listi); uniforme stalne po tipu frakcije, lider menja samo imena rankova |
 | 07.12.2026. | Imena rankova stalna po tipu frakcije (lider ih ne menja); bolnica je „Hitna pomoc“; sef frakcije (`/fsef`, admin ga postavlja, ostavlja svako, uzima lider); 13 vozila LSPD-a i 4 hitne iz referentnog moda; kapija garaže i rampa LSPD-a (sirena ili `/kapija`); `/izmenivozilo` radi i za vozila frakcije (parking, boja, brisanje) |
+| 08.12.2026. | `/obrisivozilo` briše i vozilo frakcije; natpisi na vozilima se ne vide kroz zemlju; sef frakcije je objekat kao u kući (admin ga postavlja i pomera, `/fsef` ili F); krila prolaza u stanici policija spušta (F ili `/kapija`); ograda oko dvorišta LSPD-a kao u referentnom modu |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -424,9 +425,9 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | The owner places the trucker depot GPS location (the `kamion` point is placed) (2026-12-05) |
 | The owner sets up the faction safes (`/izmenifrakciju [id]` → Sef ovde) and leaders (`/makeleader`); the lockers are set, and the LSPD and hospital vehicles are added (2026-12-07) |
 | The megaphone (`/m`) comes with police vehicles (the police step) |
-| Taxi as a faction: the meter, calls and the HQ (the proposal awaits approval) (2026-12-07) |
+| Taxi as a faction: the proposal is approved, the HQ by Unity Station (a reference mod has taxis in front of the station and in its parking), awaits the spot's confirmation (2026-12-08) |
+| The way to the LSPD roof with the helicopters: a door from the roof into the station (`/napraviulaz`) or a command for the police, as in the reference mods (2026-12-08) |
 | Government vehicles, if the government stays (models from the reference mod, spots in the city hall parking) (2026-12-07) |
-| A part of the police interior that cannot be walked through, only jumped over: the owner reports the spot (`/mypos`); the reference mod has no opening door there (2026-12-07) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
 | Faction uniforms: never packed into a bag or put in a wardrobe (`Clothes_CanBag` only knows everyday clothes) |
 
@@ -682,6 +683,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-05 | Step 5.1, factions: 6 ranks, the leader and admins manage members, duty and uniforms at the locker, `/f` `/r` `/d`, faction vehicles, pay by rank with duty, a budget; LSPD, Bolnica Los Santos and Vlada created |
 | 2026-12-06 | A faction vehicle no longer asks for a key (any member starts it) and is driven off duty too; the name in the faction colour on duty (in the TAB list too); uniforms fixed by the faction type, the leader only renames ranks |
 | 2026-12-07 | Rank names fixed by the faction type (the leader does not change them); the hospital is "Hitna pomoc"; the faction safe (`/fsef`, placed by an admin, anyone leaves money, the leader takes it); 13 LSPD and 4 ambulance vehicles from the reference mod; the LSPD garage gate and barrier (horn or `/kapija`); `/izmenivozilo` works for faction vehicles too (parking, colour, deletion) |
+| 2026-12-08 | `/obrisivozilo` deletes a faction vehicle too; vehicle labels no longer show through the ground; the faction safe is an object as in houses (an admin places and moves it, `/fsef` or F); the police drop the turnstile leaves in the station (F or `/kapija`); the fence around the LSPD yard as in the reference mod |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

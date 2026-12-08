@@ -337,8 +337,8 @@ stock Door_OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
         Door_Exit(playerid, slot);
         return;
     }
-    if (!House_TryUse(playerid, true, true))
+    if (!House_TryUse(playerid, true, true) && !Biz_TryUse(playerid, true, true))
     {
-        Biz_TryUse(playerid, true, true);
+        Fac_TryUse(playerid);
     }
 }

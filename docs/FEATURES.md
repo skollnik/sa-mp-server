@@ -115,8 +115,8 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-2 Rankovi** (urađeno): 6, sa imenima stalnim po tipu frakcije (lider ih ne menja); rank 6 je lider i daje ga admin.
 - **FAC-3 Liderske komande:** invite, uninvite, giverank; novac iz sefa frakcije uzima samo lider.
 - **FAC-4 Sedište (HQ):** ulaz, ormarić za opremu, duty, uniforme po ranku (stalne po tipu frakcije, lider ih ne menja); na dužnosti je ime u boji frakcije, i u TAB listi.
-- **FAC-5 Frakcijska vozila i plata po ranku** (na payday). Vozila voze članovi frakcije, i van dužnosti. LSPD (13) i Hitna pomoć (4) dobijaju vozila na mestima iz referentnog moda (podzemna garaža i krov LSPD-a, ispred All Saints); admin ih premešta i boji kroz `/izmenivozilo [id]`. Kapiju garaže i rampu LSPD-a policija otvara sirenom (H) ili `/kapija`, i same se zatvaraju.
-- **FAC-6 Sef frakcije** (urađeno za novac): admin ga postavlja u sedištu, `/fsef` radi samo tamo; novac ostavlja svaki član, uzima samo lider, a svaku promenu vidi cela frakcija. Sef za predmete dolazi sa oružjem kao predmetom.
+- **FAC-5 Frakcijska vozila i plata po ranku** (na payday). Vozila voze članovi frakcije, i van dužnosti. LSPD (13) i Hitna pomoć (4) dobijaju vozila na mestima iz referentnog moda (podzemna garaža i krov LSPD-a, ispred All Saints); admin ih premešta i boji kroz `/izmenivozilo [id]`. Kapiju garaže i rampu LSPD-a policija otvara sirenom (H) ili `/kapija`, i same se zatvaraju; dvorište je ograđeno kao u referentnom modu. Krila prolaza u enterijeru stanice policija spušta sa F ili `/kapija`.
+- **FAC-6 Sef frakcije** (urađeno za novac): to je objekat sefa kao u kući, koji admin postavlja i pomera ispred sebe u sedištu; otvara se sa `/fsef` ili F pored njega; novac ostavlja svaki član, uzima samo lider, a svaku promenu vidi cela frakcija. Sef za predmete dolazi sa oružjem kao predmetom.
 
 ### LAW — Policija (LSPD), saobraćajna, SWAT
 - **LAW-1 Duty i oprema:** uniforma, oružje, pancir, radio.
@@ -287,8 +287,8 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-2 Ranks** (done): 6, with names fixed by the faction type (the leader does not change them); rank 6 is the leader and an admin gives it.
 - **FAC-3 Leader commands:** invite, uninvite, giverank; only the leader takes money from the faction safe.
 - **FAC-4 Headquarters:** entrance, equipment locker, duty, uniforms per rank (fixed by the faction type, the leader does not change them); on duty the name is in the faction colour, in the TAB list too.
-- **FAC-5 Faction vehicles and salary per rank** (on payday). Faction members drive the vehicles, off duty too. LSPD (13) and Hitna pomoc (4) get vehicles at the spots from the reference mod (the LSPD underground garage and roof, in front of All Saints); admins move and paint them through `/izmenivozilo [id]`. The police open the LSPD garage gate and barrier with the horn (H) or `/kapija`, and they close by themselves.
-- **FAC-6 Faction safe** (done for money): an admin places it in the HQ, and `/fsef` works only there; every member leaves money, only the leader takes it, and the whole faction sees every change. The item safe comes with weapons as items.
+- **FAC-5 Faction vehicles and salary per rank** (on payday). Faction members drive the vehicles, off duty too. LSPD (13) and Hitna pomoc (4) get vehicles at the spots from the reference mod (the LSPD underground garage and roof, in front of All Saints); admins move and paint them through `/izmenivozilo [id]`. The police open the LSPD garage gate and barrier with the horn (H) or `/kapija`, and they close by themselves; the yard is fenced as in the reference mod. The police drop the turnstile leaves inside the station with F or `/kapija`.
+- **FAC-6 Faction safe** (done for money): it is a safe object as in houses, which an admin places and moves in front of them in the HQ; it opens with `/fsef` or F next to it; every member leaves money, only the leader takes it, and the whole faction sees every change. The item safe comes with weapons as items.
 
 ### LAW — Police (LSPD), traffic police, SWAT
 - **LAW-1 Duty and equipment:** uniform, weapons, armour, radio.

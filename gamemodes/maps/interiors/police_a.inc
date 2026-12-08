@@ -647,8 +647,6 @@ stock Map_PoliceInteriorA()
     SetDynamicObjectMaterialText(o, 0, "POLICE DEPARTMENT", 130, "Palatino Linotype", 45, 1, -1, 0, 1);
     o = Map_Interior(1367, 1790.856079, -28.379986, 1000.189453, 0.000007, 0.000000, 89.999977);
     SetDynamicObjectMaterial(o, 0, 14650, "ab_trukstpc", "sa_wood08_128", -1);
-    o = Map_Interior(2412, 1795.321899, -15.746219, 999.549377, 0.000007, 0.000014, 0.000007);
-    SetDynamicObjectMaterial(o, 0, 4829, "airport_las", "liftdoorsac256", -1);
     o = Map_Interior(18633, 1790.922363, -29.197250, 1000.696472, 0.000000, 0.000007, 0.000000);
     SetDynamicObjectMaterial(o, 0, 15040, "cuntcuts", "CsCrackpipe01", -1);
     o = Map_Interior(19427, 1796.171387, -38.782429, 1003.152954, 0.000022, 57.200027, 89.999931);
@@ -683,8 +681,6 @@ stock Map_PoliceInteriorA()
     SetDynamicObjectMaterial(o, 0, 14385, "trailerkb", "tr_wall2", 0);
     o = Map_Interior(19446, 1791.539185, -21.252790, 1002.190002, -0.000037, 179.999985, -179.999374);
     SetDynamicObjectMaterial(o, 0, 14526, "sweetsmain", "GB_Pan01", -986896);
-    o = Map_Interior(2412, 1790.687134, -29.302055, 999.549377, 0.000000, 0.000000, 90.000000);
-    SetDynamicObjectMaterial(o, 0, 4829, "airport_las", "liftdoorsac256", -1);
     o = Map_Interior(1367, 1794.633301, -15.955204, 1000.183472, 0.000014, 0.000014, -0.000014);
     SetDynamicObjectMaterial(o, 0, 4829, "airport_las", "liftdoorsac256", -1);
     o = Map_Interior(19354, 1800.540894, -13.041117, 1007.246765, -0.000050, -179.999985, -89.999947);
@@ -712,8 +708,6 @@ stock Map_PoliceInteriorA()
     o = Map_Interior(19866, 1790.840576, -31.678732, 1002.746338, 360.000000, 0.850799, -0.850592);
     SetDynamicObjectMaterial(o, 0, 19800, "lsacarpark1", "dt_officewall1", 0);
     Map_Interior(2327, 1795.264648, -17.086479, 1008.155334, -0.000007, -89.999985, -89.999947);
-    o = Map_Interior(2412, 1793.962280, -16.175106, 999.549377, 0.000014, 0.000007, 179.999878);
-    SetDynamicObjectMaterial(o, 0, 4829, "airport_las", "liftdoorsac256", -1);
     o = Map_Interior(19428, 1799.730225, -13.001116, 1007.246765, -0.000050, 0.000014, -89.999947);
     SetDynamicObjectMaterial(o, 0, 14853, "gen_pol_vegas", "mp_cop_panel", 0);
     o = Map_Interior(19428, 1799.660156, -13.031117, 1007.246765, 179.999939, 0.000014, -89.999947);

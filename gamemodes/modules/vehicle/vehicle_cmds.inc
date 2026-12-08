@@ -115,9 +115,14 @@ cmd:obrisivozilo(playerid, params[])
     }
 
     new vehicleid = GetPlayerVehicleID(playerid), slot = g_VehSlotOf[vehicleid];
+    if (Fac_IsVehicle(vehicleid))
+    {
+        Fac_DeleteVehicle(playerid, vehicleid);
+        return 1;
+    }
     if (vehicleid == 0 || slot == -1)
     {
-        Msg_Usage(playerid, "/obrisivozilo (dok sedite u licnom vozilu; brise ga zauvek) ili /izmenivozilo [id] obrisi");
+        Msg_Usage(playerid, "/obrisivozilo (dok sedite u licnom vozilu ili vozilu frakcije; brise ga zauvek) ili /izmenivozilo [id] obrisi");
         return 1;
     }
     Veh_DeleteForever(playerid, slot);
