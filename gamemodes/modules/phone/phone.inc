@@ -5,6 +5,7 @@
 #define PHONE_NUMBER_MAX        (999999)
 #define PHONE_EMERGENCY         (911)
 #define PHONE_MECHANIC          (555)
+#define PHONE_TAXI              (444)
 
 // Service numbers every phone lists above the contacts; they cannot be deleted. A new service adds its line here.
 static const g_PhoneServiceNames[][] = { "Hitne sluzbe", "Mehanicar" };
@@ -705,7 +706,7 @@ cmd:pozovi(playerid, params[])
     new number, text[128];
     if (sscanf(params, "dS()[128]", number, text))
     {
-        Msg_Usage(playerid, "/pozovi [broj] (911 [opis] hitne sluzbe, 555 [opis] mehanicar)");
+        Msg_Usage(playerid, "/pozovi [broj] (911 [opis] hitne sluzbe, 555 [opis] mehanicar, 444 [gde ste] taksi)");
         return 1;
     }
     if (g_Phone[playerid][phCall] != CALL_NONE)
@@ -745,6 +746,25 @@ cmd:pozovi(playerid, params[])
         }
         Chat_Action(playerid, "vadi telefon i zove mehanicara.");
         Mech_Call(playerid, text);
+        return 1;
+    }
+    if (number == PHONE_TAXI)
+    {
+        if (!Phone_Require(playerid))
+        {
+            return 1;
+        }
+        if (isnull(text) || strlen(text) > TAXI_CALL_TEXT)
+        {
+            Msg_Usage(playerid, "/pozovi 444 [gde ste i kuda idete, do %d slova]", TAXI_CALL_TEXT);
+            return 1;
+        }
+        if (!Punish_CanSpeak(playerid, text))
+        {
+            return 1;
+        }
+        Chat_Action(playerid, "vadi telefon i zove taksi.");
+        Taxi_Call(playerid, text);
         return 1;
     }
     if (!Phone_Require(playerid))

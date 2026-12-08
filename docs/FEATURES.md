@@ -98,7 +98,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 
 ### PHONE — Telefon
 - **PHONE-1 Broj telefona:** telefon i SIM kartica se kupuju odvojeno, broj je na nalogu; pozivi (`/pozovi`, `/javi`, `/prekini`), SMS i javni imenik se plaćaju kreditom; lični kontakti; meni `/telefon`; broj se gasi posle 6 meseci neaktivnosti.
-- **PHONE-2 Hitni brojevi:** 911 (policija/hitna/vatrogasci), 555 mehaničar, kasnije taksi; brojevi službi su uvek na vrhu imenika i ne brišu se.
+- **PHONE-2 Hitni brojevi:** 911 (policija/hitna/vatrogasci), 555 mehaničar, 444 taksi; brojevi službi su uvek na vrhu imenika i ne brišu se.
 - **PHONE-3 Govornice.**
 - **PHONE-4 Prisluškivanje / praćenje lokacije** (za policiju, sa nalogom).
 
@@ -111,7 +111,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **HEALTH-6 Droga i alkohol** imaju vizuelne efekte (vremenske prilike, kretanje kamere).
 
 ### FAC — Frakcije (okvir)
-- **FAC-1 Dinamičke frakcije** (urađeno): pravi ih admin iz igre (`/napravifrakciju`, `/frakcije`). Tip određuje mogućnosti: policija, hitna, vlada, novinari, vojska, banda, mafija. Taksi postaje frakcija (odluka vlasnika 07.12.2026.; taksimetar i pozivi čekaju predlog).
+- **FAC-1 Dinamičke frakcije** (urađeno): pravi ih admin iz igre (`/napravifrakciju`, `/frakcije`). Tip određuje mogućnosti: policija, hitna, vlada, novinari, vojska, banda, mafija. Taksi je frakcija (tip 8, urađeno 08.12.2026.).
 - **FAC-2 Rankovi** (urađeno): 6, sa imenima stalnim po tipu frakcije (lider ih ne menja); rank 6 je lider i daje ga admin.
 - **FAC-3 Liderske komande:** invite, uninvite, giverank; novac iz sefa frakcije uzima samo lider.
 - **FAC-4 Sedište (HQ):** ulaz, ormarić za opremu, duty, uniforme po ranku (stalne po tipu frakcije, lider ih ne menja); na dužnosti je ime u boji frakcije, i u TAB listi.
@@ -143,7 +143,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **NEWS-1** `/news` (vesti za ceo server), intervjui uživo (`/live`), oglasi.
 
 ### TAXI — Taksi
-- **TAXI-1** Taksimetar (`/fare`) sa automatskom naplatom, pozivi preko telefona, dispečer.
+- **TAXI-1** (urađeno) Frakcija „Taksi“ sa 7 vozila kod Unity stanice (mesta iz referentnog moda). Taksista u taksiju svoje frakcije pali taksimetar sa `/fare [cena $1-200]`, i svi dobijaju oglas; putnik plaća cenu vozaču kad uđe, a ko nema novca ne može da uđe. Taksimetar se gasi sa `/fare` ili kad vozač izađe. Poziv na 444 ide taksistima sa upaljenim taksimetrom, koji ga prihvataju sa `/prihvatitaksi [id]` i dobijaju tačku na mapi. Država taksistima ne daje platu.
 
 ### ARMY — Vojska
 - **ARMY-1** Vojna baza, kontrola pristupa, transport materijala/oružja (konvoj), podrška policiji u vanrednom stanju.
@@ -270,7 +270,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 
 ### PHONE — Phone
 - **PHONE-1 Phone number:** the phone and the SIM card are bought separately, the number belongs to the account; calls (`/pozovi`, `/javi`, `/prekini`), SMS and the public directory are paid with credit; personal contacts; a `/telefon` menu; the number is freed after 6 months of inactivity.
-- **PHONE-2 Emergency numbers:** 911 (police/EMS/fire), 555 mechanic, later taxi; service numbers always sit at the top of the contacts and cannot be deleted.
+- **PHONE-2 Emergency numbers:** 911 (police/EMS/fire), 555 mechanic, 444 taxi; service numbers always sit at the top of the contacts and cannot be deleted.
 - **PHONE-3 Payphones.**
 - **PHONE-4 Wiretap / location tracking** (police, with a warrant).
 
@@ -283,7 +283,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **HEALTH-6 Drugs and alcohol** have visual effects (weather, camera sway).
 
 ### FAC — Factions (framework)
-- **FAC-1 Dynamic factions** (done): an admin creates them in-game (`/napravifrakciju`, `/frakcije`). The type sets the capabilities: police, medical, government, news, army, gang, mafia. Taxi becomes a faction (the owner's decision, 2026-12-07; the meter and calls await a proposal).
+- **FAC-1 Dynamic factions** (done): an admin creates them in-game (`/napravifrakciju`, `/frakcije`). The type sets the capabilities: police, medical, government, news, army, gang, mafia. Taxi is a faction (type 8, done 2026-12-08).
 - **FAC-2 Ranks** (done): 6, with names fixed by the faction type (the leader does not change them); rank 6 is the leader and an admin gives it.
 - **FAC-3 Leader commands:** invite, uninvite, giverank; only the leader takes money from the faction safe.
 - **FAC-4 Headquarters:** entrance, equipment locker, duty, uniforms per rank (fixed by the faction type, the leader does not change them); on duty the name is in the faction colour, in the TAB list too.
@@ -315,7 +315,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **NEWS-1** `/news` (server-wide news), live interviews (`/live`), ads.
 
 ### TAXI — Taxi
-- **TAXI-1** Taxi meter (`/fare`) with automatic billing, phone calls, dispatcher.
+- **TAXI-1** (done) The "Taksi" faction with 7 vehicles at Unity Station (spots from a reference mod). A driver in their faction's taxi starts the meter with `/fare [price $1-200]`, and everyone gets an ad; a passenger pays the driver the price on getting in, and one without the money cannot get in. The meter goes off with `/fare` or when the driver gets out. A call to 444 goes to drivers with the meter on, who take it with `/prihvatitaksi [id]` and get a map marker. The state pays taxi drivers no salary.
 
 ### ARMY — Army
 - **ARMY-1** Military base, access control, material/weapon transport (convoy), police support in a state of emergency.

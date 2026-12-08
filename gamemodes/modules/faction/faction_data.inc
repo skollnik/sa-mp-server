@@ -14,6 +14,10 @@
 // A legal faction pays on payday only to members who were on duty this long since the last one.
 #define FAC_PAY_MIN_DUTY_S      (900)
 #define FAC_BUDGET_MAX          (100000000)
+#define TAXI_FARE_MAX           (200)
+#define TAXI_CALL_TEXT          (64)
+#define TAXI_CALL_S             (600)
+#define TAXI_CALL_COOLDOWN_S    (60)
 
 enum E_FAC_TYPE
 {
@@ -23,12 +27,14 @@ enum E_FAC_TYPE
     FAC_TYPE_NEWS,
     FAC_TYPE_ARMY,
     FAC_TYPE_GANG,
-    FAC_TYPE_MAFIA
+    FAC_TYPE_MAFIA,
+    // Added after the others so the types saved in the DB keep their numbers.
+    FAC_TYPE_TAXI
 }
 
 new const g_FacTypeNames[E_FAC_TYPE][] =
 {
-    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija"
+    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija", "Taksi"
 };
 
 // Pay per rank on payday for legal factions, from the state until the government keeps a budget.
@@ -43,7 +49,8 @@ new const g_FacRankNames[E_FAC_TYPE][FAC_RANKS][FAC_RANK_LENGTH + 1] =
     { "Pripravnik", "Reporter", "Novinar", "Urednik", "Glavni urednik", "Direktor" },
     { "Vojnik", "Desetar", "Vodnik", "Porucnik", "Kapetan", "General" },
     { "Pocetnik", "Clan", "Iskusni clan", "Desna ruka", "Zamenik", "Vodja" },
-    { "Saradnik", "Vojnik", "Kapo", "Savetnik", "Zamenik", "Don" }
+    { "Saradnik", "Vojnik", "Kapo", "Savetnik", "Zamenik", "Don" },
+    { "Pripravnik", "Taksista", "Iskusni taksista", "Dispecer", "Zamenik direktora", "Direktor" }
 };
 
 // Uniforms by rank (men) and one for women, fixed by the faction type; 0 keeps the player's own clothes.
@@ -55,12 +62,13 @@ new const g_FacDefaultSkins[E_FAC_TYPE][FAC_RANKS + 1] =
     { 188, 188, 170, 186, 59, 147, 141 },
     { 287, 287, 287, 287, 287, 287, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
+    { 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0 }
 };
 
 new const g_FacDefaultColors[E_FAC_TYPE] =
 {
-    0x2641FEFF, 0xFF8282FF, 0x8D8DFFFF, 0xFFA500FF, 0x5A6B3CFF, 0x33AA33FF, 0x9E9E9EFF
+    0x2641FEFF, 0xFF8282FF, 0x8D8DFFFF, 0xFFA500FF, 0x5A6B3CFF, 0x33AA33FF, 0x9E9E9EFF, 0xFFD720FF
 };
 
 enum E_FACTION
@@ -113,4 +121,5 @@ forward bool:Fac_IsOnDuty(playerid);
 forward bool:Fac_IsVehicle(vehicleid);
 forward bool:Fac_HasVehicleKey(playerid, vehicleid);
 forward bool:Fac_TryUse(playerid);
+forward bool:Fac_StartSafeEdit(playerid, slot);
 forward bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const inputtext[]);

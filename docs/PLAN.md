@@ -89,7 +89,7 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 - [ ] EMS-1 – EMS-3: hitna i vatrogasci
 - [ ] VEH-10, VEH-11: frakcijska vozila, pauk
 - [ ] GOV-1, GOV-2: vlada
-- [ ] NEWS-1, TAXI-1, ARMY-1: novinari, taksi, vojska
+- [ ] NEWS-1, ARMY-1: novinari, vojska (TAXI-1 urađen 08.12.2026.)
 
 ### Faza 6: Kriminal
 - [ ] CRIME-7: maska
@@ -208,7 +208,7 @@ Goal: a player can register, create a character, play and quit, and everything i
 - [ ] EMS-1 – EMS-3: medical and fire
 - [ ] VEH-10, VEH-11: faction vehicles, impound
 - [ ] GOV-1, GOV-2: government
-- [ ] NEWS-1, TAXI-1, ARMY-1: news, taxi, army
+- [ ] NEWS-1, ARMY-1: news, army (TAXI-1 done 2026-12-08)
 
 ### Phase 6: Crime
 - [ ] CRIME-7: mask

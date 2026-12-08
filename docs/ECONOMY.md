@@ -17,6 +17,7 @@
 | Kamiondžija po turi (skill 1; svaki nivo +10%, do +40%) | po LS-u $200, Las Venturas $450, San Fierro $550 (admin menja, `/ture`) |
 | Plata u legalnoj frakciji (payday, uz bar 15 min dužnosti od prošle plate) | $1.000 / 1.400 / 1.800 / 2.200 / 2.600 / $3.000 po ranku 1–6; bande i mafije nemaju platu |
 | Sef frakcije | Novac ostavljaju članovi, uzima samo lider; država ništa ne dodaje |
+| Taksi | Putnik plaća vozaču cenu koju vozač postavi (–200) kad uđe; plate od države nema |
 | Socijalna pomoć, nezaposleni (payday) | $100 |
 | Kamata na banku (payday) | 0.05% stanja, najviše $250 |
 | Payday | Na svaki pun sat, ako je igrač od prošle plate bio aktivan bar 30 min; uplata ide na račun |
@@ -191,6 +192,7 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 | Trucker per tour (skill 1; each level +10%, up to +40%) | around LS $200, Las Venturas $450, San Fierro $550 (admins change it, `/ture`) |
 | Legal faction salary (payday, with at least 15 min on duty since the last one) | $1,000 / 1,400 / 1,800 / 2,200 / 2,600 / $3,000 by rank 1–6; gangs and mafias get none |
 | Faction safe | Members leave money, only the leader takes it; the state adds nothing |
+| Taxi | The passenger pays the driver the price the driver sets (–200) on getting in; no state salary |
 | Welfare, unemployed (payday) | $100 |
 | Bank interest (payday) | 0.05% of balance, max $250 |
 | Payday | Every full hour, if the player was active for at least 30 min since the last one; paid into the bank |

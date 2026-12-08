@@ -20,4 +20,6 @@ stock Map_PoliceExterior()
     Map_Exterior(987, 1571.92431641, -1638.85290527, 18.84051132, 0.0, 0.0, 5.97802734);
     Map_Exterior(994, 1544.4385, -1617.5925, 12.5046, 0.0, 0.0, 270.0);
     Map_Exterior(994, 1544.4385, -1632.7525, 12.5046, 0.0, 0.0, 270.0);
+    // The roof door of another reference mod; the passage itself is a door an admin makes (/napraviulaz).
+    Map_Exterior(1496, 1564.150513, -1667.3, 27.389730, 0.0, 0.0, 0.0);
 }

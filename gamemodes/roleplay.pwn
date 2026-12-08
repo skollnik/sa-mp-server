@@ -121,6 +121,7 @@
 #include "modules/job/mechanic.inc"
 #include "modules/job/trucker.inc"
 #include "modules/faction/faction.inc"
+#include "modules/faction/taxi.inc"
 #include "modules/house/house.inc"
 #include "modules/house/house_safe.inc"
 #include "modules/house/house_room.inc"
@@ -441,6 +442,7 @@ public OnPlayerInteriorChange(playerid, newinteriorid, oldinteriorid)
 public OnPlayerEditDynamicObject(playerid, STREAMER_TAG_OBJECT:objectid, response, Float:x, Float:y, Float:z, Float:rx, Float:ry, Float:rz)
 {
     Place_OnEditObject(playerid, objectid, response, x, y, z, rx, ry, rz);
+    Fac_OnEditObject(playerid, objectid, response, x, y, z, rz);
     return 1;
 }
 

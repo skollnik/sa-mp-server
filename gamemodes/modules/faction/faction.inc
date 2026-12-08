@@ -18,7 +18,8 @@ enum E_FAC_PRESET_VEHICLE
 }
 
 // Spots and models from the reference mod the police interior came from: the LSPD underground garage and roof,
-// and the ambulances in front of All Saints. Colours are the GTA ones for these models.
+// and the ambulances in front of All Saints. Colours are the GTA ones for these models. The taxis stand at Unity Station
+// as in another reference mod, without its Cabbie that would stand among our rental cars.
 static const g_FacPresetVehicles[][E_FAC_PRESET_VEHICLE] =
 {
     { FAC_TYPE_POLICE, 596, 1558.8245, -1711.8616, 5.6113, 359.8501, 0, 1 },
@@ -37,7 +38,14 @@ static const g_FacPresetVehicles[][E_FAC_PRESET_VEHICLE] =
     { FAC_TYPE_MEDIC, 416, 1177.8500, -1308.7700, 14.0000, 269.5700, 1, 3 },
     { FAC_TYPE_MEDIC, 416, 1177.9800, -1338.7200, 14.0400, 273.3200, 1, 3 },
     { FAC_TYPE_MEDIC, 416, 1186.9000, -1302.2800, 13.7000, 178.2900, 1, 3 },
-    { FAC_TYPE_MEDIC, 416, 1187.0400, -1344.9600, 13.7200, 0.7300, 1, 3 }
+    { FAC_TYPE_MEDIC, 416, 1187.0400, -1344.9600, 13.7200, 0.7300, 1, 3 },
+    { FAC_TYPE_TAXI, 420, 1804.1433, -1858.8315, 13.1935, 270.1688, 6, 1 },
+    { FAC_TYPE_TAXI, 420, 1795.1808, -1858.9021, 13.1972, 270.7393, 6, 1 },
+    { FAC_TYPE_TAXI, 420, 1785.7401, -1858.9448, 13.1982, 269.1334, 6, 1 },
+    { FAC_TYPE_TAXI, 420, 1775.2887, -1859.0066, 13.1961, 268.7748, 6, 1 },
+    { FAC_TYPE_TAXI, 420, 1765.0328, -1858.8394, 13.1933, 269.7712, 6, 1 },
+    { FAC_TYPE_TAXI, 420, 1777.2991, -1907.8423, 13.1676, 268.9652, 6, 1 },
+    { FAC_TYPE_TAXI, 438, 1805.0975, -1914.9824, 13.3948, 179.8107, 6, 76 }
 };
 
 enum E_FAC_GATE
@@ -82,6 +90,8 @@ new g_FacPicked[MAX_PLAYERS];
 new g_FacPickedName[MAX_PLAYERS][MAX_PLAYER_NAME + 1];
 new g_FacMemberAction[MAX_PLAYERS];
 new bool:g_FacSafeDeposit[MAX_PLAYERS];
+// The faction slot whose safe the admin is moving with the mouse, -1 when none.
+new g_FacSafeEdit[MAX_PLAYERS] = { -1, ... };
 
 static stock bool:Fac_IsLegal(slot)
 {
@@ -208,7 +218,21 @@ public OnFactionsLoaded()
     {
         printf("[FACTIONS] %d factions loaded.", min(rows, MAX_FACTIONS));
     }
+    // The taxi became a faction after the first ones were made, so every server gets it once, the new ones too.
+    mysql_tquery(g_SQL, "SELECT `value` FROM `server_vars` WHERE `name` = 'taxi_faction_v1'", "OnTaxiFactionChecked");
     mysql_tquery(g_SQL, "SELECT * FROM `faction_vehicles`", "OnFactionVehiclesLoaded");
+    return 1;
+}
+
+// Answered before the vehicles are read, so the new faction gets its preset taxis with the others.
+forward OnTaxiFactionChecked();
+public OnTaxiFactionChecked()
+{
+    if (cache_num_rows() == 0 && Fac_Create(FAC_TYPE_TAXI, "Taksi", true) != -1)
+    {
+        mysql_tquery(g_SQL, "INSERT INTO `server_vars` (`name`, `value`) VALUES ('taxi_faction_v1', 1)");
+        print("[FACTIONS] Taxi faction created.");
+    }
     return 1;
 }
 
@@ -331,11 +355,16 @@ static stock Fac_RefreshPoints(slot)
     }
 }
 
-static stock bool:Fac_IsAtPoint(playerid, slot, E_FAC_POINT_KIND:kind)
+static stock bool:Fac_IsNearPoint(playerid, slot, E_FAC_POINT_KIND:kind, Float:radius)
 {
     return g_FacPoint[slot][kind][fpSet] && GetPlayerInterior(playerid) == g_FacPoint[slot][kind][fpInterior]
         && GetPlayerVirtualWorld(playerid) == g_FacPoint[slot][kind][fpWorld]
-        && IsPlayerInRangeOfPoint(playerid, FAC_POINT_RADIUS, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
+        && IsPlayerInRangeOfPoint(playerid, radius, g_FacPoint[slot][kind][fpX], g_FacPoint[slot][kind][fpY], g_FacPoint[slot][kind][fpZ]);
+}
+
+static stock bool:Fac_IsAtPoint(playerid, slot, E_FAC_POINT_KIND:kind)
+{
+    return Fac_IsNearPoint(playerid, slot, kind, FAC_POINT_RADIUS);
 }
 
 forward OnFactionVehiclesLoaded();
@@ -437,7 +466,7 @@ static stock Fac_SpawnVehicle(dbid, slot, model, Float:x, Float:y, Float:z, Floa
     return vehicleid;
 }
 
-static stock Fac_LabelVehicle(vehicleid)
+stock Fac_LabelVehicle(vehicleid)
 {
     new slot = g_FacVehicle[vehicleid], text[FAC_NAME_LENGTH + 3];
     format(text, sizeof(text), "[%s]", g_Factions[slot][fcName]);
@@ -472,6 +501,8 @@ stock Fac_OnPlayerConnect(playerid)
     g_FacDuty[playerid] = false;
     g_FacDutySeconds[playerid] = 0;
     g_FacInviteFrom[playerid] = INVALID_PLAYER_ID;
+    g_FacSafeEdit[playerid] = -1;
+    Taxi_OnPlayerConnect(playerid);
 }
 
 stock Fac_OnLoadAccount(playerid)
@@ -495,11 +526,13 @@ stock Fac_OnLoadAccount(playerid)
 stock Fac_OnPlayerDisconnect(playerid)
 {
     Fac_EndDuty(playerid);
+    Taxi_EndShift(playerid);
 }
 
 stock Fac_OnPlayerDeath(playerid)
 {
     Fac_EndDuty(playerid);
+    Taxi_EndShift(playerid);
 }
 
 stock bool:Fac_IsOnDuty(playerid)
@@ -584,6 +617,7 @@ static stock Fac_SetMember(playerid, faction_dbid, rank)
     if (faction_dbid != g_PlayerFac[playerid])
     {
         Fac_EndDuty(playerid);
+        Taxi_EndShift(playerid);
     }
     g_PlayerFac[playerid] = faction_dbid;
     g_PlayerFacRank[playerid] = faction_dbid == 0 ? 0 : rank;
@@ -640,6 +674,7 @@ stock Fac_OnPayday(playerid)
 
 stock Fac_OnPlayerStateChange(playerid, PLAYER_STATE:newstate)
 {
+    Taxi_OnPlayerStateChange(playerid, newstate);
     new vehicleid = GetPlayerVehicleID(playerid);
     if (newstate != PLAYER_STATE_DRIVER || !Fac_IsVehicle(vehicleid) || Fac_HasVehicleKey(playerid, vehicleid))
     {
@@ -1451,7 +1486,7 @@ flags:d(CMD_FLAG_CHAT)
 static const g_FacEditMenu[][E_MENU_ITEM] =
 {
     { ADMIN_LEVEL_HEAD, "Ime", "izmenifrakciju %s ime", "Novo ime (3-32 znaka):" },
-    { ADMIN_LEVEL_HEAD, "Tip", "izmenifrakciju %s tip", "Tip 1-7 (policija, hitna, vlada, novinari, vojska, banda, mafija):" },
+    { ADMIN_LEVEL_HEAD, "Tip", "izmenifrakciju %s tip", "Tip 1-8: policija, hitna, vlada, novinari, vojska, banda, mafija, taksi" },
     { ADMIN_LEVEL_HEAD, "Boja", "izmenifrakciju %s boja", "Boja u obliku RRGGBB (npr. 2641FE):" },
     { ADMIN_LEVEL_HEAD, "Ormaric ovde (gde stojite)", "izmenifrakciju %s ormaric", "" },
     { ADMIN_LEVEL_HEAD, "Idi do ormarica", "izmenifrakciju %s idi", "" },
@@ -1517,7 +1552,7 @@ cmd:napravifrakciju(playerid, params[])
     new type, name[FAC_NAME_LENGTH + 1];
     if (sscanf(params, "ds[33]", type, name) || type < 1 || type > _:E_FAC_TYPE)
     {
-        Msg_Usage(playerid, "/napravifrakciju [tip 1-7] [ime] (1 policija, 2 hitna, 3 vlada, 4 novinari, 5 vojska, 6 banda, 7 mafija)");
+        Msg_Usage(playerid, "/napravifrakciju [tip 1-8] [ime] (1 policija, 2 hitna, 3 vlada, 4 novinari, 5 vojska, 6 banda, 7 mafija, 8 taksi)");
         return 1;
     }
     if (!Fac_IsValidText(name, 3, FAC_NAME_LENGTH))
@@ -1546,6 +1581,7 @@ static stock Fac_Delete(slot)
         if (Account_IsLoggedIn(i) && g_PlayerFac[i] == dbid)
         {
             Fac_EndDuty(i);
+            Taxi_EndShift(i);
             g_PlayerFac[i] = 0;
             g_PlayerFacRank[i] = 0;
             Msg_Info(i, "Frakcija %s je ugasena.", g_Factions[slot][fcName]);
@@ -1606,7 +1642,7 @@ cmd:izmenifrakciju(playerid, params[])
         Fac_ShowEditMenu(playerid, dbid);
         return 1;
     }
-    new details[96], number = strval(value);
+    new details[96], number = strval(value), bool:edit_safe;
     if (!strcmp(option, "ime", true))
     {
         if (!Fac_IsValidText(value, 3, FAC_NAME_LENGTH))
@@ -1631,6 +1667,10 @@ cmd:izmenifrakciju(playerid, params[])
             {
                 Fac_EndDuty(i);
             }
+            if (Account_IsLoggedIn(i) && g_PlayerFac[i] == dbid && g_Factions[slot][fcType] != FAC_TYPE_TAXI)
+            {
+                Taxi_EndShift(i);
+            }
         }
         format(details, sizeof(details), "frakcija %d: tip %s", dbid, g_FacTypeNames[g_Factions[slot][fcType]]);
     }
@@ -1645,11 +1685,21 @@ cmd:izmenifrakciju(playerid, params[])
         g_Factions[slot][fcColor] = (color << 8) | 0xFF;
         format(details, sizeof(details), "frakcija %d: boja %s", dbid, value);
     }
-    else if (!strcmp(option, "ormaric", true) || !strcmp(option, "sef", true))
+    else if (!strcmp(option, "ormaric", true))
     {
-        new E_FAC_POINT_KIND:kind = option[0] == 's' || option[0] == 'S' ? FAC_POINT_SAFE : FAC_POINT_LOCKER;
-        Fac_SetPointHere(playerid, slot, kind);
-        format(details, sizeof(details), "frakcija %d: %s postavljen", dbid, kind == FAC_POINT_SAFE ? ("sef") : ("ormaric"));
+        Fac_SetPointHere(playerid, slot, FAC_POINT_LOCKER);
+        format(details, sizeof(details), "frakcija %d: ormaric postavljen", dbid);
+    }
+    else if (!strcmp(option, "sef", true))
+    {
+        // A safe nearby is moved with the mouse; one far away or not yet placed first comes in front of the admin.
+        if (Fac_StartSafeEdit(playerid, slot))
+        {
+            return 1;
+        }
+        Fac_SetPointHere(playerid, slot, FAC_POINT_SAFE);
+        edit_safe = true;
+        format(details, sizeof(details), "frakcija %d: sef postavljen", dbid);
     }
     else if (!strcmp(option, "idi", true) || !strcmp(option, "idisef", true))
     {
@@ -1698,7 +1748,71 @@ cmd:izmenifrakciju(playerid, params[])
     }
     Staff_Log(playerid, "faction", INVALID_PLAYER_ID, details);
     Msg_Admin(playerid, "Izmenjena je %s.", details);
+    if (edit_safe)
+    {
+        Fac_StartSafeEdit(playerid, slot);
+    }
     return 1;
+}
+
+stock bool:Fac_StartSafeEdit(playerid, slot)
+{
+    new STREAMER_TAG_OBJECT:object = g_FacPoint[slot][FAC_POINT_SAFE][fpObject];
+    if (!IsValidDynamicObject(object) || !Fac_IsNearPoint(playerid, slot, FAC_POINT_SAFE, 15.0))
+    {
+        return false;
+    }
+    Place_Stop(playerid);
+    g_FacSafeEdit[playerid] = slot;
+    // A just-made object reaches the client only on the next streamer pass, and the arrows need it there.
+    Streamer_Update(playerid, STREAMER_TYPE_OBJECT);
+    EditDynamicObject(playerid, object);
+    Msg_Info(playerid, "Pomerajte sef strelicama (mis); sam legne na pod. Disketa cuva, ESC ga ostavlja gde je bio.");
+    return true;
+}
+
+// The map's own objects are not in the collision data, so a floor found far from the admin's feet is the GTA world
+// under the map; then the safe stands at the admin's feet.
+static stock Float:Fac_SafeFloorZ(playerid, Float:x, Float:y, Float:z)
+{
+    new Float:px, Float:py, Float:pz, Float:floorz;
+    GetPlayerPos(playerid, px, py, pz);
+    if (Place_FloorZ(FAC_SAFE_MODEL, x, y, z + 1.0, floorz) && floatabs(floorz - (pz - 1.0)) < 0.6)
+    {
+        return floorz;
+    }
+    return pz - 1.0;
+}
+
+// The safe stays upright and turns only around itself, like a house safe.
+stock Fac_OnEditObject(playerid, STREAMER_TAG_OBJECT:objectid, response, Float:x, Float:y, Float:z, Float:rz)
+{
+    new slot = g_FacSafeEdit[playerid];
+    if (slot == -1 || EDIT_RESPONSE:response == EDIT_RESPONSE_UPDATE)
+    {
+        return;
+    }
+    g_FacSafeEdit[playerid] = -1;
+    if (!g_Factions[slot][fcUsed] || objectid != g_FacPoint[slot][FAC_POINT_SAFE][fpObject])
+    {
+        return;
+    }
+    if (EDIT_RESPONSE:response != EDIT_RESPONSE_FINAL || !Staff_CheckAdmin(playerid, ADMIN_LEVEL_HEAD) || GetPlayerDistanceFromPoint(playerid, x, y, z) > 15.0)
+    {
+        Fac_RefreshPoint(slot, FAC_POINT_SAFE);
+        Msg_Info(playerid, "Sef je ostao gde je bio.");
+        return;
+    }
+    g_FacPoint[slot][FAC_POINT_SAFE][fpX] = x;
+    g_FacPoint[slot][FAC_POINT_SAFE][fpY] = y;
+    g_FacPoint[slot][FAC_POINT_SAFE][fpZ] = Fac_SafeFloorZ(playerid, x, y, z);
+    g_FacPoint[slot][FAC_POINT_SAFE][fpA] = rz;
+    Fac_Save(slot);
+    Fac_RefreshPoint(slot, FAC_POINT_SAFE);
+    new details[64];
+    format(details, sizeof(details), "frakcija %d: sef pomeren", g_Factions[slot][fcDbId]);
+    Staff_Log(playerid, "faction", INVALID_PLAYER_ID, details);
+    Msg_Success(playerid, "Sef je pomeren i stoji na podu.");
 }
 
 // Admins put players in a faction at any rank, the leader (rank 6) included; 0 as the faction takes them out.
