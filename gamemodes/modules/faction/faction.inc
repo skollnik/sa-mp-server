@@ -19,7 +19,9 @@ enum E_FAC_PRESET_VEHICLE
 
 // Spots and models from the reference mod the police interior came from: the LSPD underground garage and roof,
 // and the ambulances in front of All Saints. Colours are the GTA ones for these models. The taxis stand at Unity Station
-// as in another reference mod, without its Cabbie that would stand among our rental cars.
+// as in another reference mod, without its Cabbie that would stand among our rental cars. The SAJ base is the Balkan mod's
+// whose headquarters we use, the news agency stands at its building as in another Balkan mod, and the army is the Ocean Docks
+// base of the police reference mod, with the Patriot where it used two vehicle models the game does not have.
 static const g_FacPresetVehicles[][E_FAC_PRESET_VEHICLE] =
 {
     { FAC_TYPE_POLICE, 596, 1558.8245, -1711.8616, 5.6113, 359.8501, 0, 1 },
@@ -45,7 +47,49 @@ static const g_FacPresetVehicles[][E_FAC_PRESET_VEHICLE] =
     { FAC_TYPE_TAXI, 420, 1775.2887, -1859.0066, 13.1961, 268.7748, 6, 1 },
     { FAC_TYPE_TAXI, 420, 1765.0328, -1858.8394, 13.1933, 269.7712, 6, 1 },
     { FAC_TYPE_TAXI, 420, 1777.2991, -1907.8423, 13.1676, 268.9652, 6, 1 },
-    { FAC_TYPE_TAXI, 438, 1805.0975, -1914.9824, 13.3948, 179.8107, 6, 76 }
+    { FAC_TYPE_TAXI, 438, 1805.0975, -1914.9824, 13.3948, 179.8107, 6, 76 },
+    { FAC_TYPE_SAJ, 490, 1525.4077, -1460.8560, 9.6298, 181.9984, 0, 0 },
+    { FAC_TYPE_SAJ, 490, 1513.0734, -1460.4327, 9.6282, 178.9747, 0, 0 },
+    { FAC_TYPE_SAJ, 490, 1519.3411, -1460.2828, 9.6289, 180.4818, 0, 0 },
+    { FAC_TYPE_SAJ, 579, 1541.9528, -1487.4800, 13.6992, 89.9466, 0, 0 },
+    { FAC_TYPE_SAJ, 579, 1541.9541, -1494.4430, 13.6988, 89.6866, 0, 0 },
+    { FAC_TYPE_SAJ, 541, 1535.5037, -1503.9263, 13.2749, 357.5307, 0, 0 },
+    { FAC_TYPE_SAJ, 541, 1531.7379, -1503.8346, 13.2751, 359.2502, 0, 0 },
+    { FAC_TYPE_SAJ, 560, 1528.0179, -1503.7708, 13.2750, 358.8257, 0, 0 },
+    { FAC_TYPE_SAJ, 560, 1524.2797, -1503.7529, 13.2752, 359.8503, 0, 0 },
+    { FAC_TYPE_SAJ, 560, 1520.5040, -1503.8784, 13.2751, 0.6657, 0, 0 },
+    { FAC_TYPE_SAJ, 528, 1514.5786, -1501.2070, 13.6137, 357.8248, 0, 0 },
+    { FAC_TYPE_SAJ, 528, 1510.8104, -1501.2827, 13.6132, 357.6607, 0, 0 },
+    { FAC_TYPE_SAJ, 497, 1483.9724, -1478.2981, 40.7001, 84.7799, 0, 0 },
+    { FAC_TYPE_SAJ, 497, 1485.1407, -1463.6039, 40.7058, 90.5689, 0, 0 },
+    { FAC_TYPE_SAJ, 427, 1523.4999, -1485.9080, 13.6829, 90.2464, 0, 0 },
+    { FAC_TYPE_SAJ, 427, 1511.9197, -1485.9379, 13.6828, 90.2881, 0, 0 },
+    { FAC_TYPE_SAJ, 490, 1503.8151, -1488.1561, 13.6800, 181.1492, 0, 0 },
+    { FAC_TYPE_SAJ, 490, 1498.4058, -1488.3319, 13.6837, 181.5571, 0, 0 },
+    { FAC_TYPE_NEWS, 586, 281.6036, -1531.7219, 24.1139, 233.8957, 2, 1 },
+    { FAC_TYPE_NEWS, 586, 285.0352, -1526.8572, 24.1139, 236.4371, 2, 1 },
+    { FAC_TYPE_NEWS, 586, 288.1447, -1522.3856, 24.1136, 234.4148, 2, 1 },
+    { FAC_TYPE_NEWS, 586, 291.3245, -1517.8201, 24.1140, 234.0597, 2, 1 },
+    { FAC_TYPE_NEWS, 586, 294.3503, -1513.4539, 24.1140, 234.8579, 2, 1 },
+    { FAC_TYPE_NEWS, 488, 344.1000, -1484.3000, 78.7000, 233.7450, 2, 1 },
+    { FAC_TYPE_NEWS, 582, 292.3000, -1544.8000, 24.6000, 55.7660, 2, 1 },
+    { FAC_TYPE_NEWS, 582, 307.6904, -1482.2733, 24.6542, 236.6999, 2, 1 },
+    { FAC_TYPE_NEWS, 582, 304.4000, -1486.8000, 24.6000, 233.7451, 2, 1 },
+    { FAC_TYPE_NEWS, 582, 301.1000, -1491.4000, 24.6000, 233.7500, 2, 1 },
+    { FAC_TYPE_NEWS, 582, 295.0000, -1540.4000, 24.6000, 55.4919, 2, 1 },
+    { FAC_TYPE_NEWS, 582, 298.0000, -1536.0000, 24.6000, 57.0000, 2, 1 },
+    { FAC_TYPE_ARMY, 548, 2796.4312, -2352.4541, 18.2317, 180.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 548, 2772.1479, -2352.4541, 18.2317, 180.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2729.6877, -2421.6099, 13.4136, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2729.6877, -2430.8127, 13.4136, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2729.6877, -2448.7468, 13.4136, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2729.6877, -2459.2229, 13.4136, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2729.6877, -2467.9338, 13.4136, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 431, 2730.4248, -2476.7371, 13.6841, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 431, 2730.4248, -2486.0408, 13.6841, 270.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 433, 2773.7788, -2542.4858, 14.1210, 0.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2794.5703, -2472.8774, 13.5726, 90.0000, 61, 61 },
+    { FAC_TYPE_ARMY, 470, 2794.5703, -2482.0837, 13.5726, 90.0000, 61, 61 }
 };
 
 enum E_FAC_GATE
@@ -68,7 +112,10 @@ static const g_FacGates[][E_FAC_GATE] =
     { FAC_TYPE_POLICE, 968, 0, 15.0, { 1544.700317, -1630.735717, 13.096980, -1.0, -91.0, 269.972869 }, { 1544.700317, -1630.735717, 12.924660, 0.0, 0.0, 270.972869 }, 0.1 },
     { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1795.321899, -15.746219, 999.549377, 0.0, 0.0, 0.0 }, { 1795.321899, -15.746219, 998.049377, 0.0, 0.0, 0.0 }, 2.0 },
     { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1790.687134, -29.302055, 999.549377, 0.0, 0.0, 90.0 }, { 1790.687134, -29.302055, 998.049377, 0.0, 0.0, 90.0 }, 2.0 },
-    { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1793.962280, -16.175106, 999.549377, 0.0, 0.0, 180.0 }, { 1793.962280, -16.175106, 998.049377, 0.0, 0.0, 180.0 }, 2.0 }
+    { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1793.962280, -16.175106, 999.549377, 0.0, 0.0, 180.0 }, { 1793.962280, -16.175106, 998.049377, 0.0, 0.0, 180.0 }, 2.0 },
+    // The two gates of the army base, as the police reference mod has them.
+    { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.16040, -2399.64966, 15.26770, 0.0, 0.0, 90.0 }, { 2720.16040, -2389.71362, 15.26770, 0.0, 0.0, 90.0 }, 3.0 },
+    { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.20361, -2498.23486, 15.26770, 0.0, 0.0, 90.0 }, { 2720.20361, -2488.14697, 15.26770, 0.0, 0.0, 90.0 }, 3.0 }
 };
 
 static STREAMER_TAG_OBJECT:g_FacGateObject[sizeof(g_FacGates)];
@@ -95,7 +142,13 @@ new g_FacSafeEdit[MAX_PLAYERS] = { -1, ... };
 
 static stock bool:Fac_IsLegal(slot)
 {
-    return g_Factions[slot][fcType] <= FAC_TYPE_ARMY;
+    return g_Factions[slot][fcType] <= FAC_TYPE_ARMY || g_Factions[slot][fcType] == FAC_TYPE_SAJ;
+}
+
+// The special unit works with the police: their gates open for it too.
+static stock bool:Fac_TypeMatches(E_FAC_TYPE:wanted, E_FAC_TYPE:type)
+{
+    return type == wanted || (wanted == FAC_TYPE_POLICE && type == FAC_TYPE_SAJ);
 }
 
 // The legal factions and the taxi have a locker, duty and a uniform; the taxi gets no salary or radio.
@@ -224,20 +277,52 @@ public OnFactionsLoaded()
     {
         printf("[FACTIONS] %d factions loaded.", min(rows, MAX_FACTIONS));
     }
-    // The taxi became a faction after the first ones were made, so every server gets it once, the new ones too.
-    mysql_tquery(g_SQL, "SELECT `value` FROM `server_vars` WHERE `name` = 'taxi_faction_v1'", "OnTaxiFactionChecked");
+    mysql_tquery(g_SQL, "SELECT `name` FROM `server_vars` WHERE `name` LIKE '%%_faction_v1'", "OnLaterFactionsChecked");
     mysql_tquery(g_SQL, "SELECT * FROM `faction_vehicles`", "OnFactionVehiclesLoaded");
     return 1;
 }
 
-// Answered before the vehicles are read, so the new faction gets its preset taxis with the others.
-forward OnTaxiFactionChecked();
-public OnTaxiFactionChecked()
+enum E_FAC_LATER
 {
-    if (cache_num_rows() == 0 && Fac_Create(FAC_TYPE_TAXI, "Taxi", true) != -1)
+    flVar[24],
+    E_FAC_TYPE:flType,
+    flName[FAC_NAME_LENGTH + 1]
+}
+
+// Factions added after the first ones were made: every server gets each once, the new ones too, with its preset vehicles.
+// The names are the ones the Balkan reference mods use.
+static const g_FacAddedLater[][E_FAC_LATER] =
+{
+    { "taxi_faction_v1", FAC_TYPE_TAXI, "Taxi" },
+    { "saj_faction_v1", FAC_TYPE_SAJ, "SAJ" },
+    { "news_faction_v1", FAC_TYPE_NEWS, "Novinarska agencija" },
+    { "army_faction_v1", FAC_TYPE_ARMY, "Armija" }
+};
+
+// Answered before the vehicles are read, so the new factions get their preset vehicles with the others.
+forward OnLaterFactionsChecked();
+public OnLaterFactionsChecked()
+{
+    new name[32], query[128];
+    for (new i = 0; i < sizeof(g_FacAddedLater); i++)
     {
-        mysql_tquery(g_SQL, "INSERT INTO `server_vars` (`name`, `value`) VALUES ('taxi_faction_v1', 1)");
-        print("[FACTIONS] Taxi faction created.");
+        new bool:done;
+        for (new row = 0; row < cache_num_rows(); row++)
+        {
+            cache_get_value_name(row, "name", name);
+            if (!strcmp(name, g_FacAddedLater[i][flVar]))
+            {
+                done = true;
+                break;
+            }
+        }
+        if (done || Fac_Create(g_FacAddedLater[i][flType], g_FacAddedLater[i][flName], true) == -1)
+        {
+            continue;
+        }
+        mysql_format(g_SQL, query, sizeof(query), "INSERT INTO `server_vars` (`name`, `value`) VALUES ('%e', 1)", g_FacAddedLater[i][flVar]);
+        mysql_tquery(g_SQL, query);
+        printf("[FACTIONS] Faction %s created.", g_FacAddedLater[i][flName]);
     }
     return 1;
 }
@@ -533,12 +618,14 @@ stock Fac_OnPlayerDisconnect(playerid)
 {
     Fac_EndDuty(playerid);
     Taxi_EndShift(playerid);
+    Taxi_EndRide(playerid);
 }
 
 stock Fac_OnPlayerDeath(playerid)
 {
     Fac_EndDuty(playerid);
     Taxi_EndShift(playerid);
+    Taxi_EndRide(playerid);
 }
 
 stock bool:Fac_IsOnDuty(playerid)
@@ -716,9 +803,10 @@ stock Fac_OnPlayerEnterVehicle(playerid, vehicleid, bool:ispassenger)
     }
 }
 
+// Service vehicles come back with a full tank; gangs and mafias fill theirs at the pump, as in the reference mods.
 stock Fac_OnVehicleSpawn(vehicleid)
 {
-    if (g_FacVehicle[vehicleid] != -1)
+    if (g_FacVehicle[vehicleid] != -1 && Fac_HasDuty(g_FacVehicle[vehicleid]))
     {
         Fuel_Set(vehicleid, float(Fuel_TankSize(GetVehicleModel(vehicleid))));
     }
@@ -1351,7 +1439,7 @@ static stock Fac_CreateGates()
 static stock bool:Fac_CanOpenGate(playerid, gate)
 {
     new slot = Fac_Of(playerid), interior = g_FacGates[gate][fgInterior];
-    if (!Staff_IsAdminOnDuty(playerid) && (slot == -1 || g_Factions[slot][fcType] != g_FacGates[gate][fgType]))
+    if (!Staff_IsAdminOnDuty(playerid) && (slot == -1 || !Fac_TypeMatches(g_FacGates[gate][fgType], g_Factions[slot][fcType])))
     {
         return false;
     }
@@ -1518,7 +1606,7 @@ flags:d(CMD_FLAG_CHAT)
 static const g_FacEditMenu[][E_MENU_ITEM] =
 {
     { ADMIN_LEVEL_HEAD, "Ime", "izmenifrakciju %s ime", "Novo ime (3-32 znaka):" },
-    { ADMIN_LEVEL_HEAD, "Tip", "izmenifrakciju %s tip", "Tip 1-8: policija, hitna, vlada, novinari, vojska, banda, mafija, taksi" },
+    { ADMIN_LEVEL_HEAD, "Tip", "izmenifrakciju %s tip", "Tip 1-9 (spisak tipova: /napravifrakciju bez imena)" },
     { ADMIN_LEVEL_HEAD, "Boja", "izmenifrakciju %s boja", "Boja u obliku RRGGBB (npr. 2641FE):" },
     { ADMIN_LEVEL_HEAD, "Ormaric ovde (gde stojite)", "izmenifrakciju %s ormaric", "" },
     { ADMIN_LEVEL_HEAD, "Idi do ormarica", "izmenifrakciju %s idi", "" },
@@ -1584,7 +1672,7 @@ cmd:napravifrakciju(playerid, params[])
     new type, name[FAC_NAME_LENGTH + 1];
     if (sscanf(params, "ds[33]", type, name) || type < 1 || type > _:E_FAC_TYPE)
     {
-        Msg_Usage(playerid, "/napravifrakciju [tip 1-8] [ime] (1 policija, 2 hitna, 3 vlada, 4 novinari, 5 vojska, 6 banda, 7 mafija, 8 taksi)");
+        Msg_Usage(playerid, "/napravifrakciju [tip 1-9] [ime] (1 policija, 2 hitna, 3 vlada, 4 novinari, 5 vojska, 6 banda, 7 mafija, 8 taksi, 9 SAJ)");
         return 1;
     }
     if (!Fac_IsValidText(name, 3, FAC_NAME_LENGTH))

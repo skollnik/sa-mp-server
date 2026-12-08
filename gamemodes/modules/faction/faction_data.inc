@@ -14,7 +14,9 @@
 // A legal faction pays on payday only to members who were on duty this long since the last one.
 #define FAC_PAY_MIN_DUTY_S      (900)
 #define FAC_BUDGET_MAX          (100000000)
-#define TAXI_FARE_MAX           (200)
+#define TAXI_FARE_MAX           (50)
+// The fare is taken again every this many milliseconds of the ride, as in the reference mod.
+#define TAXI_TICK_MS            (15000)
 #define TAXI_CALL_TEXT          (64)
 #define TAXI_CALL_S             (600)
 #define TAXI_CALL_COOLDOWN_S    (60)
@@ -29,12 +31,13 @@ enum E_FAC_TYPE
     FAC_TYPE_GANG,
     FAC_TYPE_MAFIA,
     // Added after the others so the types saved in the DB keep their numbers.
-    FAC_TYPE_TAXI
+    FAC_TYPE_TAXI,
+    FAC_TYPE_SAJ
 }
 
 new const g_FacTypeNames[E_FAC_TYPE][] =
 {
-    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija", "Taxi"
+    "Policija", "Hitna pomoc", "Vlada", "Novinari", "Vojska", "Banda", "Mafija", "Taxi", "Specijalna jedinica"
 };
 
 // Pay per rank on payday for legal factions, taken from the city budget (government.inc).
@@ -50,7 +53,8 @@ new const g_FacRankNames[E_FAC_TYPE][FAC_RANKS][FAC_RANK_LENGTH + 1] =
     { "Vojnik", "Desetar", "Vodnik", "Porucnik", "Kapetan", "General" },
     { "Pocetnik", "Clan", "Iskusni clan", "Desna ruka", "Zamenik", "Vodja" },
     { "Saradnik", "Vojnik", "Kapo", "Savetnik", "Zamenik", "Don" },
-    { "Pripravnik", "Taksista", "Iskusni taksista", "Dispecer", "Zamenik direktora", "Direktor" }
+    { "Pripravnik", "Taksista", "Iskusni taksista", "Dispecer", "Zamenik direktora", "Direktor" },
+    { "Pripravnik", "Operativac", "Stariji operativac", "Vodja tima", "Zamenik komandanta", "Komandant" }
 };
 
 // Uniforms by rank (men) and one for women, fixed by the faction type; 0 keeps the player's own clothes.
@@ -63,12 +67,13 @@ new const g_FacDefaultSkins[E_FAC_TYPE][FAC_RANKS + 1] =
     { 287, 287, 287, 287, 287, 287, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
     { 0, 0, 0, 0, 0, 0, 0 },
-    { 255, 255, 255, 255, 255, 255, 0 }
+    { 255, 255, 255, 255, 255, 255, 0 },
+    { 163, 164, 166, 217, 165, 286, 0 }
 };
 
 new const g_FacDefaultColors[E_FAC_TYPE] =
 {
-    0x2641FEFF, 0xFF8282FF, 0x8D8DFFFF, 0xFFA500FF, 0x5A6B3CFF, 0x33AA33FF, 0x9E9E9EFF, 0xFFD720FF
+    0x2641FEFF, 0xFF8282FF, 0x8D8DFFFF, 0xFFA500FF, 0x5A6B3CFF, 0x33AA33FF, 0x9E9E9EFF, 0xFFD720FF, 0x4B4B4BFF
 };
 
 enum E_FACTION

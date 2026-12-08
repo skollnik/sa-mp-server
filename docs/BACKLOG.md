@@ -73,8 +73,9 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Vlasnik postavlja sefove frakcija (`/izmenifrakciju [id]` → Sef ovde) i lidere (`/makeleader`); ormarići su postavljeni, vozila LSPD-a i hitne su dodata (07.12.2026.) |
 | Megafon (`/m`) dolazi sa policijskim vozilima (korak policije) |
 | Vlasnik proverava prolaz „Krov“ posle restarta (svet mu je ispravljen na 1004) i ponovo čuva sef frakcije (stari je sačuvan upola u podu); postavlja ormarić taksija napolju kod Unity (08.12.2026.) |
-| Taksimetar kao u referentnim modovima: cena na svakih 15 s vožnje, skida se u toku vožnje, prikaz na ekranu (predlog čeka odobrenje) (09.12.2026.) |
-| Nove legalne frakcije iz referentnih modova: specijalna jedinica (SAJ/SWAT) i FBI kao policijski tipovi (predlog čeka odobrenje) (09.12.2026.) |
+| HEALTH-1 – HEALTH-4: ranjavanje, `/damages`, bolnica, PK/CK (odobreno, sledeće po redu) (09.12.2026.) |
+| SAJ: lift iz baze u garažu (1510.2, -1480.5) i na krov (1495.4, -1474.2) kao u referentnom modu; vlasnik postavlja ormariće i sefove novih frakcija (09.12.2026.) |
+| FBI kao frakcija (u Balkan modovima postoji, vlasnik nije tražio) (09.12.2026.) |
 | Vozila vlade, ako vlada ostaje (modeli iz referentnog moda, mesta na parkingu opštine) (07.12.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
 | Uniforme frakcija: ne pakuju se u kesu i ne idu u ormar (`Clothes_CanBag` zna samo za svakodnevnu odeću) |
@@ -334,6 +335,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 08.12.2026. | Taksi frakcija (TAXI-1): 7 vozila kod Unity stanice, `/fare`, naplata pri ulasku, poziv 444 i `/prihvatitaksi`; sef frakcije se pomera strelicama mišem i sam legne na pod; vrata na krovu LSPD-a iz referentnog moda; vlada ostaje |
 | 08.12.2026. | Vlada (GOV-1): gradska kasa, plate iz kase, `/porez`, `/budzet`, `/gov`; kamere kažnjavaju vozila frakcija (ne za brzinu uz sirenu); taksi je „Taxi“ sa dužnošću i uniformom; izlaz vrata u tuđem enterijeru deli njegov svet; sef više ne tone u pod |
 | 09.12.2026. | F na vozilu frakcije za čijim volanom neko sedi više ne izbacuje vozača (putnik je tako prekinuo smenu taksisti) |
+| 09.12.2026. | Taksimetar na svakih 15 s ($1–50) sa prikazom na ekranu; vozila bandi i mafija bez punog rezervoara posle respawna; frakcije SAJ (novi tip), Novinarska agencija i Armija sa bazama, mapama (SAJ enterijer, vojna baza) i vozilima iz referentnih modova; vrata „SAJ“ |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -429,8 +431,9 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | The owner sets up the faction safes (`/izmenifrakciju [id]` → Sef ovde) and leaders (`/makeleader`); the lockers are set, and the LSPD and hospital vehicles are added (2026-12-07) |
 | The megaphone (`/m`) comes with police vehicles (the police step) |
 | The owner checks the "Krov" passage after a restart (its world is fixed to 1004) and saves the faction safe again (the old one was saved half in the floor); places the taxi locker outside at Unity (2026-12-08) |
-| The taxi meter as in the reference mods: a price for every 15 s of the ride, taken during the ride, shown on screen (the proposal awaits approval) (2026-12-09) |
-| New legal factions from the reference mods: a special unit (SAJ/SWAT) and the FBI as police types (the proposal awaits approval) (2026-12-09) |
+| HEALTH-1 – HEALTH-4: wounding, `/damages`, hospital, PK/CK (approved, next up) (2026-12-09) |
+| SAJ: the lift from the base to the garage (1510.2, -1480.5) and the roof (1495.4, -1474.2) as in the reference mod; the owner places lockers and safes for the new factions (2026-12-09) |
+| The FBI as a faction (exists in the Balkan mods, the owner did not ask for it) (2026-12-09) |
 | Government vehicles, if the government stays (models from the reference mod, spots in the city hall parking) (2026-12-07) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
 | Faction uniforms: never packed into a bag or put in a wardrobe (`Clothes_CanBag` only knows everyday clothes) |
@@ -690,6 +693,7 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-08 | The taxi faction (TAXI-1): 7 vehicles at Unity Station, `/fare`, payment on getting in, the 444 call and `/prihvatitaksi`; the faction safe moves with the mouse arrows and rests on the floor by itself; the LSPD roof door from the reference mod; the government stays |
 | 2026-12-08 | The government (GOV-1): the city budget, salaries from it, `/porez`, `/budzet`, `/gov`; cameras fine faction vehicles (not for speed with the siren); the taxi is "Taxi" with duty and a uniform; a door exit in another door's interior shares its world; the safe no longer sinks into the floor |
 | 2026-12-09 | F at a faction vehicle with someone at the wheel no longer pulls the driver out (a passenger ended a taxi driver's shift that way) |
+| 2026-12-09 | The taxi meter every 15 s ($1–50) shown on screen; gang and mafia vehicles without a full tank on respawn; the SAJ (a new type), Novinarska agencija and Armija factions with bases, maps (the SAJ interior, the army base) and vehicles from the reference mods; the "SAJ" door |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

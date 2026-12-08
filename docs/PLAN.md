@@ -90,7 +90,7 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 - [ ] VEH-10, VEH-11: frakcijska vozila, pauk
 - [x] GOV-1: vlada (gradska kasa, porez, `/gov`; 08.12.2026.)
 - [ ] GOV-2: sud i advokati
-- [ ] NEWS-1, ARMY-1: novinari, vojska (TAXI-1 urađen 08.12.2026.)
+- [ ] NEWS-1, ARMY-1: novinari, vojska (frakcije, baze i vozila napravljeni 09.12.2026.; fale `/news`, `/live`, konvoj); TAXI-1 urađen 08.12.2026.; SAJ napravljen 09.12.2026.
 
 ### Faza 6: Kriminal
 - [ ] CRIME-7: maska
@@ -210,7 +210,7 @@ Goal: a player can register, create a character, play and quit, and everything i
 - [ ] VEH-10, VEH-11: faction vehicles, impound
 - [x] GOV-1: government (city budget, tax, `/gov`; 2026-12-08)
 - [ ] GOV-2: court and lawyers
-- [ ] NEWS-1, ARMY-1: news, army (TAXI-1 done 2026-12-08)
+- [ ] NEWS-1, ARMY-1: news, army (factions, bases and vehicles made 2026-12-09; `/news`, `/live`, convoy missing); TAXI-1 done 2026-12-08; SAJ made 2026-12-09
 
 ### Phase 6: Crime
 - [ ] CRIME-7: mask

@@ -1,10 +1,16 @@
 // The taxi faction as in the reference mods: the meter (/fare) in a faction taxi, the fare paid to the driver when a
-// passenger gets in, and calls to 444 for the drivers on shift.
+// passenger gets in and again every 15 seconds of the ride, and calls to 444 for the drivers on shift.
 static g_TaxiFare[MAX_PLAYERS];
 static g_TaxiVehicle[MAX_PLAYERS];
 static g_TaxiEarned[MAX_PLAYERS];
 static g_TaxiCallAt[MAX_PLAYERS];
 static g_TaxiCallLast[MAX_PLAYERS];
+// A passenger's ride: the driver, what was paid so far and the timer that takes the fare again.
+static g_TaxiRideDriver[MAX_PLAYERS];
+static g_TaxiRidePaid[MAX_PLAYERS];
+static g_TaxiRideTimer[MAX_PLAYERS];
+// The meter on screen: the driver's price and earnings, or the passenger's ride so far.
+static PlayerText:g_TaxiMeter[MAX_PLAYERS] = { INVALID_PLAYER_TEXT_DRAW, ... };
 
 stock Taxi_OnPlayerConnect(playerid)
 {
@@ -13,6 +19,39 @@ stock Taxi_OnPlayerConnect(playerid)
     g_TaxiEarned[playerid] = 0;
     g_TaxiCallAt[playerid] = 0;
     g_TaxiCallLast[playerid] = 0;
+    g_TaxiRideDriver[playerid] = INVALID_PLAYER_ID;
+    g_TaxiRidePaid[playerid] = 0;
+    g_TaxiRideTimer[playerid] = 0;
+    g_TaxiMeter[playerid] = INVALID_PLAYER_TEXT_DRAW;
+}
+
+static stock Taxi_ShowMeter(playerid, const text[])
+{
+    if (g_TaxiMeter[playerid] == INVALID_PLAYER_TEXT_DRAW)
+    {
+        g_TaxiMeter[playerid] = CreatePlayerTextDraw(playerid, 500.0, 360.0, "_");
+        PlayerTextDrawFont(playerid, g_TaxiMeter[playerid], TEXT_DRAW_FONT_1);
+        PlayerTextDrawLetterSize(playerid, g_TaxiMeter[playerid], 0.3, 1.2);
+        PlayerTextDrawSetOutline(playerid, g_TaxiMeter[playerid], 1);
+    }
+    PlayerTextDrawSetString(playerid, g_TaxiMeter[playerid], text);
+    PlayerTextDrawShow(playerid, g_TaxiMeter[playerid]);
+}
+
+static stock Taxi_HideMeter(playerid)
+{
+    if (g_TaxiMeter[playerid] != INVALID_PLAYER_TEXT_DRAW)
+    {
+        PlayerTextDrawDestroy(playerid, g_TaxiMeter[playerid]);
+        g_TaxiMeter[playerid] = INVALID_PLAYER_TEXT_DRAW;
+    }
+}
+
+static stock Taxi_ShowDriverMeter(playerid)
+{
+    new text[64];
+    format(text, sizeof(text), "~y~TAXIMETAR~n~~w~$%d / 15 s~n~Zarada: ~g~$%d", g_TaxiFare[playerid], g_TaxiEarned[playerid]);
+    Taxi_ShowMeter(playerid, text);
 }
 
 static stock bool:Taxi_IsMember(playerid)
@@ -57,12 +96,81 @@ stock Taxi_EndShift(playerid)
     new vehicleid = g_TaxiVehicle[playerid];
     g_TaxiFare[playerid] = 0;
     g_TaxiVehicle[playerid] = INVALID_VEHICLE_ID;
+    for (new i = 0; i < MAX_PLAYERS; i++)
+    {
+        if (g_TaxiRideDriver[i] == playerid)
+        {
+            Taxi_EndRide(i);
+        }
+    }
     if (Fac_IsVehicle(vehicleid))
     {
         Fac_LabelVehicle(vehicleid);
     }
+    Taxi_HideMeter(playerid);
     Msg_Info(playerid, "Taksimetar je ugasen. Zarada u ovoj smeni: $%d.", g_TaxiEarned[playerid]);
     g_TaxiEarned[playerid] = 0;
+}
+
+// What was paid stays paid; the ride just stops.
+stock Taxi_EndRide(passenger)
+{
+    if (g_TaxiRideDriver[passenger] == INVALID_PLAYER_ID)
+    {
+        return;
+    }
+    KillTimer(g_TaxiRideTimer[passenger]);
+    g_TaxiRideTimer[passenger] = 0;
+    g_TaxiRideDriver[passenger] = INVALID_PLAYER_ID;
+    Taxi_HideMeter(passenger);
+    Msg_Info(passenger, "Voznja taksijem je zavrsena. Ukupno ste platili $%d.", g_TaxiRidePaid[passenger]);
+    g_TaxiRidePaid[passenger] = 0;
+}
+
+// One fare from the passenger to the driver; false when the passenger has not got it, and then nothing moves.
+static stock bool:Taxi_Charge(passenger, driver)
+{
+    new fare = g_TaxiFare[driver];
+    if (g_Player[passenger][pCash] < fare)
+    {
+        return false;
+    }
+    // Taken from the passenger before the driver gets it, and both saved, so a crash in between cannot copy money.
+    Money_GiveCash(passenger, -fare, "voznja taksijem");
+    Money_GiveCash(driver, fare, "voznja taksijem");
+    Account_Save(passenger);
+    Account_Save(driver);
+    g_TaxiEarned[driver] += fare;
+    g_TaxiRidePaid[passenger] += fare;
+    new text[64];
+    format(text, sizeof(text), "~y~TAXIMETAR~n~~w~Voznja: ~g~$%d", g_TaxiRidePaid[passenger]);
+    Taxi_ShowMeter(passenger, text);
+    Taxi_ShowDriverMeter(driver);
+    return true;
+}
+
+forward Taxi_RideTick(passenger);
+public Taxi_RideTick(passenger)
+{
+    new driver = g_TaxiRideDriver[passenger];
+    if (driver == INVALID_PLAYER_ID)
+    {
+        return 1;
+    }
+    if (GetPlayerState(passenger) != PLAYER_STATE_PASSENGER || GetPlayerVehicleID(passenger) != g_TaxiVehicle[driver])
+    {
+        Taxi_EndRide(passenger);
+        return 1;
+    }
+    if (Taxi_Charge(passenger, driver))
+    {
+        return 1;
+    }
+    RemovePlayerFromVehicle(passenger);
+    Msg_Error(passenger, "Nemate vise novca za voznju; izlazite iz taksija.");
+    Msg_Info(driver, "Putnik %s je ostao bez novca i izlazi.", Account_Name(passenger));
+    Taxi_EndRide(passenger);
+    return 1;
 }
 
 stock Taxi_OnPlayerStateChange(playerid, PLAYER_STATE:newstate)
@@ -70,6 +178,10 @@ stock Taxi_OnPlayerStateChange(playerid, PLAYER_STATE:newstate)
     if (g_TaxiFare[playerid] > 0 && newstate != PLAYER_STATE_DRIVER)
     {
         Taxi_EndShift(playerid);
+    }
+    if (g_TaxiRideDriver[playerid] != INVALID_PLAYER_ID && newstate != PLAYER_STATE_PASSENGER)
+    {
+        Taxi_EndRide(playerid);
     }
     if (newstate != PLAYER_STATE_PASSENGER)
     {
@@ -80,21 +192,18 @@ stock Taxi_OnPlayerStateChange(playerid, PLAYER_STATE:newstate)
     {
         return;
     }
-    new fare = g_TaxiFare[driver];
-    if (g_Player[playerid][pCash] < fare)
+    g_TaxiRideDriver[playerid] = driver;
+    g_TaxiRidePaid[playerid] = 0;
+    if (!Taxi_Charge(playerid, driver))
     {
+        g_TaxiRideDriver[playerid] = INVALID_PLAYER_ID;
         RemovePlayerFromVehicle(playerid);
-        Msg_Error(playerid, "Voznja ovim taksijem kosta $%d, a toliko nemate u dzepu.", fare);
+        Msg_Error(playerid, "Voznja ovim taksijem kosta $%d na svakih 15 s, a toliko nemate u dzepu.", g_TaxiFare[driver]);
         return;
     }
-    // Taken from the passenger before the driver gets it, and both saved, so a crash in between cannot copy money.
-    Money_GiveCash(playerid, -fare, "voznja taksijem");
-    Money_GiveCash(driver, fare, "voznja taksijem");
-    Account_Save(playerid);
-    Account_Save(driver);
-    g_TaxiEarned[driver] += fare;
-    Msg_Info(playerid, "Platili ste taksisti %s $%d.", Account_Name(driver), fare);
-    Msg_Info(driver, "Putnik %s je usao i platio $%d.", Account_Name(playerid), fare);
+    g_TaxiRideTimer[playerid] = SetTimerEx("Taxi_RideTick", TAXI_TICK_MS, true, "d", playerid);
+    Msg_Info(playerid, "Taksimetar radi: $%d sada i jos toliko na svakih 15 s voznje. Izlaskom se voznja zavrsava.", g_TaxiFare[driver]);
+    Msg_Info(driver, "Putnik %s je usao i platio $%d; taksimetar mu radi dok ne izadje.", Account_Name(playerid), g_TaxiFare[driver]);
 }
 
 cmd:fare(playerid, params[])
@@ -117,16 +226,17 @@ cmd:fare(playerid, params[])
     }
     if (sscanf(params, "d", fare) || fare < 1 || fare > TAXI_FARE_MAX)
     {
-        Msg_Usage(playerid, "/fare [cena voznje $1-%d] (ponovo /fare gasi taksimetar)", TAXI_FARE_MAX);
+        Msg_Usage(playerid, "/fare [cena $1-%d na svakih 15 s voznje] (ponovo /fare gasi taksimetar)", TAXI_FARE_MAX);
         return 1;
     }
     new slot = g_FacVehicle[vehicleid], label[64], message[144];
     g_TaxiFare[playerid] = fare;
     g_TaxiVehicle[playerid] = vehicleid;
     g_TaxiEarned[playerid] = 0;
-    format(label, sizeof(label), "[%s]\nVoznja: $%d", g_Factions[slot][fcName], fare);
+    format(label, sizeof(label), "[%s]\nVoznja: $%d / 15 s", g_Factions[slot][fcName], fare);
     Veh_SetLabel(vehicleid, label, g_Factions[slot][fcColor]);
-    format(message, sizeof(message), "[Taxi] Taksista %s je na duznosti, voznja $%d. Poziv: /pozovi 444 [gde ste]", Account_Name(playerid), fare);
+    Taxi_ShowDriverMeter(playerid);
+    format(message, sizeof(message), "[Taxi] Taksista %s je na duznosti, voznja $%d na 15 s. Poziv: /pozovi 444 [gde ste]", Account_Name(playerid), fare);
     Chat_SendToAll(g_Factions[slot][fcColor], message);
     return 1;
 }

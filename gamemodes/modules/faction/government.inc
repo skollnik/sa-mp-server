@@ -172,14 +172,14 @@ cmd:setbudzet(playerid, params[])
     return 1;
 }
 
-// Announcements to the whole city: the government on duty, and the heads (rank 5-6) of the police and the hospital on duty.
+// Announcements to the whole city: the government on duty, and the heads (rank 5-6) of the police, the SAJ and the hospital on duty.
 cmd:gov(playerid, params[])
 {
     new slot = Fac_Of(playerid);
     if (slot == -1 || !Fac_IsOnDuty(playerid)
-        || !(g_Factions[slot][fcType] == FAC_TYPE_GOV || (g_PlayerFacRank[playerid] >= FAC_RANKS - 1 && (g_Factions[slot][fcType] == FAC_TYPE_POLICE || g_Factions[slot][fcType] == FAC_TYPE_MEDIC))))
+        || !(g_Factions[slot][fcType] == FAC_TYPE_GOV || (g_PlayerFacRank[playerid] >= FAC_RANKS - 1 && (g_Factions[slot][fcType] == FAC_TYPE_POLICE || g_Factions[slot][fcType] == FAC_TYPE_SAJ || g_Factions[slot][fcType] == FAC_TYPE_MEDIC))))
     {
-        Msg_Error(playerid, "Objave imaju vlada na duznosti i rukovodstvo policije i hitne (rank 5-6) na duznosti.");
+        Msg_Error(playerid, "Objave imaju vlada na duznosti i rukovodstvo policije, SAJ-a i hitne (rank 5-6) na duznosti.");
         return 1;
     }
     if (isnull(params) || strlen(params) > GOV_TEXT_LENGTH)

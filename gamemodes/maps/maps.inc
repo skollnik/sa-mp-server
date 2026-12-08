@@ -45,6 +45,8 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
 #include "maps/exteriors/biz_cafe_terrace.inc"
 #include "maps/exteriors/truck_depot.inc"
 #include "maps/exteriors/police_exterior.inc"
+#include "maps/exteriors/saj_exterior.inc"
+#include "maps/exteriors/army_base.inc"
 
 #include "maps/interiors/cityhall_a.inc"
 #include "maps/interiors/police_a.inc"
@@ -53,6 +55,7 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
 #include "maps/interiors/hospital.inc"
 #include "maps/interiors/driving_school_elcorona.inc"
 #include "maps/interiors/biz_fashion.inc"
+#include "maps/interiors/saj.inc"
 
 stock Maps_Init()
 {
@@ -72,6 +75,8 @@ stock Maps_Init()
     Map_BizCafeTerrace();
     Map_TruckDepot();
     Map_PoliceExterior();
+    Map_SajExterior();
+    Map_ArmyBase();
 
     Map_CityHallInteriorA();
     Map_PoliceInteriorA();
@@ -80,6 +85,7 @@ stock Maps_Init()
     Map_HospitalInterior();
     Map_DrivingSchoolElCoronaInterior();
     Map_BizFashionInterior();
+    Map_SajInterior();
 
     printf("[MAPS] %d objects created.", CountDynamicObjects());
 }
@@ -94,4 +100,5 @@ stock Maps_OnPlayerConnect(playerid)
     Map_BizMarketE_Remove(playerid);
     Map_BizPizzaC_Remove(playerid);
     Map_TruckDepot_Remove(playerid);
+    Map_ArmyBase_Remove(playerid);
 }
