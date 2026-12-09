@@ -140,21 +140,29 @@ enum E_FAC_LIFT_STOP
     Float:flY,
     Float:flZ,
     Float:flA,
-    // 0 outside; otherwise the map interior, entered in the world of the building's door.
-    flInterior
+    // 0 outside; otherwise the interior, entered in flWorld or, when that is 0, in the world of the building's door.
+    flInterior,
+    flWorld,
+    // Anyone may ride between public stops; the others are for the faction.
+    bool:flPublic
 }
 
-// The lifts of the reference mods: the SAJ one between its roof, garage and headquarters, the news agency's to its roof
-// and the army's stairs to the helicopter deck. Stops are listed in the order the menu shows them: the roof first, then the headquarters, then the garage.
+// The news agency's game interior is reached only by its lift, so it has a world of its own below the door worlds.
+#define FAC_NEWS_WORLD          (900)
+
+// The lifts of the reference mods: the SAJ one between its roof, headquarters and garage, the news agency's between its roof,
+// studio and parking, and the army's stairs to the helicopter deck. Stops are listed in the order the menu shows them.
+// The news studio and parking are open to everyone, as its door was in the Balkan mod; its roof is for the agency.
 static const g_FacLiftStops[][E_FAC_LIFT_STOP] =
 {
-    { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 0.0, 0 },
-    { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 0.0, MAP_INTERIOR_ID },
-    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0 },
-    { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 1.0, 0 },
-    { FAC_TYPE_NEWS, 1, "Parking", 312.8000, -1518.0400, 24.9219, 60.0, 0 },
-    { FAC_TYPE_ARMY, 2, "Heliodrom", 2744.0020, -2381.2986, 17.3403, 87.4, 0 },
-    { FAC_TYPE_ARMY, 2, "Baza", 2768.0564, -2376.6433, 13.6700, 3.0, 0 }
+    { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 0.0, 0, 0, false },
+    { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 0.0, MAP_INTERIOR_ID, 0, false },
+    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0, 0, false },
+    { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 1.0, 0, 0, false },
+    { FAC_TYPE_NEWS, 1, "Agencija", 366.5685, 190.9098, 1008.3828, 0.0, 3, FAC_NEWS_WORLD, true },
+    { FAC_TYPE_NEWS, 1, "Parking", 312.8000, -1518.0400, 24.9219, 60.0, 0, 0, true },
+    { FAC_TYPE_ARMY, 2, "Heliodrom", 2744.0020, -2381.2986, 17.3403, 87.4, 0, 0, false },
+    { FAC_TYPE_ARMY, 2, "Baza", 2768.0564, -2376.6433, 13.6700, 3.0, 0, 0, false }
 };
 
 // What each lift is called by group: the army only climbs a few metres to its deck.
@@ -1164,7 +1172,7 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
             {
                 return true;
             }
-            new stop = Fac_LiftStopAt(from, listitem);
+            new stop = Fac_LiftStopAt(playerid, from, listitem);
             if (stop != -1)
             {
                 Fac_RideLift(playerid, stop);
@@ -1577,7 +1585,7 @@ static stock Fac_CreateLifts()
     for (new i = 0; i < sizeof(g_FacLiftStops); i++)
     {
         // Inside, the map stands in every world, and so does the lift.
-        new interior = g_FacLiftStops[i][flInterior], world = interior == 0 ? 0 : -1;
+        new interior = g_FacLiftStops[i][flInterior], world = interior == 0 ? 0 : (g_FacLiftStops[i][flWorld] != 0 ? g_FacLiftStops[i][flWorld] : -1);
         CreateDynamicPickup(FAC_LIFT_PICKUP, 1, g_FacLiftStops[i][flX], g_FacLiftStops[i][flY], g_FacLiftStops[i][flZ], world, interior);
         format(text, sizeof(text), "%s - %s\n" C_GREY "F ili /lift", g_FacLiftKind[g_FacLiftStops[i][flGroup]], g_FacLiftStops[i][flName]);
         CreateDynamic3DTextLabel(text, COLOR_WHITE, g_FacLiftStops[i][flX], g_FacLiftStops[i][flY], g_FacLiftStops[i][flZ] + 0.6,
@@ -1607,24 +1615,11 @@ static stock Fac_CreateLifts()
 
 static stock Fac_FindLiftStop(playerid)
 {
-    new interior = GetPlayerInterior(playerid);
+    new interior = GetPlayerInterior(playerid), world = GetPlayerVirtualWorld(playerid);
     for (new i = 0; i < sizeof(g_FacLiftStops); i++)
     {
-        if (g_FacLiftStops[i][flInterior] == interior && (interior != 0 || GetPlayerVirtualWorld(playerid) == 0)
+        if (g_FacLiftStops[i][flInterior] == interior && (interior == 0 ? world == 0 : (g_FacLiftStops[i][flWorld] == 0 || g_FacLiftStops[i][flWorld] == world))
             && IsPlayerInRangeOfPoint(playerid, FAC_LIFT_RADIUS, g_FacLiftStops[i][flX], g_FacLiftStops[i][flY], g_FacLiftStops[i][flZ]))
-        {
-            return i;
-        }
-    }
-    return -1;
-}
-
-// The n-th stop other than from on the same lift, in the order of the menu; -1 past the end.
-static stock Fac_LiftStopAt(from, index)
-{
-    for (new i = 0; i < sizeof(g_FacLiftStops); i++)
-    {
-        if (i != from && g_FacLiftStops[i][flGroup] == g_FacLiftStops[from][flGroup] && index-- == 0)
         {
             return i;
         }
@@ -1646,10 +1641,39 @@ static stock Fac_LiftGround(group)
     return ground;
 }
 
+static stock bool:Fac_IsLiftMember(playerid, stop)
+{
+    new slot = Fac_Of(playerid);
+    return Staff_IsAdminOnDuty(playerid) || (slot != -1 && g_Factions[slot][fcType] == g_FacLiftStops[stop][flType]);
+}
+
+// Members ride anywhere; others between the public stops, and down to the ground from a roof they were left on.
+static stock bool:Fac_CanRideTo(playerid, from, to)
+{
+    if (Fac_IsLiftMember(playerid, from) || g_FacLiftStops[to][flPublic])
+    {
+        return true;
+    }
+    return g_FacLiftStops[from][flInterior] == 0 && to == Fac_LiftGround(g_FacLiftStops[from][flGroup]);
+}
+
+// The n-th stop the player may ride to from this one, in the order of the menu; -1 past the end.
+static stock Fac_LiftStopAt(playerid, from, index)
+{
+    for (new i = 0; i < sizeof(g_FacLiftStops); i++)
+    {
+        if (i != from && g_FacLiftStops[i][flGroup] == g_FacLiftStops[from][flGroup] && Fac_CanRideTo(playerid, from, i) && index-- == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
 static stock Fac_RideLift(playerid, stop)
 {
-    new interior = g_FacLiftStops[stop][flInterior], world = 0;
-    if (interior != 0)
+    new interior = g_FacLiftStops[stop][flInterior], world = g_FacLiftStops[stop][flWorld];
+    if (interior != 0 && world == 0)
     {
         world = Door_WorldNearInside(interior, g_FacLiftStops[stop][flX], g_FacLiftStops[stop][flY], g_FacLiftStops[stop][flZ], FAC_LIFT_DOOR_RANGE);
         if (world == -1)
@@ -1675,28 +1699,19 @@ static stock bool:Fac_UseLift(playerid)
     {
         return false;
     }
-    new slot = Fac_Of(playerid);
-    if (!Staff_IsAdminOnDuty(playerid) && (slot == -1 || g_Factions[slot][fcType] != g_FacLiftStops[from][flType]))
+    new first = Fac_LiftStopAt(playerid, from, 0);
+    if (first == -1)
     {
-        // Someone left on a roof, such as a helicopter passenger, may still go down to the ground.
-        new ground = Fac_LiftGround(g_FacLiftStops[from][flGroup]);
-        if (g_FacLiftStops[from][flInterior] == 0 && ground != from)
-        {
-            Fac_RideLift(playerid, ground);
-        }
-        else
-        {
-            Msg_Error(playerid, "Lift koriste samo clanovi frakcije.");
-        }
+        Msg_Error(playerid, "Lift koriste samo clanovi frakcije.");
         return true;
     }
-    if (Fac_LiftStopAt(from, 1) == -1)
+    if (Fac_LiftStopAt(playerid, from, 1) == -1)
     {
-        Fac_RideLift(playerid, Fac_LiftStopAt(from, 0));
+        Fac_RideLift(playerid, first);
         return true;
     }
     new list[64];
-    for (new index = 0, stop; (stop = Fac_LiftStopAt(from, index)) != -1; index++)
+    for (new index = 0, stop; (stop = Fac_LiftStopAt(playerid, from, index)) != -1; index++)
     {
         strcat(list, g_FacLiftStops[stop][flName]);
         strcat(list, "\n");
