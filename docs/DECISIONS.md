@@ -265,6 +265,7 @@ Ovde se beleži svaka važna odluka, da se ne bi ponovo raspravljalo o njoj. Nov
 | 257 | 2026-12-09 | Lift frakcija kao u referentnim modovima: F ili `/lift` na tački, meni kad ima više od dve stanice; vozi samo članove (i admina na dužnosti), a ostali sa krova mogu samo da siđu. Stanica u enterijeru ulazi u svet vrata te zgrade. Frakcija vojske ostaje „Armija“ jer je tako zovu Balkan modovi (Balkan Life, Vison); „Vojska“ se tamo javlja samo u tekstu | Vlasnik: „osim ako tako koriste modovi“ |
 | 258 | 2026-12-09 | Prelaz vojske na heliodrom se zove „Stepenice“: referentni mod tu nema naziv, a penje se samo 3,7 m. Ulaz Armije je na tački iz moda, ali spušten na pod, jer u modu visi 5 m iznad poda hangara | Vlasnik: „ako mod koristi naziv lift, ostavi“; pin u vazduhu |
 | 259 | 2026-12-09 | Referentni modovi na liftovima i ulazu novinara imaju samo ikonicu, pa stoje zatvorena vrata lifta iz moda sa liftom (18756/18757), okrenuta prema najbližem zidu po koliziji igre. Lift i ulaz novinara u modu stoje 3–4,5 m od zida na otvorenom parkingu, pa su pomereni do zida | Vlasnik: „dodavaj sve gde fali“ |
+| 260 | 2026-12-09 | Ulaz Armije je ispred vrata magacina u mapi baze (2790.5, -2400.1), jer tačka iz moda visi u vazduhu; kod ulaza novinara nema vrata lifta; SAJ meni: krov, sedište, garaža | Izbor vlasnika |
 
 ### Arhitektura koda (predlog)
 ```
@@ -551,6 +552,7 @@ This file records every important decision so it does not get re-discussed. Newe
 | 257 | 2026-12-09 | Faction lifts as in the reference mods: F or `/lift` at the spot, a menu when there are more than two stops; only members (and an admin on duty) ride, and others can only go down from a roof. A stop inside enters the world of that building's door. The army faction stays "Armija", as the Balkan mods (Balkan Life, Vison) call it; "Vojska" appears there only in text | The owner: "unless the mods use it" |
 | 258 | 2026-12-09 | The army's passage to the helicopter deck is called "Stepenice": the reference mod gives it no name, and it climbs only 3.7 m. The Armija entrance is at the mod's spot but lowered to the floor, since in the mod it hangs 5 m above the hangar floor | The owner: "if the mod calls it a lift, keep it"; a pin in the air |
 | 259 | 2026-12-09 | The reference mods have only an icon at the lifts and the news entrance, so closed lift doors from the mod with a lift (18756/18757) stand there, turned to the nearest wall by the game's collision. The news lift and entrance stand 3–4.5 m from the wall on the open parking deck in the mod, so they are moved to the wall | The owner: "add it wherever it is missing" |
+| 260 | 2026-12-09 | The Armija entrance is in front of the warehouse door in the base map (2790.5, -2400.1), since the mod's spot hangs in the air; no lift doors at the news entrance; SAJ menu: roof, headquarters, garage | The owner's pick |
 
 ### Code architecture (proposal)
 ```

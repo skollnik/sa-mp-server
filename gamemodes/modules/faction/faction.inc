@@ -145,12 +145,12 @@ enum E_FAC_LIFT_STOP
 }
 
 // The lifts of the reference mods: the SAJ one between its roof, garage and headquarters, the news agency's to its roof
-// and the army's stairs to the helicopter deck. Stops are listed from the top down, as the menu shows them.
+// and the army's stairs to the helicopter deck. Stops are listed in the order the menu shows them: the roof first, then the headquarters, then the garage.
 static const g_FacLiftStops[][E_FAC_LIFT_STOP] =
 {
     { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 0.0, 0 },
-    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0 },
     { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 0.0, MAP_INTERIOR_ID },
+    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0 },
     { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 1.0, 0 },
     { FAC_TYPE_NEWS, 1, "Parking", 312.8000, -1518.0400, 24.9219, 60.0, 0 },
     { FAC_TYPE_ARMY, 2, "Heliodrom", 2744.0020, -2381.2986, 17.3403, 87.4, 0 },
@@ -178,8 +178,8 @@ enum E_FAC_LIFT_DOOR
     Float:fldAngle
 }
 
-// Closed lift doors at the stops and at the news entrance, which leads into its building: the reference mods have only an icon there.
-// The news stop and entrance stood a few metres out on the parking deck in the mod; they are moved to the wall of the building.
+// Closed lift doors at the stops: the reference mods have only an icon there.
+// The news stop stood a few metres out on the parking deck in the mod; it is moved to the wall of the building.
 // The army climbs stairs to its deck, so it has none.
 static const g_FacLiftDoors[][E_FAC_LIFT_DOOR] =
 {
@@ -187,8 +187,7 @@ static const g_FacLiftDoors[][E_FAC_LIFT_DOOR] =
     { 1510.1560, -1480.5168, 9.5000, 0, -1.0 },
     { 1452.8000, -1514.7823, -91.5477, MAP_INTERIOR_ID, 180.0 },
     { 322.6048, -1488.3707, 76.5391, 0, -1.0 },
-    { 312.8000, -1518.0400, 24.9219, 0, -1.0 },
-    { 304.6200, -1524.4800, 24.9219, 0, -1.0 }
+    { 312.8000, -1518.0400, 24.9219, 0, -1.0 }
 };
 
 // The stop a player opened the lift menu at, so the answer is checked against where they still stand.
