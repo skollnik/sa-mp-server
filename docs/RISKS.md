@@ -342,6 +342,7 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Neko preskače krila prolaza u stanici | ✅ | Krila su sada visoka kapija koju spuštaju samo policija i admin na dužnosti (do 2,5 m) i sama se dižu posle 10 s |
 | Taksista uzme novac a ne preveze putnika | ⚠️ | Cena je najviše  i vidi se pre ulaska (natpis na vozilu i oglas); dalje je RP i prijava adminu |
 | Taksimetar naplaćuje i kad taksi stoji | ⚠️ | Kao u referentnom modu; cena je najviše $50 na 15 s i vidi se na ekranu, a putnik izlaskom prekida vožnju |
+| Neko se liftom ubaci u sedište frakcije ili ostane zarobljen na krovu | ✅ | Lift vozi samo članove i admina na dužnosti; drugi sa krova mogu samo na zemlju, a u enterijer ne mogu; važi zaključavanje kao za vrata (borba, zatvor, zamrznut) |
 | Spam poziva na 444 | ✅ | Jedan poziv u minutu po igraču, do 64 slova; poziv važi 10 min i prihvata ga samo jedan taksista |
 | Obrisana unapred postavljena vozila se vraćaju posle restarta | ✅ | Frakcija pamti da je vozila već dobila (`preset_done`), pa se dodaju samo jednom |
 | Ne-član vozi vozilo frakcije | ✅ | Izbacuje se iz vozila i ne može da upali motor; admin na dužnosti ga može pomeriti |
@@ -749,6 +750,7 @@ Every new system or change goes through these questions, against all existing sy
 | Someone jumps over the turnstile leaves in the station | ✅ | The leaves are now a gate only the police and admins on duty drop (within 2.5 m), and it rises by itself after 10 s |
 | A taxi driver takes the money without driving the passenger | ⚠️ | The price is at most  and shows before getting in (the vehicle label and the ad); the rest is RP and a report to an admin |
 | The meter charges while the taxi stands still | ⚠️ | As in the reference mod; the price is at most $50 per 15 s and shows on screen, and the passenger ends the ride by getting out |
+| Someone gets into a faction headquarters by the lift or is stuck on a roof | ✅ | The lift takes only members and an admin on duty; others can only go from a roof to the ground, never inside; the door limits apply (combat, jail, frozen) |
 | Spamming the 444 call | ✅ | One call a minute per player, up to 64 letters; a call lasts 10 min and only one driver takes it |
 | Deleted preset vehicles come back after a restart | ✅ | The faction remembers it got them (`preset_done`), so they are added only once |
 | A non-member drives a faction vehicle | ✅ | Removed from the vehicle and cannot start the engine; an admin on duty may move it |

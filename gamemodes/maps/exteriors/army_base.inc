@@ -370,9 +370,9 @@ stock Map_ArmyBase()
     o = Map_Exterior(19805, 2724.068, -2558.248, 16.388, 0.000, 0.000, 270.000);
     SetDynamicObjectMaterial(o, 0, 10028, "copshop_sfe", "dt_cops_US_flag", 0x00000000);
     o = Map_Exterior(19805, 2788.359, -2507.144, 17.543, 0.000, 0.000, 270.000);
-    SetDynamicObjectMaterialText(o, 0, "Garage ?–1", 130, "Calibri", 60, 0, 0xFFC0C0C0, 0x00000000, 0);
+    SetDynamicObjectMaterialText(o, 0, "Garage 1", 130, "Calibri", 60, 0, 0xFFC0C0C0, 0x00000000, 0);
     o = Map_Exterior(19805, 2773.532, -2536.814, 17.553, 0.000, 0.000, 180.000);
-    SetDynamicObjectMaterialText(o, 0, "Garage ?–2", 130, "Calibri", 60, 0, 0xFFC0C0C0, 0x00000000, 0);
+    SetDynamicObjectMaterialText(o, 0, "Garage 2", 130, "Calibri", 60, 0, 0xFFC0C0C0, 0x00000000, 0);
     o = Map_Exterior(19805, 2788.533, -2537.081, 15.998, 0.000, 0.000, 269.994);
     SetDynamicObjectMaterialText(o, 0, "Stock", 130, "Calibri", 60, 0, 0xFFC0C0C0, 0x00000000, 0);
     o = Map_Exterior(19805, 2716.695, -2412.053, 14.534, 0.000, 0.000, -90.500);

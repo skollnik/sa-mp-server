@@ -29,9 +29,11 @@ static stock Taxi_ShowMeter(playerid, const text[])
 {
     if (g_TaxiMeter[playerid] == INVALID_PLAYER_TEXT_DRAW)
     {
-        g_TaxiMeter[playerid] = CreatePlayerTextDraw(playerid, 500.0, 360.0, "_");
+        // Right above the speedometer, aligned with it, so the two never cover each other.
+        g_TaxiMeter[playerid] = CreatePlayerTextDraw(playerid, 632.0, 303.0, "_");
         PlayerTextDrawFont(playerid, g_TaxiMeter[playerid], TEXT_DRAW_FONT_1);
-        PlayerTextDrawLetterSize(playerid, g_TaxiMeter[playerid], 0.3, 1.2);
+        PlayerTextDrawLetterSize(playerid, g_TaxiMeter[playerid], 0.25, 1.0);
+        PlayerTextDrawAlignment(playerid, g_TaxiMeter[playerid], TEXT_DRAW_ALIGN_RIGHT);
         PlayerTextDrawSetOutline(playerid, g_TaxiMeter[playerid], 1);
     }
     PlayerTextDrawSetString(playerid, g_TaxiMeter[playerid], text);

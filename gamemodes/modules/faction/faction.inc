@@ -115,8 +115,84 @@ static const g_FacGates[][E_FAC_GATE] =
     { FAC_TYPE_POLICE, 2412, MAP_INTERIOR_ID, 2.5, { 1793.962280, -16.175106, 999.549377, 0.0, 0.0, 180.0 }, { 1793.962280, -16.175106, 998.049377, 0.0, 0.0, 180.0 }, 2.0 },
     // The two gates of the army base, as the police reference mod has them.
     { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.16040, -2399.64966, 15.26770, 0.0, 0.0, 90.0 }, { 2720.16040, -2389.71362, 15.26770, 0.0, 0.0, 90.0 }, 3.0 },
-    { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.20361, -2498.23486, 15.26770, 0.0, 0.0, 90.0 }, { 2720.20361, -2488.14697, 15.26770, 0.0, 0.0, 90.0 }, 3.0 }
+    { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.20361, -2498.23486, 15.26770, 0.0, 0.0, 90.0 }, { 2720.20361, -2488.14697, 15.26770, 0.0, 0.0, 90.0 }, 3.0 },
+    // The SAJ yard gates and the door inside its headquarters slide open, as in the Balkan mod the base is from.
+    { FAC_TYPE_SAJ, 980, 0, 12.0, { 1534.64673, -1451.22241, 14.61310, 0.0, 0.0, 0.0 }, { 1545.44670, -1451.22241, 14.61310, 0.0, 0.0, 0.0 }, 2.0 },
+    { FAC_TYPE_SAJ, 980, 0, 12.0, { 1465.96643, -1497.17493, 15.29460, 0.0, 0.0, 90.0 }, { 1465.96643, -1508.65490, 15.29460, 0.0, 0.0, 90.0 }, 2.0 },
+    { FAC_TYPE_SAJ, 1495, MAP_INTERIOR_ID, 2.5, { 1443.41492, -1517.94666, -92.56380, 0.0, 0.0, 90.0 }, { 1443.41492, -1519.36670, -92.56380, 0.0, 0.0, 90.0 }, 2.0 },
+    // The two gates of the news agency's yard sink into the ground, as in its Balkan mod.
+    { FAC_TYPE_NEWS, 971, 0, 15.0, { 283.70001, -1542.90002, 27.10000, 0.0, 0.0, 325.0 }, { 283.70001, -1542.90002, 19.10000, 0.0, 0.0, 325.0 }, 2.0 },
+    { FAC_TYPE_NEWS, 971, 0, 15.0, { 321.60001, -1488.80005, 27.00000, 0.0, 0.0, 325.0 }, { 321.60001, -1488.80005, 19.00000, 0.0, 0.0, 325.0 }, 2.0 }
 };
+
+#define FAC_LIFT_PICKUP         (1239)
+#define FAC_LIFT_RADIUS         (1.5)
+#define FAC_LIFT_NAME           (16)
+// How far from an interior stop the building's door may be for the lift to use its world.
+#define FAC_LIFT_DOOR_RANGE     (150.0)
+
+enum E_FAC_LIFT_STOP
+{
+    E_FAC_TYPE:flType,
+    flGroup,
+    flName[FAC_LIFT_NAME],
+    Float:flX,
+    Float:flY,
+    Float:flZ,
+    Float:flA,
+    // 0 outside; otherwise the map interior, entered in the world of the building's door.
+    flInterior
+}
+
+// The lifts of the reference mods: the SAJ one between its roof, garage and headquarters, the news agency's to its roof
+// and the army's stairs to the helicopter deck. Stops are listed from the top down, as the menu shows them.
+static const g_FacLiftStops[][E_FAC_LIFT_STOP] =
+{
+    { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 0.0, 0 },
+    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0 },
+    { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 0.0, MAP_INTERIOR_ID },
+    { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 1.0, 0 },
+    { FAC_TYPE_NEWS, 1, "Parking", 312.8000, -1518.0400, 24.9219, 60.0, 0 },
+    { FAC_TYPE_ARMY, 2, "Heliodrom", 2744.0020, -2381.2986, 17.3403, 87.4, 0 },
+    { FAC_TYPE_ARMY, 2, "Baza", 2768.0564, -2376.6433, 13.6700, 3.0, 0 }
+};
+
+// What each lift is called by group: the army only climbs a few metres to its deck.
+static const g_FacLiftKind[][] = { "Lift", "Lift", "Stepenice" };
+
+#define FAC_LIFT_DOOR_LEFT      (18757)
+#define FAC_LIFT_DOOR_RIGHT     (18756)
+// How far from a stop a wall may be to take its lift doors, how far in front of the wall they stand,
+// and how high above the stop, as in the elevator of the reference mod.
+#define FAC_LIFT_WALL_RANGE     (3.0)
+#define FAC_LIFT_DOOR_GAP       (0.15)
+#define FAC_LIFT_DOOR_HEIGHT    (0.95)
+
+enum E_FAC_LIFT_DOOR
+{
+    Float:fldX,
+    Float:fldY,
+    Float:fldZ,
+    fldInterior,
+    // Below 0 the doors go on the nearest wall; the SAJ headquarters is a map the server's collision does not know.
+    Float:fldAngle
+}
+
+// Closed lift doors at the stops and at the news entrance, which leads into its building: the reference mods have only an icon there.
+// The news stop and entrance stood a few metres out on the parking deck in the mod; they are moved to the wall of the building.
+// The army climbs stairs to its deck, so it has none.
+static const g_FacLiftDoors[][E_FAC_LIFT_DOOR] =
+{
+    { 1495.4066, -1474.2238, 40.5234, 0, -1.0 },
+    { 1510.1560, -1480.5168, 9.5000, 0, -1.0 },
+    { 1452.8000, -1514.7823, -91.5477, MAP_INTERIOR_ID, 180.0 },
+    { 322.6048, -1488.3707, 76.5391, 0, -1.0 },
+    { 312.8000, -1518.0400, 24.9219, 0, -1.0 },
+    { 304.6200, -1524.4800, 24.9219, 0, -1.0 }
+};
+
+// The stop a player opened the lift menu at, so the answer is checked against where they still stand.
+static g_FacLiftFrom[MAX_PLAYERS] = { -1, ... };
 
 static STREAMER_TAG_OBJECT:g_FacGateObject[sizeof(g_FacGates)];
 static g_FacGateTimer[sizeof(g_FacGates)];
@@ -191,6 +267,7 @@ stock Fac_Init()
     mysql_tquery(g_SQL, "ALTER TABLE `accounts` ADD COLUMN IF NOT EXISTS `faction_rank` TINYINT UNSIGNED NOT NULL DEFAULT 0");
     mysql_tquery(g_SQL, "SELECT * FROM `factions` ORDER BY `id`", "OnFactionsLoaded");
     Fac_CreateGates();
+    Fac_CreateLifts();
 }
 
 static stock Fac_AddPointColumns()
@@ -1080,6 +1157,20 @@ stock bool:Fac_OnDialogResponse(playerid, dialogid, response, listitem, const in
         case DIALOG_FAC_INFO_PLAIN:
         {
         }
+        case DIALOG_FAC_LIFT:
+        {
+            new from = g_FacLiftFrom[playerid];
+            g_FacLiftFrom[playerid] = -1;
+            if (!response || from == -1 || Fac_FindLiftStop(playerid) != from)
+            {
+                return true;
+            }
+            new stop = Fac_LiftStopAt(from, listitem);
+            if (stop != -1)
+            {
+                Fac_RideLift(playerid, stop);
+            }
+        }
         case DIALOG_FAC_SAFE:
         {
             if (!response || slot == -1 || !Fac_IsAtPoint(playerid, slot, FAC_POINT_SAFE))
@@ -1481,6 +1572,141 @@ public Fac_CloseGate(gate)
     return 1;
 }
 
+static stock Fac_CreateLifts()
+{
+    new text[64];
+    for (new i = 0; i < sizeof(g_FacLiftStops); i++)
+    {
+        // Inside, the map stands in every world, and so does the lift.
+        new interior = g_FacLiftStops[i][flInterior], world = interior == 0 ? 0 : -1;
+        CreateDynamicPickup(FAC_LIFT_PICKUP, 1, g_FacLiftStops[i][flX], g_FacLiftStops[i][flY], g_FacLiftStops[i][flZ], world, interior);
+        format(text, sizeof(text), "%s - %s\n" C_GREY "F ili /lift", g_FacLiftKind[g_FacLiftStops[i][flGroup]], g_FacLiftStops[i][flName]);
+        CreateDynamic3DTextLabel(text, COLOR_WHITE, g_FacLiftStops[i][flX], g_FacLiftStops[i][flY], g_FacLiftStops[i][flZ] + 0.6,
+            DOOR_LABEL_DISTANCE, INVALID_PLAYER_ID, INVALID_VEHICLE_ID, 1, world, interior);
+    }
+    for (new i = 0; i < sizeof(g_FacLiftDoors); i++)
+    {
+        new Float:x = g_FacLiftDoors[i][fldX], Float:y = g_FacLiftDoors[i][fldY], Float:z = g_FacLiftDoors[i][fldZ], Float:angle = g_FacLiftDoors[i][fldAngle];
+        if (angle < 0.0)
+        {
+            new Float:wx, Float:wy, Float:heading;
+            if (!Collision_NearestWall(x, y, z, FAC_LIFT_WALL_RANGE, wx, wy, heading))
+            {
+                printf("[FACTIONS] No wall near lift door %d (%.1f, %.1f), left without doors.", i, x, y);
+                continue;
+            }
+            // Back off the wall towards the stop, with the doors across the way to it.
+            x = wx + FAC_LIFT_DOOR_GAP * floatsin(heading, degrees);
+            y = wy - FAC_LIFT_DOOR_GAP * floatcos(heading, degrees);
+            angle = heading - 90.0;
+        }
+        new interior = g_FacLiftDoors[i][fldInterior], world = interior == 0 ? 0 : -1;
+        CreateDynamicObject(FAC_LIFT_DOOR_LEFT, x, y, z + FAC_LIFT_DOOR_HEIGHT, 0.0, 0.0, angle, world, interior);
+        CreateDynamicObject(FAC_LIFT_DOOR_RIGHT, x, y, z + FAC_LIFT_DOOR_HEIGHT, 0.0, 0.0, angle, world, interior);
+    }
+}
+
+static stock Fac_FindLiftStop(playerid)
+{
+    new interior = GetPlayerInterior(playerid);
+    for (new i = 0; i < sizeof(g_FacLiftStops); i++)
+    {
+        if (g_FacLiftStops[i][flInterior] == interior && (interior != 0 || GetPlayerVirtualWorld(playerid) == 0)
+            && IsPlayerInRangeOfPoint(playerid, FAC_LIFT_RADIUS, g_FacLiftStops[i][flX], g_FacLiftStops[i][flY], g_FacLiftStops[i][flZ]))
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// The n-th stop other than from on the same lift, in the order of the menu; -1 past the end.
+static stock Fac_LiftStopAt(from, index)
+{
+    for (new i = 0; i < sizeof(g_FacLiftStops); i++)
+    {
+        if (i != from && g_FacLiftStops[i][flGroup] == g_FacLiftStops[from][flGroup] && index-- == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+
+// The lowest stop outside, where anyone left on a roof may still go down to.
+static stock Fac_LiftGround(group)
+{
+    new ground = -1;
+    for (new i = 0; i < sizeof(g_FacLiftStops); i++)
+    {
+        if (g_FacLiftStops[i][flGroup] == group && g_FacLiftStops[i][flInterior] == 0 && (ground == -1 || g_FacLiftStops[i][flZ] < g_FacLiftStops[ground][flZ]))
+        {
+            ground = i;
+        }
+    }
+    return ground;
+}
+
+static stock Fac_RideLift(playerid, stop)
+{
+    new interior = g_FacLiftStops[stop][flInterior], world = 0;
+    if (interior != 0)
+    {
+        world = Door_WorldNearInside(interior, g_FacLiftStops[stop][flX], g_FacLiftStops[stop][flY], g_FacLiftStops[stop][flZ], FAC_LIFT_DOOR_RANGE);
+        if (world == -1)
+        {
+            Msg_Error(playerid, "Zgrada jos nema ulaz, pa lift ne ide unutra (vrata postavlja admin).");
+            return;
+        }
+    }
+    if (!Door_CanUse(playerid))
+    {
+        return;
+    }
+    g_DoorLastUse[playerid] = GetTickCount();
+    Utils_MoveInto(playerid, g_FacLiftStops[stop][flX], g_FacLiftStops[stop][flY], g_FacLiftStops[stop][flZ], g_FacLiftStops[stop][flA], interior, world);
+    Msg_Info(playerid, "%s: %s.", g_FacLiftKind[g_FacLiftStops[stop][flGroup]], g_FacLiftStops[stop][flName]);
+}
+
+// True when the player stands at a lift, whether or not they may ride it.
+static stock bool:Fac_UseLift(playerid)
+{
+    new from = Fac_FindLiftStop(playerid);
+    if (from == -1)
+    {
+        return false;
+    }
+    new slot = Fac_Of(playerid);
+    if (!Staff_IsAdminOnDuty(playerid) && (slot == -1 || g_Factions[slot][fcType] != g_FacLiftStops[from][flType]))
+    {
+        // Someone left on a roof, such as a helicopter passenger, may still go down to the ground.
+        new ground = Fac_LiftGround(g_FacLiftStops[from][flGroup]);
+        if (g_FacLiftStops[from][flInterior] == 0 && ground != from)
+        {
+            Fac_RideLift(playerid, ground);
+        }
+        else
+        {
+            Msg_Error(playerid, "Lift koriste samo clanovi frakcije.");
+        }
+        return true;
+    }
+    if (Fac_LiftStopAt(from, 1) == -1)
+    {
+        Fac_RideLift(playerid, Fac_LiftStopAt(from, 0));
+        return true;
+    }
+    new list[64];
+    for (new index = 0, stop; (stop = Fac_LiftStopAt(from, index)) != -1; index++)
+    {
+        strcat(list, g_FacLiftStops[stop][flName]);
+        strcat(list, "\n");
+    }
+    g_FacLiftFrom[playerid] = from;
+    ShowPlayerDialog(playerid, DIALOG_FAC_LIFT, DIALOG_STYLE_LIST, g_FacLiftKind[g_FacLiftStops[from][flGroup]], list, "Idi", "Zatvori");
+    return true;
+}
+
 // Every gate in reach opens, so both turnstile leaves side by side go down together.
 static stock bool:Fac_UseGate(playerid)
 {
@@ -1503,9 +1729,13 @@ static stock bool:Fac_UseGate(playerid)
     return found;
 }
 
-// F next to the faction's safe or a gate, when no door, house or business took it.
+// F at a lift, next to the faction's safe or a gate, when no door, house or business took it.
 stock bool:Fac_TryUse(playerid)
 {
+    if (Fac_UseLift(playerid))
+    {
+        return true;
+    }
     new slot = Fac_Of(playerid);
     if (slot != -1 && Fac_IsAtPoint(playerid, slot, FAC_POINT_SAFE))
     {
@@ -1529,6 +1759,15 @@ cmd:kapija(playerid, params[])
     if (!Fac_UseGate(playerid))
     {
         Msg_Error(playerid, "U blizini nema kapije vase frakcije.");
+    }
+    return 1;
+}
+
+cmd:lift(playerid, params[])
+{
+    if (!Fac_UseLift(playerid))
+    {
+        Msg_Error(playerid, "Niste kod lifta.");
     }
     return 1;
 }

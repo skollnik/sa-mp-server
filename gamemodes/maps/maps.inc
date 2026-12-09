@@ -32,6 +32,7 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
     return CreateDynamicObject(modelid, x, y, z, rx, ry, rz, -1, MAP_INTERIOR_ID, -1, MAP_INTERIOR_STREAM);
 }
 
+#include "maps/exteriors/news_roof.inc"
 #include "maps/exteriors/cityhall_exterior.inc"
 #include "maps/exteriors/cityhall_parking.inc"
 #include "maps/exteriors/car_market.inc"
@@ -56,6 +57,7 @@ stock STREAMER_TAG_OBJECT:Map_Interior(modelid, Float:x, Float:y, Float:z, Float
 #include "maps/interiors/driving_school_elcorona.inc"
 #include "maps/interiors/biz_fashion.inc"
 #include "maps/interiors/saj.inc"
+#include "maps/interiors/army.inc"
 
 stock Maps_Init()
 {
@@ -77,6 +79,7 @@ stock Maps_Init()
     Map_PoliceExterior();
     Map_SajExterior();
     Map_ArmyBase();
+    Map_NewsRoof();
 
     Map_CityHallInteriorA();
     Map_PoliceInteriorA();
@@ -86,6 +89,7 @@ stock Maps_Init()
     Map_DrivingSchoolElCoronaInterior();
     Map_BizFashionInterior();
     Map_SajInterior();
+    Map_ArmyInterior();
 
     printf("[MAPS] %d objects created.", CountDynamicObjects());
 }

@@ -29,7 +29,15 @@ stock Menu_Show(playerid, const title[], const items[][E_MENU_ITEM], count, cons
         {
             continue;
         }
-        format(g_MenuCommand[playerid][shown], MENU_COMMAND_LENGTH, items[i][miCommand], subject);
+        // Formatting a command without %s (a menu without a subject, or one built ready) warns in the server log.
+        if (strfind(items[i][miCommand], "%s") != -1)
+        {
+            format(g_MenuCommand[playerid][shown], MENU_COMMAND_LENGTH, items[i][miCommand], subject);
+        }
+        else
+        {
+            strcopy(g_MenuCommand[playerid][shown], items[i][miCommand], MENU_COMMAND_LENGTH);
+        }
         strcopy(g_MenuPrompt[playerid][shown], items[i][miPrompt], MENU_PROMPT_LENGTH);
         strcat(body, items[i][miLabel]);
         strcat(body, "\n");

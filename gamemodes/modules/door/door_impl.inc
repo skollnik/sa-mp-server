@@ -264,6 +264,20 @@ stock Door_FindInside(playerid)
     return -1;
 }
 
+// The world of the building whose door leads into this interior near the spot, so a lift arrives where the door does; -1 when none.
+stock Door_WorldNearInside(interior, Float:x, Float:y, Float:z, Float:range)
+{
+    for (new i = 0; i < MAX_DOORS; i++)
+    {
+        if (g_Doors[i][dUsed] && g_Doors[i][dHasExit] && g_Doors[i][dInInterior] == interior
+            && VectorSize(g_Doors[i][dInX] - x, g_Doors[i][dInY] - y, g_Doors[i][dInZ] - z) <= range)
+        {
+            return g_Doors[i][dInWorld];
+        }
+    }
+    return -1;
+}
+
 // Prints why the door cannot be used; returns true when it can.
 stock bool:Door_CanUse(playerid)
 {

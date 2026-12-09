@@ -74,7 +74,8 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Megafon (`/m`) dolazi sa policijskim vozilima (korak policije) |
 | Vlasnik proverava prolaz „Krov“ posle restarta (svet mu je ispravljen na 1004) i ponovo čuva sef frakcije (stari je sačuvan upola u podu); postavlja ormarić taksija napolju kod Unity (08.12.2026.) |
 | HEALTH-1 – HEALTH-4: ranjavanje, `/damages`, bolnica, PK/CK (odobreno, sledeće po redu) (09.12.2026.) |
-| SAJ: lift iz baze u garažu (1510.2, -1480.5) i na krov (1495.4, -1474.2) kao u referentnom modu; vlasnik postavlja ormariće i sefove novih frakcija (09.12.2026.) |
+| Vlasnik postavlja sefove novinara i Armije (modovi ih nemaju; ormarići su postavljeni na mesta iz modova) (09.12.2026.) |
+| Ulaz Armije na prava vrata u mapi baze (2793.5, -2436.2 ili 2790.5, -2400.1) – čeka odgovor; krov novinara nema zid za vrata lifta (09.12.2026.) |
 | FBI kao frakcija (u Balkan modovima postoji, vlasnik nije tražio) (09.12.2026.) |
 | Vozila vlade, ako vlada ostaje (modeli iz referentnog moda, mesta na parkingu opštine) (07.12.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
@@ -336,6 +337,9 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 08.12.2026. | Vlada (GOV-1): gradska kasa, plate iz kase, `/porez`, `/budzet`, `/gov`; kamere kažnjavaju vozila frakcija (ne za brzinu uz sirenu); taksi je „Taxi“ sa dužnošću i uniformom; izlaz vrata u tuđem enterijeru deli njegov svet; sef više ne tone u pod |
 | 09.12.2026. | F na vozilu frakcije za čijim volanom neko sedi više ne izbacuje vozača (putnik je tako prekinuo smenu taksisti) |
 | 09.12.2026. | Taksimetar na svakih 15 s ($1–50) sa prikazom na ekranu; vozila bandi i mafija bez punog rezervoara posle respawna; frakcije SAJ (novi tip), Novinarska agencija i Armija sa bazama, mapama (SAJ enterijer, vojna baza) i vozilima iz referentnih modova; vrata „SAJ“ |
+| 09.12.2026. | Taksimetar iznad brzinomera; uklonjen sef iz mape SAJ enterijera; kapije SAJ-a (2) i novinara (2) i vrata u SAJ sedištu; lift SAJ-a (garaža, krov, sedište), novinara (krov) i vojske (heliodrom); mapa helidroma na krovu novinara; enterijer vojske (506 objekata); ulazi „Novinarska agencija“ i „Armija“; natpisi garaža u vojnoj bazi bez pokvarenih slova |
+| 09.12.2026. | Meni lifta odozgo nadole (krov, garaža, sedište); vojni prelaz se zove „Stepenice“; ulaz Armije spušten na pod (u modu visi 5 m u vazduhu); ormarići novinara i Armije na mestima iz modova; meni komandi bez `%s` više ne piše upozorenje u log (`/dodajgps`) |
+| 09.12.2026. | Zatvorena vrata lifta (18756/18757, kao u liftu referentnog moda) na stanicama SAJ-a i kod novinara, okrenuta prema najbližem zidu; lift i ulaz novinara pomereni sa otvorenog parkinga do zida zgrade |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -432,7 +436,8 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | The megaphone (`/m`) comes with police vehicles (the police step) |
 | The owner checks the "Krov" passage after a restart (its world is fixed to 1004) and saves the faction safe again (the old one was saved half in the floor); places the taxi locker outside at Unity (2026-12-08) |
 | HEALTH-1 – HEALTH-4: wounding, `/damages`, hospital, PK/CK (approved, next up) (2026-12-09) |
-| SAJ: the lift from the base to the garage (1510.2, -1480.5) and the roof (1495.4, -1474.2) as in the reference mod; the owner places lockers and safes for the new factions (2026-12-09) |
+| The owner places the safes of the news agency and Armija (the mods have none; the lockers are placed at the spots from the mods) (2026-12-09) |
+| The Armija entrance at a real door in the base map (2793.5, -2436.2 or 2790.5, -2400.1) – awaits an answer; the news roof has no wall for lift doors (2026-12-09) |
 | The FBI as a faction (exists in the Balkan mods, the owner did not ask for it) (2026-12-09) |
 | Government vehicles, if the government stays (models from the reference mod, spots in the city hall parking) (2026-12-07) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
@@ -694,6 +699,9 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-08 | The government (GOV-1): the city budget, salaries from it, `/porez`, `/budzet`, `/gov`; cameras fine faction vehicles (not for speed with the siren); the taxi is "Taxi" with duty and a uniform; a door exit in another door's interior shares its world; the safe no longer sinks into the floor |
 | 2026-12-09 | F at a faction vehicle with someone at the wheel no longer pulls the driver out (a passenger ended a taxi driver's shift that way) |
 | 2026-12-09 | The taxi meter every 15 s ($1–50) shown on screen; gang and mafia vehicles without a full tank on respawn; the SAJ (a new type), Novinarska agencija and Armija factions with bases, maps (the SAJ interior, the army base) and vehicles from the reference mods; the "SAJ" door |
+| 2026-12-09 | The taxi meter above the speedometer; the safe removed from the SAJ interior map; the SAJ (2) and news (2) gates and the door in the SAJ headquarters; the lifts of the SAJ (garage, roof, headquarters), the news agency (roof) and the army (helicopter deck); the helipad map on the news roof; the army interior (506 objects); the "Novinarska agencija" and "Armija" doors; the garage signs at the army base without broken letters |
+| 2026-12-09 | The lift menu from the top down (roof, garage, headquarters); the army passage is called "Stepenice"; the Armija entrance lowered to the floor (in the mod it hangs 5 m in the air); the news and Armija lockers at the spots from the mods; a command menu without `%s` no longer writes a warning to the log (`/dodajgps`) |
+| 2026-12-09 | Closed lift doors (18756/18757, as in the reference mod's lift) at the SAJ stops and at the news agency, turned to the nearest wall; the news lift and entrance moved from the open parking deck to the building's wall |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

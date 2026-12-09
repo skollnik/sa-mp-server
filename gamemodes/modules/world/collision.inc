@@ -35,6 +35,32 @@ stock bool:Collision_FloorBelow(Float:x, Float:y, Float:z, Float:depth, &Float:f
     return g_CollisionReady && CA_RayCastLine(x, y, z, x, y, z - depth, hx, hy, floorz) != 0;
 }
 
+// The nearest wall around a spot, by rays all around at its height; heading is the way from the spot to the wall.
+stock bool:Collision_NearestWall(Float:x, Float:y, Float:z, Float:range, &Float:wx, &Float:wy, &Float:heading)
+{
+    if (!g_CollisionReady)
+    {
+        return false;
+    }
+    new Float:best = range + 1.0, Float:hx, Float:hy, Float:hz;
+    for (new step = 0; step < 36; step++)
+    {
+        new Float:angle = float(step * 10);
+        if (CA_RayCastLine(x, y, z, x + range * floatsin(-angle, degrees), y + range * floatcos(-angle, degrees), z, hx, hy, hz) != 0)
+        {
+            new Float:distance = VectorSize(hx - x, hy - y, 0.0);
+            if (distance < best)
+            {
+                best = distance;
+                wx = hx;
+                wy = hy;
+                heading = angle;
+            }
+        }
+    }
+    return best <= range;
+}
+
 // A point given in an object's own axes, turned by its heading, in world coordinates.
 stock Collision_LocalToWorld(Float:x, Float:y, Float:rz, Float:lx, Float:ly, &Float:wx, &Float:wy)
 {
