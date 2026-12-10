@@ -75,7 +75,8 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Vlasnik proverava prolaz „Krov“ posle restarta (svet mu je ispravljen na 1004) i ponovo čuva sef frakcije (stari je sačuvan upola u podu); postavlja ormarić taksija napolju kod Unity (08.12.2026.) |
 | Vlasnik postavlja sefove novinara i Armije (modovi ih nemaju; ormarići su postavljeni na mesta iz modova) (09.12.2026.) |
 | Krov novinara nema zid za vrata lifta (ostaje samo ikonica) (09.12.2026.) |
-| FBI kao frakcija (u Balkan modovima postoji, vlasnik nije tražio) (09.12.2026.) |
+| FBI kao frakcija (u referentnim modovima postoji, vlasnik nije tražio) (09.12.2026.) |
+| LAW-1 – LAW-8: policija kao u većini referentnih modova (spisak komandi poslat, čeka odobrenje) (10.12.2026.) |
 | Vozila vlade, ako vlada ostaje (modeli iz referentnog moda, mesta na parkingu opštine) (07.12.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
 | Uniforme frakcija: ne pakuju se u kesu i ne idu u ormar (`Clothes_CanBag` zna samo za svakodnevnu odeću) |
@@ -438,7 +439,8 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | The owner checks the "Krov" passage after a restart (its world is fixed to 1004) and saves the faction safe again (the old one was saved half in the floor); places the taxi locker outside at Unity (2026-12-08) |
 | The owner places the safes of the news agency and Armija (the mods have none; the lockers are placed at the spots from the mods) (2026-12-09) |
 | The news roof has no wall for lift doors (only the icon stays) (2026-12-09) |
-| The FBI as a faction (exists in the Balkan mods, the owner did not ask for it) (2026-12-09) |
+| The FBI as a faction (exists in the reference mods, the owner did not ask for it) (2026-12-09) |
+| LAW-1 – LAW-8: the police as in most reference mods (the command list is sent, awaits approval) (2026-12-10) |
 | Government vehicles, if the government stays (models from the reference mod, spots in the city hall parking) (2026-12-07) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
 | Faction uniforms: never packed into a bag or put in a wardrobe (`Clothes_CanBag` only knows everyday clothes) |

@@ -19,8 +19,8 @@ enum E_FAC_PRESET_VEHICLE
 
 // Spots and models from the reference mod the police interior came from: the LSPD underground garage and roof,
 // and the ambulances in front of All Saints. Colours are the GTA ones for these models. The taxis stand at Unity Station
-// as in another reference mod, without its Cabbie that would stand among our rental cars. The SAJ base is the Balkan mod's
-// whose headquarters we use, the news agency stands at its building as in another Balkan mod, and the army is the Ocean Docks
+// as in another reference mod, without its Cabbie that would stand among our rental cars. The SAJ base is the reference mod's
+// whose headquarters we use, the news agency stands at its building as in another reference mod, and the army is the Ocean Docks
 // base of the police reference mod, with the Patriot where it used two vehicle models the game does not have.
 static const g_FacPresetVehicles[][E_FAC_PRESET_VEHICLE] =
 {
@@ -116,11 +116,11 @@ static const g_FacGates[][E_FAC_GATE] =
     // The two gates of the army base, as the police reference mod has them.
     { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.16040, -2399.64966, 15.26770, 0.0, 0.0, 90.0 }, { 2720.16040, -2389.71362, 15.26770, 0.0, 0.0, 90.0 }, 3.0 },
     { FAC_TYPE_ARMY, 19912, 0, 20.0, { 2720.20361, -2498.23486, 15.26770, 0.0, 0.0, 90.0 }, { 2720.20361, -2488.14697, 15.26770, 0.0, 0.0, 90.0 }, 3.0 },
-    // The SAJ yard gates and the door inside its headquarters slide open, as in the Balkan mod the base is from.
+    // The SAJ yard gates and the door inside its headquarters slide open, as in the reference mod the base is from.
     { FAC_TYPE_SAJ, 980, 0, 12.0, { 1534.64673, -1451.22241, 14.61310, 0.0, 0.0, 0.0 }, { 1545.44670, -1451.22241, 14.61310, 0.0, 0.0, 0.0 }, 2.0 },
     { FAC_TYPE_SAJ, 980, 0, 12.0, { 1465.96643, -1497.17493, 15.29460, 0.0, 0.0, 90.0 }, { 1465.96643, -1508.65490, 15.29460, 0.0, 0.0, 90.0 }, 2.0 },
     { FAC_TYPE_SAJ, 1495, MAP_INTERIOR_ID, 2.5, { 1443.41492, -1517.94666, -92.56380, 0.0, 0.0, 90.0 }, { 1443.41492, -1519.36670, -92.56380, 0.0, 0.0, 90.0 }, 2.0 },
-    // The two gates of the news agency's yard sink into the ground, as in its Balkan mod.
+    // The two gates of the news agency's yard sink into the ground, as in its reference mod.
     { FAC_TYPE_NEWS, 971, 0, 15.0, { 283.70001, -1542.90002, 27.10000, 0.0, 0.0, 325.0 }, { 283.70001, -1542.90002, 19.10000, 0.0, 0.0, 325.0 }, 2.0 },
     { FAC_TYPE_NEWS, 971, 0, 15.0, { 321.60001, -1488.80005, 27.00000, 0.0, 0.0, 325.0 }, { 321.60001, -1488.80005, 19.00000, 0.0, 0.0, 325.0 }, 2.0 }
 };
@@ -152,7 +152,7 @@ enum E_FAC_LIFT_STOP
 
 // The lifts of the reference mods: the SAJ one between its roof, headquarters and garage, the news agency's between its roof,
 // studio and parking, and the army's stairs to the helicopter deck. Stops are listed in the order the menu shows them.
-// The news studio and parking are open to everyone, as its door was in the Balkan mod; its roof is for the agency.
+// The news studio and parking are open to everyone, as its door was in the reference mod; its roof is for the agency.
 static const g_FacLiftStops[][E_FAC_LIFT_STOP] =
 {
     { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 0.0, 0, 0, false },
@@ -374,7 +374,7 @@ enum E_FAC_LATER
 }
 
 // Factions added after the first ones were made: every server gets each once, the new ones too, with its preset vehicles.
-// The names are the ones the Balkan reference mods use.
+// The names are the ones the reference mods use.
 static const g_FacAddedLater[][E_FAC_LATER] =
 {
     { "taxi_faction_v1", FAC_TYPE_TAXI, "Taxi" },
