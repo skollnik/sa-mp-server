@@ -292,6 +292,11 @@ stock bool:Door_CanUse(playerid)
         Msg_Error(playerid, "Trenutno ne mozete koristiti vrata.");
         return false;
     }
+    if (Police_IsCuffed(playerid))
+    {
+        Msg_Error(playerid, "Sa lisicama ne mozete sami kroz vrata.");
+        return false;
+    }
     if (Account_SecondsSinceDamage(playerid) < DOOR_COMBAT_LOCK_S)
     {
         Msg_Error(playerid, "Ne mozete proci kroz vrata odmah posle primljene stete.");

@@ -16,7 +16,7 @@
 | Stručni poslovi (mehaničar, kamiondžija...) | ~$1.200–2.000 po satu |
 | Kamiondžija po turi (skill 1; svaki nivo +10%, do +40%) | po LS-u $200, Las Venturas $450, San Fierro $550 (admin menja, `/ture`) |
 | Plata u legalnoj frakciji (payday, uz bar 15 min dužnosti od prošle plate) | $1.000 / 1.400 / 1.800 / 2.200 / 2.600 / $3.000 po ranku 1–6; bande i mafije nemaju platu |
-| Gradska kasa | Prima porez na kuće i firme, kazne sa kamera, ličnu kartu, dozvole, registraciju i tablice; isplaćuje plate legalnih frakcija (bez novca u kasi nema plate); početno .000; porez 50–150% osnovice po izboru gradonačelnika |
+| Gradska kasa | Prima porez na kuće i firme, kazne sa kamera i policije, kaucije, bolničke račune, ličnu kartu, dozvole, registraciju i tablice; isplaćuje plate legalnih frakcija (bez novca u kasi nema plate); početno $100.000; porez 50–150% osnovice po izboru gradonačelnika |
 | Sef frakcije | Novac ostavljaju članovi, uzima samo lider; država ništa ne dodaje |
 | Taksi | Putnik plaća vozaču cenu koju vozač postavi ($1–50) kad uđe i ponovo na svakih 15 s vožnje; plate od države nema |
 | Socijalna pomoć, nezaposleni (payday) | $100 |
@@ -40,6 +40,8 @@
 | Tehnički pregled i registracija (`/registruj`, 60 dana) | motor $500, auto $1.000, kamion, autobus, brod i letelica $2.000; bicikl se ne registruje |
 | Tablice (policija, `/tablice`) | prve $300, nove nasumične $1.500, sopstvena $60.000 (Gold VIP $30.000) |
 | Kazne sa kamera (`/kazne`, opština ili policija) | brzina do 20 km/h preko $150, do 40 km/h $400, više $800; neregistrovano vozilo $500; vožnja bez pojasa ili kacige $200 |
+| Policija | kazna `/kazna` $1–300 (igrač prihvata); hapšenje: kazna $50–2000 (naplati se koliko igrač nosi), zatvor 1–30 min, kaucija $0–5000 |
+| Bolnički račun | $100 posle smrti, kad igrač ustane iz kreveta; plaća se i bez novca (gotovina ide u minus), novac ide u gradsku kasu |
 | Kanister (prazan, 24/7) / punjenje na pumpi (do 10 l, $3 po litru) | $50 / do $30 |
 | Telefon (aparat) | $500 |
 | SIM kartica (nasumičan broj) | $50 |
@@ -192,7 +194,7 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 | Skilled jobs (mechanic, trucker...) | ~$1,200–2,000 per hour |
 | Trucker per tour (skill 1; each level +10%, up to +40%) | around LS $200, Las Venturas $450, San Fierro $550 (admins change it, `/ture`) |
 | Legal faction salary (payday, with at least 15 min on duty since the last one) | $1,000 / 1,400 / 1,800 / 2,200 / 2,600 / $3,000 by rank 1–6; gangs and mafias get none |
-| City budget | Takes the house and business tax, camera fines, the ID card, licenses, registration and plates; pays the legal factions' salaries (no money in it, no salary); starts at ,000; tax 50–150% of the base as the mayor picks |
+| City budget | Takes the house and business tax, camera and police fines, bail, hospital bills, the ID card, licenses, registration and plates; pays the legal factions' salaries (no money in it, no salary); starts at $100,000; tax 50–150% of the base as the mayor picks |
 | Faction safe | Members leave money, only the leader takes it; the state adds nothing |
 | Taxi | The passenger pays the driver the price the driver sets ($1–50) on getting in and again every 15 s of the ride; no state salary |
 | Welfare, unemployed (payday) | $100 |
@@ -216,6 +218,8 @@ Tačnu cenu i nivo svake kuće admin određuje kad je pravi. Prodaja državi vra
 | Technical inspection and registration (`/registruj`, 60 days) | motorbike $500, car $1,000, truck, bus, boat and aircraft $2,000; bicycles are not registered |
 | Plates (police, `/tablice`) | first $300, new random $1,500, custom $60,000 (Gold VIP $30,000) |
 | Camera fines (`/kazne`, city hall or police) | speeding up to 20 km/h over $150, up to 40 km/h $400, more $800; unregistered vehicle $500; driving without a seatbelt or helmet $200 |
+| Police | ticket `/kazna` $1–300 (the player accepts); arrest: a fine of $50–2000 (what the player carries is taken), 1–30 min of jail, bail of $0–5000 |
+| Hospital bill | $100 after death, when the player gets up from the bed; paid even without the money (cash goes below zero), the money goes to the city budget |
 | Jerry can (empty, 24/7) / filling at a pump (up to 10 l, $3 per litre) | $50 / up to $30 |
 | Phone (device) | $500 |
 | SIM card (random number) | $50 |

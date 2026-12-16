@@ -99,6 +99,9 @@ static stock Help_ShowTopic(playerid, topic)
             strcat(body, "/kapija, sirena (H) u vozilu ili F - kapije frakcije    /fsef ili F kod sefa    /lift ili F - lift (SAJ, novinari, vojska)\n");
             strcat(body, "Taksi: /fare [cena] taksimetar u taksiju frakcije (putnik placa kad udje)    /prihvatitaksi [id]    poziv: /pozovi 444\n");
             strcat(body, "Vlada: /budzet (gradska kasa i porez)    /porez [%] gradonacelnik    /gov [tekst] objava (vlada, rukovodstvo policije i hitne)\n");
+            strcat(body, "Policija i SAJ: /pdoprema    /tazer    /cuff /uncuff    /drag    /pu [id] [1-3]    /su [id] [1-6] [zlocin]    /trazeni\n");
+            strcat(body, "/arrest [id] [min] [kazna] [kaucija]    /ocistidosije    /kazna [id] [iznos] [razlog]    /pretresi    /oduzmi    /megafon (/m)\n");
+            strcat(body, "/mdc (u vozilu)    /bk    /backupclear    /prepreka [1-4]    /unistiprepreku [1-4]    /unistisveprepreke\n");
             strcat(body, "Lider: /fpozovi [id]    /izbaciclana [id]    /giverank [id] [1-5]    /napustifrakciju (clan)");
         }
         default:

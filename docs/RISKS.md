@@ -342,6 +342,10 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Neko preskače krila prolaza u stanici | ✅ | Krila su sada visoka kapija koju spuštaju samo policija i admin na dužnosti (do 2,5 m) i sama se dižu posle 10 s |
 | Taksista uzme novac a ne preveze putnika | ⚠️ | Cena je najviše  i vidi se pre ulaska (natpis na vozilu i oglas); dalje je RP i prijava adminu |
 | Taksimetar naplaćuje i kad taksi stoji | ⚠️ | Kao u referentnom modu; cena je najviše $50 na 15 s i vidi se na ekranu, a putnik izlaskom prekida vožnju |
+| Policajac zatvori ili kazni igrača bez razloga | ⚠️ | Hapsi se samo igrač sa potragom i samo na mestu za hapšenje, uz najviše 30 min i $2000; kaznu igrač mora da prihvati; svaka potraga, hapšenje, kazna i oduzimanje ostaju u dosijeu (MDC) sa imenom policajca |
+| Bolnički račun obara gotovinu u minus | ⚠️ | Odluka vlasnika; račun je mali ($100), a minus se pokriva sledećom zaradom |
+| Igrač izbegne zatvor izlaskom iz igre ili bežanjem iz ćelije | ✅ | Vreme se čuva i teče samo dok je u igri; ko izađe iz ćelije vraća se u nju |
+| Lisice i vođenje kao zamka (vođenje kroz vrata u tuđ enterijer) | ⚠️ | Lisice samo posle tazera i samo policija na dužnosti; igrač sa lisicama ne može sam kroz vrata ni da vozi |
 | Neko se liftom ubaci u sedište frakcije ili ostane zarobljen na krovu | ✅ | Lift vozi samo članove i admina na dužnosti; drugi sa krova mogu samo na zemlju, a u enterijer ne mogu; važi zaključavanje kao za vrata (borba, zatvor, zamrznut) |
 | Spam poziva na 444 | ✅ | Jedan poziv u minutu po igraču, do 64 slova; poziv važi 10 min i prihvata ga samo jedan taksista |
 | Obrisana unapred postavljena vozila se vraćaju posle restarta | ✅ | Frakcija pamti da je vozila već dobila (`preset_done`), pa se dodaju samo jednom |
@@ -750,6 +754,10 @@ Every new system or change goes through these questions, against all existing sy
 | Someone jumps over the turnstile leaves in the station | ✅ | The leaves are now a gate only the police and admins on duty drop (within 2.5 m), and it rises by itself after 10 s |
 | A taxi driver takes the money without driving the passenger | ⚠️ | The price is at most  and shows before getting in (the vehicle label and the ad); the rest is RP and a report to an admin |
 | The meter charges while the taxi stands still | ⚠️ | As in the reference mod; the price is at most $50 per 15 s and shows on screen, and the passenger ends the ride by getting out |
+| An officer jails or fines a player for no reason | ⚠️ | Only a wanted player can be arrested, only at an arrest point, for at most 30 min and $2000; a ticket must be accepted; every wanted level, arrest, ticket and confiscation stays in the record (MDC) with the officer's name |
+| The hospital bill takes cash below zero | ⚠️ | The owner's decision; the bill is small ($100) and the next earnings cover it |
+| A player avoids jail by quitting or leaving the cell | ✅ | The time is saved and runs only while they are in the game; one who leaves the cell is put back |
+| Cuffs and dragging as a trap (dragging through doors into someone's interior) | ⚠️ | Cuffs only after the tazer and only by the police on duty; a cuffed player cannot use doors alone or drive |
 | Someone gets into a faction headquarters by the lift or is stuck on a roof | ✅ | The lift takes only members and an admin on duty; others can only go from a roof to the ground, never inside; the door limits apply (combat, jail, frozen) |
 | Spamming the 444 call | ✅ | One call a minute per player, up to 64 letters; a call lasts 10 min and only one driver takes it |
 | Deleted preset vehicles come back after a restart | ✅ | The faction remembers it got them (`preset_done`), so they are added only once |

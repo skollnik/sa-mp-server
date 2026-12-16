@@ -159,7 +159,7 @@ static const g_FacLiftStops[][E_FAC_LIFT_STOP] =
     { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 0.0, MAP_INTERIOR_ID, 0, false },
     { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0, 0, false },
     { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 1.0, 0, 0, false },
-    { FAC_TYPE_NEWS, 1, "Agencija", 366.5685, 190.9098, 1008.3828, 0.0, 3, FAC_NEWS_WORLD, true },
+    { FAC_TYPE_NEWS, 1, "Agencija", 390.4000, 173.7700, 1008.3800, 269.4, 3, FAC_NEWS_WORLD, true },
     { FAC_TYPE_NEWS, 1, "Parking", 312.8000, -1518.0400, 24.9219, 60.0, 0, 0, true },
     { FAC_TYPE_ARMY, 2, "Heliodrom", 2744.0020, -2381.2986, 17.3403, 87.4, 0, 0, false },
     { FAC_TYPE_ARMY, 2, "Baza", 2768.0564, -2376.6433, 13.6700, 3.0, 0, 0, false }
@@ -508,7 +508,9 @@ static stock Fac_RefreshPoint(slot, E_FAC_POINT_KIND:kind)
         world = g_FacPoint[slot][kind][fpWorld], interior = g_FacPoint[slot][kind][fpInterior];
     if (kind == FAC_POINT_LOCKER)
     {
-        format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName], Fac_HasDuty(slot) ? ("/duty") : ("/frakcija"));
+        new E_FAC_TYPE:type = g_Factions[slot][fcType];
+        format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName],
+            type == FAC_TYPE_POLICE || type == FAC_TYPE_SAJ ? ("/duty    /pdoprema") : (Fac_HasDuty(slot) ? ("/duty") : ("/frakcija")));
         g_FacPoint[slot][kind][fpPickup] = CreateDynamicPickup(FAC_LOCKER_PICKUP, 1, x, y, z, world, interior);
         z += 0.6;
     }
@@ -540,6 +542,12 @@ static stock bool:Fac_IsNearPoint(playerid, slot, E_FAC_POINT_KIND:kind, Float:r
 static stock bool:Fac_IsAtPoint(playerid, slot, E_FAC_POINT_KIND:kind)
 {
     return Fac_IsNearPoint(playerid, slot, kind, FAC_POINT_RADIUS);
+}
+
+stock bool:Fac_IsAtLocker(playerid)
+{
+    new slot = Fac_Of(playerid);
+    return slot != -1 && Fac_IsAtPoint(playerid, slot, FAC_POINT_LOCKER);
 }
 
 forward OnFactionVehiclesLoaded();
@@ -776,6 +784,7 @@ stock Fac_EndDuty(playerid)
     {
         return;
     }
+    Police_OnDutyEnd(playerid);
     g_FacDutySeconds[playerid] += gettime() - g_FacDutySince[playerid];
     g_FacDuty[playerid] = false;
     Staff_UpdateLook(playerid);

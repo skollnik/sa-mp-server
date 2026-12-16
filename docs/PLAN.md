@@ -83,8 +83,8 @@ Cilj: igrač može da se registruje, napravi karakter, igra i izađe, a sve se �
 ### Faza 5: Frakcije, legalne
 - [x] FAC-1 – FAC-6: okvir za frakcije (korak 5.1; sef za predmete dolazi sa oružjem kao predmetom)
 - [ ] CHAT-4, CHAT-5: frakcijski chat i oglasi
-- [x] HEALTH-1 – HEALTH-4: smrt kao u većini referentnih modova (bolnica, 50 HP, bez naplate); ranjavanje, `/damages` i PK/CK se ne rade (09.12.2026.)
-- [ ] LAW-1 – LAW-10: policija, saobraćajna, SWAT
+- [x] HEALTH-1 – HEALTH-4: smrt kao u većini referentnih modova (krevet u bolnici, 50 HP, račun $100); ranjavanje, `/damages` i PK/CK se ne rade (09.12.2026.)
+- [ ] LAW-1 – LAW-10: policija, saobraćajna, SWAT (LAW-1 – LAW-6 i LAW-8 urađeni 10.12.2026.; fale alkotest i pauk, dojava pucnjave, uže iz helikoptera)
 - [ ] LIC-3: dozvola za oružje, INV-3: oružje kao predmet
 - [ ] EMS-1 – EMS-3: hitna i vatrogasci
 - [ ] VEH-10, VEH-11: frakcijska vozila, pauk
@@ -203,8 +203,8 @@ Goal: a player can register, create a character, play and quit, and everything i
 ### Phase 5: Legal factions
 - [x] FAC-1 – FAC-6: faction framework (step 5.1; the item safe comes with weapons as items)
 - [ ] CHAT-4, CHAT-5: faction chat and ads
-- [x] HEALTH-1 – HEALTH-4: death as in most reference mods (hospital, 50 HP, no fee); wounding, `/damages` and PK/CK are not made (2026-12-09)
-- [ ] LAW-1 – LAW-10: police, traffic police, SWAT
+- [x] HEALTH-1 – HEALTH-4: death as in most reference mods (a hospital bed, 50 HP, a $100 bill); wounding, `/damages` and PK/CK are not made (2026-12-09)
+- [ ] LAW-1 – LAW-10: police, traffic police, SWAT (LAW-1 – LAW-6 and LAW-8 done 2026-12-10; the breathalyzer and tow, shot reports and the helicopter rope are missing)
 - [ ] LIC-3: weapon license, INV-3: weapons as items
 - [ ] EMS-1 – EMS-3: medical and fire
 - [ ] VEH-10, VEH-11: faction vehicles, impound

@@ -123,6 +123,7 @@
 #include "modules/faction/faction.inc"
 #include "modules/faction/taxi.inc"
 #include "modules/faction/government.inc"
+#include "modules/faction/police.inc"
 #include "modules/house/house.inc"
 #include "modules/house/house_safe.inc"
 #include "modules/house/house_room.inc"
@@ -192,6 +193,7 @@ public OnGameModeInit()
     Truck_Init();
     Fac_Init();
     City_Init();
+    Police_Init();
     House_Init();
     Biz_Init();
     Rent_Init();
@@ -219,6 +221,7 @@ public OnGameModeExit()
     Vip_Exit();
     Lic_Exit();
     AC_Exit();
+    Police_Exit();
     Punish_Exit();
     Account_Exit();
     Database_Disconnect();
@@ -256,6 +259,7 @@ public OnPlayerConnect(playerid)
     Mech_OnPlayerConnect(playerid);
     Truck_OnPlayerConnect(playerid);
     Fac_OnPlayerConnect(playerid);
+    Police_OnPlayerConnect(playerid);
     Rent_OnPlayerConnect(playerid);
     Offer_OnPlayerConnect(playerid);
     Bet_OnPlayerConnect(playerid);
@@ -272,6 +276,7 @@ public OnPlayerDisconnect(playerid, reason)
     Lic_OnPlayerDisconnect(playerid);
     Mech_OnPlayerDisconnect(playerid);
     Truck_OnPlayerDisconnect(playerid);
+    Police_OnPlayerDisconnect(playerid);
     Fac_OnPlayerDisconnect(playerid);
     House_OnPlayerDisconnect(playerid);
     Place_Stop(playerid);
@@ -306,6 +311,7 @@ public OnPlayerSpawn(playerid)
     Respawn_OnPlayerSpawn(playerid);
     Staff_OnPlayerSpawn(playerid);
     Punish_OnPlayerSpawn(playerid);
+    Police_OnPlayerSpawn(playerid);
     Utils_PreloadAnimations(playerid);
     Acc_OnPlayerSpawn(playerid);
     Time_Apply(playerid);
@@ -340,6 +346,7 @@ public OnPlayerTakeDamage(playerid, issuerid, Float:amount, WEAPON:weaponid, bod
 public OnPlayerEnterDynamicArea(playerid, STREAMER_TAG_AREA:areaid)
 {
     Cam_OnPlayerEnterArea(playerid, areaid);
+    Police_OnPlayerEnterArea(playerid, areaid);
     return 1;
 }
 
@@ -421,6 +428,7 @@ public OnPlayerDeath(playerid, killerid, WEAPON:reason)
     Lic_OnPlayerDeath(playerid);
     Job_OnPlayerDeath(playerid);
     Fac_OnPlayerDeath(playerid);
+    Police_OnPlayerDeath(playerid);
     Respawn_OnPlayerDeath(playerid);
     return 1;
 }
@@ -437,6 +445,7 @@ public OnPlayerStateChange(playerid, PLAYER_STATE:newstate, PLAYER_STATE:oldstat
     Lic_OnPlayerStateChange(playerid, newstate);
     Job_OnPlayerStateChange(playerid, newstate);
     Fac_OnPlayerStateChange(playerid, newstate);
+    Police_OnPlayerStateChange(playerid, newstate);
     Rent_OnPlayerStateChange(playerid, newstate);
     return 1;
 }
@@ -461,6 +470,7 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
         Fuel_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         Staff_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         Fac_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
+        Police_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         if (!Veh_OnPlayerKeyStateChange(playerid, newkeys, oldkeys) && !Inv_OnPlayerKeyStateChange(playerid, newkeys, oldkeys))
         {
             Door_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
@@ -642,6 +652,10 @@ public OnDialogResponse(playerid, dialogid, response, listitem, inputtext[])
         return 1;
     }
     if (Fac_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
+    {
+        return 1;
+    }
+    if (Police_OnDialogResponse(playerid, dialogid, response, listitem, inputtext))
     {
         return 1;
     }

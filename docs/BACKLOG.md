@@ -76,7 +76,7 @@ Ovde je **sve**: šta je urađeno od početka projekta, šta dolazi po planu i �
 | Vlasnik postavlja sefove novinara i Armije (modovi ih nemaju; ormarići su postavljeni na mesta iz modova) (09.12.2026.) |
 | Krov novinara nema zid za vrata lifta (ostaje samo ikonica) (09.12.2026.) |
 | FBI kao frakcija (u referentnim modovima postoji, vlasnik nije tražio) (09.12.2026.) |
-| LAW-1 – LAW-8: policija kao u većini referentnih modova (spisak komandi poslat, čeka odobrenje) (10.12.2026.) |
+| Policija: vlasnik testira; ostaju LAW-7 (alkotest, pauk), LAW-9 (dojava pucnjave), LAW-10 (uže iz helikoptera) (10.12.2026.) |
 | Vozila vlade, ako vlada ostaje (modeli iz referentnog moda, mesta na parkingu opštine) (07.12.2026.) |
 | Pljačka firme (kasa) kad dođe kriminal (CRIME-2, rat za biznise) (21.11.2026.) |
 | Uniforme frakcija: ne pakuju se u kesu i ne idu u ormar (`Clothes_CanBag` zna samo za svakodnevnu odeću) |
@@ -342,6 +342,8 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | 09.12.2026. | Zatvorena vrata lifta (18756/18757, kao u liftu referentnog moda) na stanicama SAJ-a i kod novinara, okrenuta prema najbližem zidu; lift i ulaz novinara pomereni sa otvorenog parkinga do zida zgrade |
 | 09.12.2026. | SAJ lift: krov, sedište, garaža; uklonjena vrata lifta kod ulaza novinara; ulaz Armije ispred vrata magacina u bazi (2790.5, -2400.1) |
 | 09.12.2026. | Lift novinara sa tri stanice (krov, agencija, parking), parking i agencija otvoreni za sve; uklonjen ulaz 9; HEALTH-1 – 4 zatvoreni kao u većini modova (bolnica, 50 HP, bez naplate) |
+| 10.12.2026. | Policija (LAW-1 – LAW-6, LAW-8) sa imenima komandi kao u referentnim modovima: oprema, tazer, lisice, vođenje, stavljanje u vozilo, potraga, hapšenje sa ćelijama u zatvoru i kaucijom, kazne, pretres i oduzimanje, megafon, MDC, pojačanje, prepreke i ekseri; imena drugih modova uklonjena iz dokumentacije i komentara |
+| 10.12.2026. | Bolnički krevet posle smrti sa računom $100; opadanje potrage; lisice zaključavaju u vozilu, `/drag` izvlači; istek kazne; odbrojavanje zatvora na ekranu; `/pdoprema` na ormariću; lift u agenciji premešten na mesto vlasnika |
 | 20.11.2026. | Sef kao bankomat (ispred vlasnika, okrenut ka njemu, na podu, `/kuca` → Sef → „Pomeri“), novi model; ColAndreas: nameštaj ne može kroz zid ni da lebdi, predmeti za pod padaju na pod ili sto; čišćenje diska |
 | 19.11.2026. | Korak 4.3b i 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [igrac] [vozila|kuce|namestaj] [broj]` i spisak mesta u `/kuca`; ormar za svaku kuću i stanovnika, magacin („Stare stvari“ u `/ormar`) za stvari iz izgubljenog doma; sef kao predmet koji se postavlja mišem; nameštaj (prodavnica `namestaj`, `/namestaj`, 10 kategorija sa slikama, prodaja 50%, limit 30/50/80) |
 | 19.11.2026. | Pad pri učitavanju enterijera (ulazak na server u kući) više ne zaključava vrata kao da je igrač u borbi; pad i davljenje se ne računaju kao šteta iz borbe |
@@ -440,7 +442,7 @@ Brojevi mapa (#) su iz atlasa mapa. Svaka stavka se pre izrade predlaže vlasnik
 | The owner places the safes of the news agency and Armija (the mods have none; the lockers are placed at the spots from the mods) (2026-12-09) |
 | The news roof has no wall for lift doors (only the icon stays) (2026-12-09) |
 | The FBI as a faction (exists in the reference mods, the owner did not ask for it) (2026-12-09) |
-| LAW-1 – LAW-8: the police as in most reference mods (the command list is sent, awaits approval) (2026-12-10) |
+| The police: the owner tests; LAW-7 (breathalyzer, tow), LAW-9 (shot reports), LAW-10 (helicopter rope) remain (2026-12-10) |
 | Government vehicles, if the government stays (models from the reference mod, spots in the city hall parking) (2026-12-07) |
 | Robbing a business (the till) once crime exists (CRIME-2, business wars) (2026-11-21) |
 | Faction uniforms: never packed into a bag or put in a wardrobe (`Clothes_CanBag` only knows everyday clothes) |
@@ -706,6 +708,8 @@ Map numbers (#) are from the map atlas. Every item is proposed to the owner befo
 | 2026-12-09 | Closed lift doors (18756/18757, as in the reference mod's lift) at the SAJ stops and at the news agency, turned to the nearest wall; the news lift and entrance moved from the open parking deck to the building's wall |
 | 2026-12-09 | SAJ lift: roof, headquarters, garage; the lift doors at the news entrance removed; the Armija entrance in front of the warehouse door at the base (2790.5, -2400.1) |
 | 2026-12-09 | The news lift with three stops (roof, agency, parking), the parking and agency open to everyone; door 9 removed; HEALTH-1 – 4 closed as in most mods (hospital, 50 HP, no fee) |
+| 2026-12-10 | The police (LAW-1 – LAW-6, LAW-8) with command names as in the reference mods: equipment, tazer, cuffs, dragging, putting into a vehicle, wanted, arrests with prison cells and bail, tickets, frisking and taking, the megaphone, the MDC, backup, barriers and spikes; other mods' names removed from the docs and comments |
+| 2026-12-10 | A hospital bed after death with a $100 bill; wanted decay; cuffs lock the player in a vehicle, `/drag` takes them out; ticket lapse; the prison countdown on screen; `/pdoprema` on the locker; the agency lift moved to the owner's spot |
 | 2026-11-20 | The safe like an ATM (in front of the owner, facing them, on the floor, `/kuca` → Sef → "Pomeri"), a new model; ColAndreas: furniture cannot go through walls or float, standing pieces drop onto the floor or a table; disk cleanup |
 | 2026-11-19 | Steps 4.3b and 4.4: admin `/kinfo` (`/hinfo`); `/setmesta [player] [vozila|kuce|namestaj] [number]` and the slot list in `/kuca`; a wardrobe per house and resident, the stash ("Stare stvari" in `/ormar`) for things from a lost home; the safe as an object placed with the mouse; furniture (the `namestaj` shop, `/namestaj`, 10 categories by picture, sold for 50%, limit 30/50/80) |
 | 2026-11-19 | Dropping a little while an interior loads (joining inside a house) no longer locks the doors as if in a fight; falls and drowning do not count as fight damage |

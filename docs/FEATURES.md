@@ -103,7 +103,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **PHONE-4 Prisluškivanje / praćenje lokacije** (za policiju, sa nalogom).
 
 ### HEALTH — Zdravlje, povrede i smrt
-- **HEALTH-1 – HEALTH-4 Smrt kao u većini referentnih modova** (odluka 09.12.2026.): posle smrti igrač se budi ispred bolnice sa 50 HP, bez naplate (referentni modovi račun samo ispišu), a oružje gubi. Stanje ranjenosti, `/damages` i PK/CK nema nijedan referentni mod (samo jedan ima zahtev za CK), pa se ne rade.
+- **HEALTH-1 – HEALTH-4 Smrt kao u većini referentnih modova** (odluka 09.12.2026.): posle smrti igrač leži u krevetu bolnice 30 s (60 s ako je tražen), ustaje sa 50 HP i plaća bolnički račun od $100 (i kad nema novca, pa ide u minus; novac ide u gradsku kasu), a oružje gubi (krevet i račun od 10.12.2026.). Stanje ranjenosti, `/damages` i PK/CK nema nijedan referentni mod (samo jedan ima zahtev za CK), pa se ne rade.
 - **HEALTH-5 Glad:** traka gladi polako pada, a na nuli igrač polako gubi HP. Hrana puni glad i vraća malo HP-a, ali ne može da se jede kad je igrač sit, pa se hranom ne vraća pun HP. Prva pomoć iz 24/7 vraća deo HP-a (ne u borbi ni dok je igrač ranjen); pun HP vraćaju bolnica i hitna. Žeđi nema.
 - **HEALTH-6 Droga i alkohol** imaju vizuelne efekte (vremenske prilike, kretanje kamere).
 
@@ -116,14 +116,14 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-6 Sef frakcije** (urađeno za novac): to je objekat sefa kao u kući, koji admin postavlja i pomera ispred sebe u sedištu; otvara se sa `/fsef` ili F pored njega; novac ostavlja svaki član, uzima samo lider, a svaku promenu vidi cela frakcija. Sef za predmete dolazi sa oružjem kao predmetom.
 
 ### LAW — Policija (LSPD), saobraćajna, SWAT
-- **LAW-1 Duty i oprema:** uniforma, oružje, pancir, radio.
-- **LAW-2 Hapšenje:** lisice (`/cuff`), vođenje (`/drag`), stavljanje u vozilo, hapšenje (`/arrest`), zatvor sa vremenom kazne i ćelijama.
-- **LAW-3 Potrage:** `/su` (dodavanje zločina), wanted lista, BOLO.
-- **LAW-4 MDC kompjuter:** dosije osobe, krivična istorija, provera tablica, serijski brojevi oružja, nalozi.
-- **LAW-5 Kazne:** `/ticket`, saobraćajne kazne, oduzimanje dozvola.
-- **LAW-6 Pretres** (`/frisk`) i oduzimanje predmeta.
+- **LAW-1 Duty i oprema** (urađeno 10.12.2026.): `/pdoprema` kod ormarića daje pancir i oružje po ranku (SAJ dva ranka ranije), a oduzima se skidanjem dužnosti; radio `/r` i `/d`, `/megafon` (`/m`).
+- **LAW-2 Hapšenje** (urađeno 10.12.2026.): `/tazer` (taster za pucanje osamućuje najbližeg do 2 m na 20 s), `/cuff` samo osamućenog, `/uncuff`, `/drag` (vodi i kroz vrata), `/pu` u policijsko vozilo (sa lisicama ne izlazi sam; policajac ga izvlači sa `/drag`), `/arrest` na mestu za hapšenje (garaža i ulaz LSPD-a, ulaz SAJ-a): 1–30 min, kazna $50–2000 (naplati se koliko ima kod sebe), kaucija $0–5000 (`/platikauciju`); kazna se služi u ćelijama mape zatvora, vreme teče samo dok je igrač u igri.
+- **LAW-3 Potrage** (urađeno 10.12.2026.): `/su` (nivo 1–6 i zločin), `/trazeni`, `/ocistidosije` (rank 4+); zvezdica opada na svakih 5 minuta provedenih napolju (ne u zatvoru ni u enterijeru).
+- **LAW-4 MDC** (urađeno 10.12.2026.): u vozilu policije ili SAJ-a, provera osobe (potraga, zatvor, dozvole, dosije) i tablice (vozilo, vlasnik, registracija).
+- **LAW-5 Kazne** (urađeno 10.12.2026.): `/kazna` do $300, igrač plaća sa `/prihvati kaznu` u roku od 60 s, a posle toga kazna ističe i policajac dobija poruku da nije plaćena; oduzimanje dozvola kroz `/oduzmi`.
+- **LAW-6 Pretres** (urađeno 10.12.2026.): `/pretresi` (predmeti, oružje, dozvole) i `/oduzmi` (oružje, dozvola ili predmet).
 - **LAW-7 Saobraćajna policija:** radari, merenje brzine, alkotest, pauk služba.
-- **LAW-8 Oprema na terenu:** barikade, ekseri (spike strips), čunjevi, sirene, svetla.
+- **LAW-8 Oprema na terenu** (urađeno 10.12.2026.): `/prepreka` 1–4 (dve vrste eksera koje buše gume, velika blokada, obična prepreka; rank 3+), `/unistiprepreku`, `/unistisveprepreke` (rank 4+); poziv pojačanja `/bk` sa oznakom na mapi kolega, `/backupclear`.
 - **LAW-9 Dojava pucnjave:** dispečer dobija obaveštenje sa zakašnjenjem.
 - **LAW-10 SWAT / specijalna jedinica:** teže naoružanje, spuštanje iz helikoptera užetom.
 
@@ -272,7 +272,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **PHONE-4 Wiretap / location tracking** (police, with a warrant).
 
 ### HEALTH — Health, injuries and death
-- **HEALTH-1 – HEALTH-4 Death as in most reference mods** (decided 2026-12-09): after death the player wakes up in front of the hospital with 50 HP, without a fee (the reference mods only print the bill), and loses their weapons. No reference mod has a wounded state, `/damages` or PK/CK (only one has a CK request), so they are not made.
+- **HEALTH-1 – HEALTH-4 Death as in most reference mods** (decided 2026-12-09): after death the player lies in a hospital bed for 30 s (60 s when wanted), gets up with 50 HP and pays a hospital bill of $100 (even without the money, going below zero; it goes to the city budget), and loses their weapons (the bed and bill since 2026-12-10). No reference mod has a wounded state, `/damages` or PK/CK (only one has a CK request), so they are not made.
 - **HEALTH-5 Hunger:** a hunger bar slowly drops, and at zero the player slowly loses HP. Food fills hunger and gives a little HP, but cannot be eaten when full, so food never restores full HP. A first aid kit from a 24/7 restores part of the HP (not in combat or while wounded); full HP comes from the hospital and EMS. There is no thirst.
 - **HEALTH-6 Drugs and alcohol** have visual effects (weather, camera sway).
 
@@ -285,14 +285,14 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-6 Faction safe** (done for money): it is a safe object as in houses, which an admin places and moves in front of them in the HQ; it opens with `/fsef` or F next to it; every member leaves money, only the leader takes it, and the whole faction sees every change. The item safe comes with weapons as items.
 
 ### LAW — Police (LSPD), traffic police, SWAT
-- **LAW-1 Duty and equipment:** uniform, weapons, armour, radio.
-- **LAW-2 Arrests:** cuffs (`/cuff`), drag (`/drag`), place in vehicle, arrest (`/arrest`), jail with sentence time and cells.
-- **LAW-3 Wanted:** `/su` (add charges), wanted list, BOLO.
-- **LAW-4 MDC computer:** person record, criminal history, plate lookup, weapon serial numbers, warrants.
-- **LAW-5 Fines:** `/ticket`, traffic fines, license revocation.
-- **LAW-6 Frisk** (`/frisk`) and item confiscation.
+- **LAW-1 Duty and equipment** (done 2026-12-10): `/pdoprema` at the locker gives armour and weapons by rank (the SAJ two ranks earlier), taken back when the duty ends; radio `/r` and `/d`, `/megafon` (`/m`).
+- **LAW-2 Arrests** (done 2026-12-10): `/tazer` (the fire key stuns the nearest player within 2 m for 20 s), `/cuff` only a stunned one, `/uncuff`, `/drag` (through doors too), `/pu` into a police vehicle (a cuffed player does not get out alone; the officer takes them out with `/drag`), `/arrest` at an arrest point (the LSPD garage and entrance, the SAJ entrance): 1–30 min, a fine of $50–2000 (what they carry is taken), bail of $0–5000 (`/platikauciju`); the sentence is served in the cells of the prison map and runs only while the player is in the game.
+- **LAW-3 Wanted** (done 2026-12-10): `/su` (level 1–6 and the crime), `/trazeni`, `/ocistidosije` (rank 4+); a star drops every 5 minutes spent outside (not in prison or an interior).
+- **LAW-4 MDC** (done 2026-12-10): in a police or SAJ vehicle, a person check (wanted, prison, licenses, record) and a plate check (vehicle, owner, registration).
+- **LAW-5 Fines** (done 2026-12-10): `/kazna` up to $300, paid with `/prihvati kaznu` within 60 s, after which it lapses and the officer is told it was not paid; licenses are taken with `/oduzmi`.
+- **LAW-6 Frisk** (done 2026-12-10): `/pretresi` (items, weapons, licenses) and `/oduzmi` (weapons, a license or an item).
 - **LAW-7 Traffic police:** speed cameras, speed gun, breathalyzer, tow service.
-- **LAW-8 Field equipment:** barricades, spike strips, cones, sirens, lights.
+- **LAW-8 Field equipment** (done 2026-12-10): `/prepreka` 1–4 (two kinds of spikes that pop tyres, a big roadblock, a plain barrier; rank 3+), `/unistiprepreku`, `/unistisveprepreke` (rank 4+); a backup call `/bk` marked on the colleagues' map, `/backupclear`.
 - **LAW-9 Shots-fired alerts:** dispatch gets a delayed notification.
 - **LAW-10 SWAT / special unit:** heavier weapons, rappelling from a helicopter.
 
