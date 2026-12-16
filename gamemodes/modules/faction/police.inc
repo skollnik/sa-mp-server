@@ -769,8 +769,11 @@ static stock bool:Police_AtArrestPoint(playerid)
 
 cmd:pdoprema(playerid, params[])
 {
-    if (!Police_RequireOfficer(playerid))
+    new slot = Fac_Of(playerid);
+    // The army takes the same equipment at its own locker, as in the reference mods.
+    if (slot == -1 || !Fac_IsOnDuty(playerid) || !(Police_IsLawMember(playerid) || g_Factions[slot][fcType] == FAC_TYPE_ARMY))
     {
+        Msg_Error(playerid, "Opremu uzimaju policija, SAJ i vojska na duznosti.");
         return 1;
     }
     if (!Fac_IsAtLocker(playerid))
@@ -779,7 +782,7 @@ cmd:pdoprema(playerid, params[])
         return 1;
     }
     // The special unit gets the heavier weapons two ranks earlier.
-    new tier = g_PlayerFacRank[playerid] + (g_Factions[Fac_Of(playerid)][fcType] == FAC_TYPE_SAJ ? 2 : 0);
+    new tier = g_PlayerFacRank[playerid] + (g_Factions[slot][fcType] == FAC_TYPE_SAJ ? 2 : 0);
     AC_ResetPlayerWeapons(playerid);
     AC_GivePlayerWeapon(playerid, WEAPON_NITESTICK, 1);
     AC_GivePlayerWeapon(playerid, WEAPON_DEAGLE, 70);

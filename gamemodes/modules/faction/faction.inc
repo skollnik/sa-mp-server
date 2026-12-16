@@ -510,7 +510,7 @@ static stock Fac_RefreshPoint(slot, E_FAC_POINT_KIND:kind)
     {
         new E_FAC_TYPE:type = g_Factions[slot][fcType];
         format(text, sizeof(text), "Ormaric - %s\n" C_WHITE "%s", g_Factions[slot][fcName],
-            type == FAC_TYPE_POLICE || type == FAC_TYPE_SAJ ? ("/duty    /pdoprema") : (Fac_HasDuty(slot) ? ("/duty") : ("/frakcija")));
+            type == FAC_TYPE_POLICE || type == FAC_TYPE_SAJ || type == FAC_TYPE_ARMY ? ("/duty    /pdoprema") : (Fac_HasDuty(slot) ? ("/duty") : ("/frakcija")));
         g_FacPoint[slot][kind][fpPickup] = CreateDynamicPickup(FAC_LOCKER_PICKUP, 1, x, y, z, world, interior);
         z += 0.6;
     }

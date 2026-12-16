@@ -57,7 +57,7 @@ stock Float:Utils_FloatMin(Float:a, Float:b)
 
 // The client plays an animation from a library it has not loaded only on the second try, so every library the
 // gamemode uses is loaded once per spawn.
-new const g_AnimLibraries[][] = { "FOOD", "BOMBER", "BEACH" };
+new const g_AnimLibraries[][] = { "FOOD", "BOMBER", "BEACH", "CRACK" };
 
 stock Utils_PreloadAnimations(playerid)
 {

@@ -7,6 +7,7 @@
 #define RESPAWN_BED_DOOR_RANGE  (150.0)
 // Paid even without the money, so the cash goes below zero; it goes to the city budget like other state fees.
 #define HOSPITAL_BILL           (100)
+#define RESPAWN_LIE_DELAY_MS    (1000)
 
 // The beds of the hospital map, in its two wards.
 static const Float:g_RespawnBeds[][4] =
@@ -65,12 +66,24 @@ static stock bool:Respawn_PutInBed(playerid)
     // Held still at once, so the ward has time to load under the bed.
     Utils_MoveInto(playerid, x, y, z + 0.5, g_RespawnBeds[bed][3], MAP_INTERIOR_ID, world, false);
     TogglePlayerControllable(playerid, false);
-    ApplyAnimation(playerid, "CRACK", "crckidle2", 4.1, true, false, false, true, 0, SYNC_ALL);
     g_RespawnInBed[playerid] = true;
+    SetTimerEx("Respawn_LieDown", RESPAWN_LIE_DELAY_MS, false, "dd", playerid, g_AccountRace[playerid]);
     new seconds = Police_Wanted(playerid) > 0 ? RESPAWN_BED_WANTED_S : RESPAWN_BED_S;
     SetTimerEx("Respawn_LeaveBed", seconds * 1000, false, "dd", playerid, g_AccountRace[playerid]);
     Msg_Info(playerid, "Lezite u bolnici. Lekari vas pustaju za %d sekundi.", seconds);
     return true;
+}
+
+// Lying down waits for the rest of the spawn: loading the animations and putting the clothes on both cancel an animation.
+forward Respawn_LieDown(playerid, race);
+public Respawn_LieDown(playerid, race)
+{
+    if (race == g_AccountRace[playerid] && g_RespawnInBed[playerid])
+    {
+        TogglePlayerControllable(playerid, false);
+        ApplyAnimation(playerid, "CRACK", "crckidle2", 4.1, true, false, false, true, 0, SYNC_ALL);
+    }
+    return 1;
 }
 
 forward Respawn_LeaveBed(playerid, race);

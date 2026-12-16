@@ -116,7 +116,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-6 Sef frakcije** (urađeno za novac): to je objekat sefa kao u kući, koji admin postavlja i pomera ispred sebe u sedištu; otvara se sa `/fsef` ili F pored njega; novac ostavlja svaki član, uzima samo lider, a svaku promenu vidi cela frakcija. Sef za predmete dolazi sa oružjem kao predmetom.
 
 ### LAW — Policija (LSPD), saobraćajna, SWAT
-- **LAW-1 Duty i oprema** (urađeno 10.12.2026.): `/pdoprema` kod ormarića daje pancir i oružje po ranku (SAJ dva ranka ranije), a oduzima se skidanjem dužnosti; radio `/r` i `/d`, `/megafon` (`/m`).
+- **LAW-1 Duty i oprema** (urađeno 10.12.2026.): `/pdoprema` kod ormarića daje pancir i oružje po ranku policiji, SAJ-u (dva ranka ranije) i vojsci, a oduzima se skidanjem dužnosti; radio `/r` i `/d`, `/megafon` (`/m`).
 - **LAW-2 Hapšenje** (urađeno 10.12.2026.): `/tazer` (taster za pucanje osamućuje najbližeg do 2 m na 20 s), `/cuff` samo osamućenog, `/uncuff`, `/drag` (vodi i kroz vrata), `/pu` u policijsko vozilo (sa lisicama ne izlazi sam; policajac ga izvlači sa `/drag`), `/arrest` na mestu za hapšenje (garaža i ulaz LSPD-a, ulaz SAJ-a): 1–30 min, kazna $50–2000 (naplati se koliko ima kod sebe), kaucija $0–5000 (`/platikauciju`); kazna se služi u ćelijama mape zatvora, vreme teče samo dok je igrač u igri.
 - **LAW-3 Potrage** (urađeno 10.12.2026.): `/su` (nivo 1–6 i zločin), `/trazeni`, `/ocistidosije` (rank 4+); zvezdica opada na svakih 5 minuta provedenih napolju (ne u zatvoru ni u enterijeru).
 - **LAW-4 MDC** (urađeno 10.12.2026.): u vozilu policije ili SAJ-a, provera osobe (potraga, zatvor, dozvole, dosije) i tablice (vozilo, vlasnik, registracija).
@@ -285,7 +285,7 @@ Every system has an ID (e.g. `ACC-1`), and `PLAN.md` sets the order in which the
 - **FAC-6 Faction safe** (done for money): it is a safe object as in houses, which an admin places and moves in front of them in the HQ; it opens with `/fsef` or F next to it; every member leaves money, only the leader takes it, and the whole faction sees every change. The item safe comes with weapons as items.
 
 ### LAW — Police (LSPD), traffic police, SWAT
-- **LAW-1 Duty and equipment** (done 2026-12-10): `/pdoprema` at the locker gives armour and weapons by rank (the SAJ two ranks earlier), taken back when the duty ends; radio `/r` and `/d`, `/megafon` (`/m`).
+- **LAW-1 Duty and equipment** (done 2026-12-10): `/pdoprema` at the locker gives armour and weapons by rank to the police, the SAJ (two ranks earlier) and the army, taken back when the duty ends; radio `/r` and `/d`, `/megafon` (`/m`).
 - **LAW-2 Arrests** (done 2026-12-10): `/tazer` (the fire key stuns the nearest player within 2 m for 20 s), `/cuff` only a stunned one, `/uncuff`, `/drag` (through doors too), `/pu` into a police vehicle (a cuffed player does not get out alone; the officer takes them out with `/drag`), `/arrest` at an arrest point (the LSPD garage and entrance, the SAJ entrance): 1–30 min, a fine of $50–2000 (what they carry is taken), bail of $0–5000 (`/platikauciju`); the sentence is served in the cells of the prison map and runs only while the player is in the game.
 - **LAW-3 Wanted** (done 2026-12-10): `/su` (level 1–6 and the crime), `/trazeni`, `/ocistidosije` (rank 4+); a star drops every 5 minutes spent outside (not in prison or an interior).
 - **LAW-4 MDC** (done 2026-12-10): in a police or SAJ vehicle, a person check (wanted, prison, licenses, record) and a plate check (vehicle, owner, registration).
