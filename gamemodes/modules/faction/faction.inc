@@ -155,11 +155,11 @@ enum E_FAC_LIFT_STOP
 // The news studio and parking are open to everyone, as its door was in the reference mod; its roof is for the agency.
 static const g_FacLiftStops[][E_FAC_LIFT_STOP] =
 {
-    { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 0.0, 0, 0, false },
-    { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 0.0, MAP_INTERIOR_ID, 0, false },
-    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 0.0, 0, 0, false },
-    { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 1.0, 0, 0, false },
-    { FAC_TYPE_NEWS, 1, "Agencija", 390.4000, 173.7700, 1008.3800, 269.4, 3, FAC_NEWS_WORLD, true },
+    { FAC_TYPE_SAJ, 0, "Krov", 1495.4066, -1474.2238, 40.5234, 90.0, 0, 0, false },
+    { FAC_TYPE_SAJ, 0, "Sediste SAJ", 1452.1956, -1514.7823, -91.5477, 90.0, MAP_INTERIOR_ID, 0, false },
+    { FAC_TYPE_SAJ, 0, "Garaza", 1510.1560, -1480.5168, 9.5000, 270.0, 0, 0, false },
+    { FAC_TYPE_NEWS, 1, "Krov", 322.6048, -1488.3707, 76.5391, 181.0, 0, 0, false },
+    { FAC_TYPE_NEWS, 1, "Agencija", 390.4000, 173.7700, 1008.3800, 89.4, 3, FAC_NEWS_WORLD, true },
     { FAC_TYPE_NEWS, 1, "Parking", 312.8000, -1518.0400, 24.9219, 60.0, 0, 0, true },
     { FAC_TYPE_ARMY, 2, "Heliodrom", 2744.0020, -2381.2986, 17.3403, 87.4, 0, 0, false },
     { FAC_TYPE_ARMY, 2, "Baza", 2768.0564, -2376.6433, 13.6700, 3.0, 0, 0, false }

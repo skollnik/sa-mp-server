@@ -4,9 +4,11 @@
 #define POL_CRIME_LENGTH        (64)
 #define POL_NEAR                (5.0)
 #define POL_HAND_RANGE          (3.0)
-#define POL_TAZER_RANGE         (2.0)
+#define POL_TAZER_WEAPON        (WEAPON_SILENCED)
+#define POL_TAZER_AMMO          (100)
+#define POL_TAZER_RANGE         (20.0)
+#define POL_WEAPON_SLOTS        (13)
 #define POL_TAZE_MS             (20000)
-#define POL_TAZER_COOLDOWN_MS   (3000)
 #define POL_TAZE_DAMAGE         (5.0)
 #define POL_CUFF_SLOT           (5)
 #define POL_CUFF_MODEL          (19418)
@@ -51,12 +53,11 @@ static const Float:g_PolCells[][4] =
     { 1837.3, -1710.9, 5202.6, 0.0 }, { 1840.5, -1710.9, 5202.6, 0.0 }, { 1843.7, -1710.9, 5202.6, 0.0 }
 };
 
-// Where an arrest is made: the station's garage and front door, and the SAJ base door.
+// Where an arrest is made: the police station's garage and front door; the special unit brings its arrests there too.
 static const Float:g_PolArrestPoints[][4] =
 {
     { 1568.65, -1689.97, 6.22, 8.0 },
-    { 1555.07, -1675.61, 16.20, 6.0 },
-    { 1519.10, -1453.25, 14.21, 6.0 }
+    { 1555.07, -1675.61, 16.20, 6.0 }
 };
 
 static const g_PolBarrierModel[POL_BARRIER_KINDS] = { 2899, 2892, 981, 1228 };
@@ -71,7 +72,9 @@ static g_PolCell[MAX_PLAYERS];
 static bool:g_PolCuffed[MAX_PLAYERS];
 static g_PolTazedUntil[MAX_PLAYERS];
 static bool:g_PolTazer[MAX_PLAYERS];
-static g_PolTazerUsed[MAX_PLAYERS];
+// The pistol the tazer took the place of, given back when it is put away.
+static WEAPON:g_PolTazerPrev[MAX_PLAYERS];
+static g_PolTazerPrevAmmo[MAX_PLAYERS];
 static g_PolDragging[MAX_PLAYERS];
 static g_PolDraggedBy[MAX_PLAYERS];
 static bool:g_PolEquipped[MAX_PLAYERS];
@@ -127,7 +130,8 @@ stock Police_OnPlayerConnect(playerid)
     g_PolCuffed[playerid] = false;
     g_PolTazedUntil[playerid] = 0;
     g_PolTazer[playerid] = false;
-    g_PolTazerUsed[playerid] = 0;
+    g_PolTazerPrev[playerid] = WEAPON_FIST;
+    g_PolTazerPrevAmmo[playerid] = 0;
     g_PolDragging[playerid] = INVALID_PLAYER_ID;
     g_PolDraggedBy[playerid] = INVALID_PLAYER_ID;
     g_PolEquipped[playerid] = false;
@@ -414,7 +418,7 @@ static stock Police_ClearBackup(playerid)
 // The equipment stays in the locker: weapons and armour go back when the duty ends.
 stock Police_OnDutyEnd(playerid)
 {
-    g_PolTazer[playerid] = false;
+    Police_HolsterTazer(playerid);
     Police_ClearBackup(playerid);
     Police_StopDrag(playerid);
     if (g_PolEquipped[playerid])
@@ -504,50 +508,58 @@ static stock Police_Taze(officerid, targetid)
     Chat_Action(officerid, action);
 }
 
-// With the tazer out, the fire key shocks the nearest player within reach, as in the reference mods.
-stock Police_OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
+// Puts a weapon in the pistol slot, or empties it, and keeps every other weapon the player carries.
+static stock Police_SetPistol(playerid, WEAPON:weapon, ammo)
 {
-    if (!g_PolTazer[playerid] || !(newkeys & KEY_FIRE) || (oldkeys & KEY_FIRE) || GetPlayerState(playerid) != PLAYER_STATE_ONFOOT
-        || GetPlayerWeapon(playerid) != WEAPON_FIST || GetTickCount() - g_PolTazerUsed[playerid] < POL_TAZER_COOLDOWN_MS)
+    new WEAPON:weapons[POL_WEAPON_SLOTS], ammos[POL_WEAPON_SLOTS];
+    for (new slot = 0; slot < POL_WEAPON_SLOTS; slot++)
     {
-        return;
+        GetPlayerWeaponData(playerid, WEAPON_SLOT:slot, weapons[slot], ammos[slot]);
     }
-    if (!Police_IsOfficer(playerid))
+    AC_ResetPlayerWeapons(playerid);
+    for (new slot = 0; slot < POL_WEAPON_SLOTS; slot++)
     {
-        g_PolTazer[playerid] = false;
-        return;
-    }
-    g_PolTazerUsed[playerid] = GetTickCount();
-    new target = INVALID_PLAYER_ID, Float:best = POL_TAZER_RANGE, Float:x, Float:y, Float:z;
-    for (new i = 0; i < MAX_PLAYERS; i++)
-    {
-        if (i == playerid || !Account_IsLoggedIn(i) || GetPlayerState(i) != PLAYER_STATE_ONFOOT || !Chat_IsInRange(playerid, i, POL_TAZER_RANGE))
+        if (slot != _:WEAPON_SLOT_PISTOL && weapons[slot] != WEAPON_FIST && ammos[slot] > 0)
         {
-            continue;
-        }
-        GetPlayerPos(i, x, y, z);
-        new Float:distance = GetPlayerDistanceFromPoint(playerid, x, y, z);
-        if (distance <= best)
-        {
-            best = distance;
-            target = i;
+            AC_GivePlayerWeapon(playerid, weapons[slot], ammos[slot]);
         }
     }
-    if (target == INVALID_PLAYER_ID)
+    if (weapon != WEAPON_FIST && ammo > 0)
+    {
+        AC_GivePlayerWeapon(playerid, weapon, ammo);
+        SetPlayerArmedWeapon(playerid, weapon);
+    }
+}
+
+// Puts the tazer away and gives back the pistol it replaced.
+static stock Police_HolsterTazer(playerid)
+{
+    if (!g_PolTazer[playerid])
     {
         return;
     }
-    if (Police_IsOfficer(target))
+    g_PolTazer[playerid] = false;
+    Police_SetPistol(playerid, g_PolTazerPrev[playerid], g_PolTazerPrevAmmo[playerid]);
+}
+
+// The tazer is a silenced pistol, as in the reference mods: its hit does no harm and stuns the player on foot.
+stock Police_OnPlayerTakeDamage(playerid, issuerid, WEAPON:weaponid)
+{
+    if (issuerid == INVALID_PLAYER_ID || weaponid != POL_TAZER_WEAPON || !g_PolTazer[issuerid])
     {
-        Msg_Error(playerid, "Ne mozete osamutiti kolegu.");
         return;
     }
-    if (g_PolTazedUntil[target] != 0)
+    new Float:health, Float:armour;
+    GetPlayerHealth(playerid, health);
+    GetPlayerArmour(playerid, armour);
+    SetPlayerHealth(playerid, health);
+    AC_SetPlayerArmour(playerid, armour);
+    if (!Police_IsOfficer(issuerid) || Police_IsOfficer(playerid) || g_PolTazedUntil[playerid] != 0 || GetPlayerState(playerid) != PLAYER_STATE_ONFOOT
+        || !Chat_IsInRange(issuerid, playerid, POL_TAZER_RANGE))
     {
-        Msg_Error(playerid, "Taj igrac je vec osamucen.");
         return;
     }
-    Police_Taze(playerid, target);
+    Police_Taze(issuerid, playerid);
 }
 
 stock Police_OnPlayerEnterArea(playerid, STREAMER_TAG_AREA:areaid)
@@ -782,6 +794,7 @@ cmd:pdoprema(playerid, params[])
         return 1;
     }
     // The special unit gets the heavier weapons two ranks earlier.
+    g_PolTazer[playerid] = false;
     new tier = g_PlayerFacRank[playerid] + (g_Factions[slot][fcType] == FAC_TYPE_SAJ ? 2 : 0);
     AC_ResetPlayerWeapons(playerid);
     AC_GivePlayerWeapon(playerid, WEAPON_NITESTICK, 1);
@@ -821,21 +834,18 @@ cmd:tazer(playerid, params[])
         Msg_Error(playerid, "Tazer se koristi peske.");
         return 1;
     }
-    if (!g_PolTazer[playerid] && GetPlayerWeapon(playerid) != WEAPON_FIST)
-    {
-        Msg_Error(playerid, "Ruke su vam zauzete oruzjem; prvo ga sklonite (pesnica).");
-        return 1;
-    }
-    g_PolTazer[playerid] = !g_PolTazer[playerid];
-    Chat_Action(playerid, g_PolTazer[playerid] ? ("vadi tazer iz futrole.") : ("vraca tazer u futrolu."));
     if (g_PolTazer[playerid])
     {
-        Msg_Info(playerid, "Tazer je u ruci: taster za pucanje (levi klik) osamucuje najblizeg igraca do 2 m.");
+        Police_HolsterTazer(playerid);
+        Chat_Action(playerid, "vraca tazer u futrolu.");
+        Msg_Info(playerid, "Tazer je vracen, a pistolj je ponovo u ruci.");
+        return 1;
     }
-    else
-    {
-        Msg_Info(playerid, "Tazer je vracen.");
-    }
+    GetPlayerWeaponData(playerid, WEAPON_SLOT_PISTOL, g_PolTazerPrev[playerid], g_PolTazerPrevAmmo[playerid]);
+    g_PolTazer[playerid] = true;
+    Police_SetPistol(playerid, POL_TAZER_WEAPON, POL_TAZER_AMMO);
+    Chat_Action(playerid, "vadi tazer iz futrole.");
+    Msg_Info(playerid, "Tazer je u ruci (pistolj sa prigusivacem): pogodak ne ranjava, a obara igraca na %d s. Ponovo /tazer ga vraca.", POL_TAZE_MS / 1000);
     return 1;
 }
 
@@ -1145,7 +1155,7 @@ cmd:arrest(playerid, params[])
     }
     if (!Police_AtArrestPoint(playerid))
     {
-        Msg_Error(playerid, "Hapsi se na mestu za hapsenje: garaza i ulaz stanice LSPD, ulaz SAJ-a.");
+        Msg_Error(playerid, "Hapsi se na mestu za hapsenje: garaza i ulaz stanice LSPD.");
         return 1;
     }
     if (!Chat_CheckBeside(playerid, targetid, POL_NEAR + 3.0))

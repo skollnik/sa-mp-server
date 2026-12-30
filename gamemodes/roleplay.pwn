@@ -340,6 +340,7 @@ public OnPlayerEnterRaceCheckpoint(playerid)
 public OnPlayerTakeDamage(playerid, issuerid, Float:amount, WEAPON:weaponid, bodypart)
 {
     Account_OnPlayerTakeDamage(playerid, issuerid, weaponid);
+    Police_OnPlayerTakeDamage(playerid, issuerid, weaponid);
     return 1;
 }
 
@@ -470,7 +471,6 @@ public OnPlayerKeyStateChange(playerid, KEY:newkeys, KEY:oldkeys)
         Fuel_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         Staff_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         Fac_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
-        Police_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);
         if (!Veh_OnPlayerKeyStateChange(playerid, newkeys, oldkeys) && !Inv_OnPlayerKeyStateChange(playerid, newkeys, oldkeys))
         {
             Door_OnPlayerKeyStateChange(playerid, newkeys, oldkeys);

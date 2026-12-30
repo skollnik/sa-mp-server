@@ -343,6 +343,7 @@ Za svaki novi sistem ili izmenu prolazi se kroz ova pitanja, za sve postojeće s
 | Taksista uzme novac a ne preveze putnika | ⚠️ | Cena je najviše  i vidi se pre ulaska (natpis na vozilu i oglas); dalje je RP i prijava adminu |
 | Taksimetar naplaćuje i kad taksi stoji | ⚠️ | Kao u referentnom modu; cena je najviše $50 na 15 s i vidi se na ekranu, a putnik izlaskom prekida vožnju |
 | Policajac zatvori ili kazni igrača bez razloga | ⚠️ | Hapsi se samo igrač sa potragom i samo na mestu za hapšenje, uz najviše 30 min i $2000; kaznu igrač mora da prihvati; svaka potraga, hapšenje, kazna i oduzimanje ostaju u dosijeu (MDC) sa imenom policajca |
+| Tazer kao oružje ili tazer protiv igrača u vozilu | ✅ | Pogodak tazera vraća život i armor, a obara samo igrača peške; drugi pištolji sa prigušivačem rade normalno, jer tazer važi samo dok ga policajac drži preko `/tazer` |
 | Bolnički račun obara gotovinu u minus | ⚠️ | Odluka vlasnika; račun je mali ($100), a minus se pokriva sledećom zaradom |
 | Igrač izbegne zatvor izlaskom iz igre ili bežanjem iz ćelije | ✅ | Vreme se čuva i teče samo dok je u igri; ko izađe iz ćelije vraća se u nju |
 | Lisice i vođenje kao zamka (vođenje kroz vrata u tuđ enterijer) | ⚠️ | Lisice samo posle tazera i samo policija na dužnosti; igrač sa lisicama ne može sam kroz vrata ni da vozi |
@@ -755,6 +756,7 @@ Every new system or change goes through these questions, against all existing sy
 | A taxi driver takes the money without driving the passenger | ⚠️ | The price is at most  and shows before getting in (the vehicle label and the ad); the rest is RP and a report to an admin |
 | The meter charges while the taxi stands still | ⚠️ | As in the reference mod; the price is at most $50 per 15 s and shows on screen, and the passenger ends the ride by getting out |
 | An officer jails or fines a player for no reason | ⚠️ | Only a wanted player can be arrested, only at an arrest point, for at most 30 min and $2000; a ticket must be accepted; every wanted level, arrest, ticket and confiscation stays in the record (MDC) with the officer's name |
+| The tazer as a weapon, or against a player in a vehicle | ✅ | A tazer hit gives back the health and armour, and knocks down only a player on foot; other silenced pistols work normally, since the tazer counts only while the officer holds it through `/tazer` |
 | The hospital bill takes cash below zero | ⚠️ | The owner's decision; the bill is small ($100) and the next earnings cover it |
 | A player avoids jail by quitting or leaving the cell | ✅ | The time is saved and runs only while they are in the game; one who leaves the cell is put back |
 | Cuffs and dragging as a trap (dragging through doors into someone's interior) | ⚠️ | Cuffs only after the tazer and only by the police on duty; a cuffed player cannot use doors alone or drive |
